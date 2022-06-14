@@ -193,7 +193,7 @@ Readonly fusion of `TMPlayer` & `TMRecord`
 - string `method` - The executed method name
 - any[] `params` - Returned parameters for the method
 #### DBPlayerInfo
-Readonly version of `TMPlayer` without number `joinTimestamp`, boolean `isSpectator & TMCheckpoint[] `checkpoints`
+Readonly version of `TMPlayer` without number `joinTimestamp`, boolean `isSpectator` & TMCheckpoint[] `checkpoints`
 #### LocalRecord
 Same as `RecordInfo` without number `previousPosition` & number `previousScore`
 #### ServerInfo
