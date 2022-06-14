@@ -20,7 +20,7 @@ const callback = (player: JoinInfo) => {
 TM.addListener(event, callback)
 ```
 ## Events list
-See the list of types for additional information regarding returned parameters.
+See the [list of types](https://github.com/felacek/trakman/wiki/Types-List) for additional information regarding returned parameters.
 - `Controller.Ready` (no params) - Triggered on startup, after all core services are ready
 - `Controller.PlayerChat` (MessageInfo) - Triggered after every player message
 - `Controller.PlayerJoin` (JoinInfo) - Triggered after player joins the server
