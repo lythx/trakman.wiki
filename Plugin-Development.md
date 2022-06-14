@@ -9,7 +9,7 @@ It is assumed you have had at least some minor experience in making plugins for 
 5. Optionally, enable watch-mode compilation with `npx tsc watch` so that you are not required to type `npx tsc` after every minor change.
 6. Write code. Or search on Stackoverflow. Whatever suits you most.
 ## Things to know
-It might be useful to check the available controller methods first for you to be aware of what is currently possible.
+It might be useful to [check the available controller methods](https://github.com/felacek/trakman/wiki/Controller-Methods) first for you to be aware of what is currently possible.
 
 If a certain getter/whatever is not in the main class and you are 100% sure it should be, [open an issue](https://github.com/felacek/trakman/issues).
 
