@@ -26,8 +26,8 @@ May not be entirely up to date, always double check the relevant files.
 - `TM.Utils.getTimeString(time: number): string` - Returns properly formatted time
 - `TM.Utils.getPositionString(pos: number): string` - Returns position string with ordinal suffix
 #### Dedicated server communication
-- `TM.call(method: string, params: any[] = []): Promise<any[] | Error>` - Calls a dedicated server method. Throws error if the server responds with error
-- `TM.callNoRes(method: string, params: any[] = []): void` - Calls a dedicated server method and ignores the response
+- `TM.call(method: string, params?: any[]): Promise<any[] | Error>` - Calls a dedicated server method. Throws error if the server responds with error
+- `TM.callNoRes(method: string, params?: any[]): void` - Calls a dedicated server method and ignores the response
 - `TM.multiCall(...calls: TMCall[]): Promise<CallResponse[] | Error>` - Calls multiple dedicated server methods in one `system.multicall` call. Throws error if the server responds with error
 - `TM.multiCallNoRes(...calls: TMCall[]): void` - Calls multiple dedicated server methods in one `system.multicall` call and ignores the response
 
@@ -55,7 +55,7 @@ const res: CallResponse[] = await TM.multiCall(c1, c2, c3)
 ```
 #### Other methods
 - `TM.getTitle(player: any)` - Gets the player title (from login)
-- `TM.strip(str: string, removeColours: boolean)` - Strip formatting from the given string. Optionally remove colours
+- `TM.strip(str: string, removeColours?: boolean)` - Strip formatting from the given string. Optionally remove colours
 - `TM.msToTime(ms: number)` - Convert milliseconds to human-readable time
 - `TM.getPlayer(login: string): TMPlayer | undefined` - Returns an object containing information about specified player or undefined if player is not on the server
 - `TM.fetchPlayer(login: string): Promise<any | undefined>` - Searches the database for player information, returns object containing player info or undefined if player isn't in the database
@@ -63,7 +63,7 @@ const res: CallResponse[] = await TM.multiCall(c1, c2, c3)
 - `TM.getPlayerDedi(login: string): TMDedi | undefined` - Returns an object containing information about specified player's Dedimania record on current map or undefined if the player doesn't have a record
 - `TM.getPlayerMessages(login: string): TMMessage[]` - Returns an array of objects containing information about recent messages from a specified player
 - `TM.sendMessage(message: string, login?: string): void` - Sends a server message. If login is specified the message is sent only to login, otherwise it's sent to everyone
-- `TM.sendManialink(manialink: string, login?: string, deleteOnClick: boolean, expireTime: number): void` - Sends a server manialink. If login is specified the manialink is sent only to login, otherwise it's sent to everyone
+- `TM.sendManialink(manialink: string, login?: string, deleteOnClick?: boolean, expireTime?: number): void` - Sends a server manialink. If login is specified the manialink is sent only to login, otherwise it's sent to everyone
 - `TM.addCommand(command: TMCommand): void` - Registers a chat command
 - `TM.addListener(event: string, callback: Function): void` - Registers a callback on specified event
 - `TM.addChallenge(fileName: string): Promise<TMChallenge | Error>` - Adds a challenge to the playlist
