@@ -28,6 +28,7 @@ Properties with (???) have no proper description (as in, I have no clue what it 
 #### TMCommand
 - string[] `aliases` - Possible aliases for a command
 - string `help?` - Optional help for a command
+- { name: string, type?:  'int' | 'double' | 'boolean' | 'time' | 'multiword', optional?: true}[] `params?` - Optional parameters for a command 
 - Function `callback` - Function to be executed
 - number `privilege` - Privilege level for a command
 #### TMDedi
