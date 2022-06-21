@@ -69,13 +69,17 @@ Properties with (???) have no proper description (as in, I have no clue what it 
 - string `text` - Text of the message
 - Date `date` - Timestamp of the message
 #### TMPlayer
+- number `playerId` - Identifier of the player
 - string `login` - Login of the player
 - string `nickName` - Nickname of the player
 - string `nation` - Nation of the player (top level, no subregions)
 - string `nationCode` - Three-letter code of the player's nation (in-game codes are used)
+- string `region` - Full zone of the player
 - number `timePlayed` - Amount of time the player spent on the server (database value)
 - number `joinTimestamp` - Timestamp indicating the beginning of the last player session
 - TMCheckpoint[] `checkpoints` - Current player checkpoints
+- string `ip` - Internet protocol (version 4) address of the player
+- boolean `isUnited` - Whether player account is united
 - number `visits` - Amount of player visits
 - number `wins` - Amount of wins the player had
 - number `privilege` - Privilege level of the player
