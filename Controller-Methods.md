@@ -15,6 +15,7 @@ May not be entirely up to date, always double check the relevant files.
 - `TM.localRecords: LocalRecord[]` - Returns current track local records
 - `TM.dediRecords: TMDedi[]` - Returns current track Dedimania records
 - `TM.liveRecords: FinishInfo[]` - Returns best finish times for current round
+- `TM.records: TMRecord[]` - Returns an array of all records
 - `TM.challenge: TMChallenge` - Returns current challenge information
 - `TM.messages: TMMessage[]` - Returns recent messages information
 - `TM.colours: object` - Returns an object containing various colours as keys, and their 3-digit hexes as values. Useful for text colouring in plugins
@@ -22,6 +23,15 @@ May not be entirely up to date, always double check the relevant files.
 - `TM.challenges: TMChallenge[]` - Returns all server challenges information
 - `TM.challengeQueue: TMChallenge[]` - Returns the current map queue
 - `TM.previousChallenges: TMChallenge[]` - Returns previously played maps
+- `TM.commandList: TMCommand[]` - Returns available chat commands
+- `TM.banlist: []` - Returns list of currently banned players
+- `TM.blacklist: []` - Returns list of currently blacklisted players
+- `TM.guestlist: []` - Returns list of current guests
+- `TM.mutelist: []` - Returns list of currently muted players
+- `TM.TMXPrevious: (TMXTrackInfo | null)[]` - Returns list of previous challenges (info fetched from TMX)
+- `TM.TMXCurrent: TMXTrackInfo | null` - Returns current challenge (info fetched from TMX)
+- `TM.TMXNext: (TMXTrackInfo | null)[]` - Returns list of next challenges (info fetched from TMX)
+- `TM.jukebox: TMChallenge[]` - Returns list of current challenges in the queue
 #### Utils
 - `TM.Utils.getTimeString(time: number): string` - Returns properly formatted time
 - `TM.Utils.getPositionString(pos: number): string` - Returns position string with ordinal suffix
@@ -53,6 +63,16 @@ const c2: TMCall = { method: 'ForceSpectator', params: [{ string: info.login }, 
 const c3: TMCall = { method: 'ChatSendServerMessage', params: [{ string: `$g[${info.nickName}$z$s$g] Away from keyboard!` }] }
 const res: CallResponse[] = await TM.multiCall(c1, c2, c3)
 ```
+#### Administration
+- `TM.setPrivilege(login: string, privilege: number): void` - Changes the specified player privilege
+- `TM.addToBanlist(ip: string, login: string, callerLogin: string, reason?: string, expireDate?: Date): void` - Adds a player to the banlist
+- `TM.addToBlacklist(login: string, callerLogin: string, reason?: string, expireDate?: Date): void` - Adds a player to the blacklist
+- `TM.addToMutelist(login: string, callerLogin: string, reason?: string, expireDate?: Date): void` - Adds a player to the mutelist
+- `TM.addToGuestlist(login: string, callerLogin: string): void` - Adds a player to the guestlist
+- `TM.removeFromBanlist: (login: string): void` - Removes a player from the banlist
+- `TM.removeFromBlacklist: (login: string): void` - Removes a player from the blacklist
+- `TM.removeFromMuteist: (login: string): void` - Removes a player from the mutelist
+- `TM.removeFromGuestlist: (login: string): void` - Removes a player from the guestlist
 #### Other methods
 - `TM.getTitle(player: any)` - Gets the player title (from login)
 - `TM.strip(str: string, removeColours?: boolean)` - Strip formatting from the given string. Optionally remove colours
@@ -70,10 +90,16 @@ const res: CallResponse[] = await TM.multiCall(c1, c2, c3)
 - `TM.randomUUID(): string` - Returns a random UUID
 - `TM.safeString(str: string): string` - Escapes HTML characters
 - `TM.queryDB(query: string): Promise<any[] | Error>` - Queries the database with specified query
-- `TM.fetchTrackFileByUid(trackId: string): Promise<TMXFileData>` - Fetches the track from TMX via its UId
+- `TM.getTMXTrackInfo(trackId: string): Promise<TMXTrackInfo | Error>` - Returns TMX track info
+- `TM.fetchTrackFileByUid(trackId: string): Promise<TMXFileData | Error>` - Fetches the track from TMX via its UId
 - `TM.error(...lines: string[]): void` - Sends an error message to the console
 - `TM.fatalError(...lines: string[]): void` - Sends an error message to the console and exits the process
-- `TM.setPrivilege(login: string, privilege: number): void` - Changes the specified player privilege
-- `TM.addToQueue(challengeId: string): void` - Adds the specified challenge to queue
+- `TM.addToJukebox(challengeId: string): void` - Adds the specified challenge to queue
+- `TM.removeFromJukebox(challengeId: string): void` - Removes the specified challenge from the queue
 - `TM.openManialink(id: number, login: string): void` - Emits the ManialinkClick event and provides info to it
 - `TM.fetchWebServices(login: string): Promise<any | Error>` - Fetches information about a player from TMWS
+- `TM.nickNameToLogin(nickName: string): string | undefined` - Matches player nickname to login
+- `TM.addProxy(methods: string[], callback: Function): void` - Adds a proxy (szymek plz edit this)
+- `TM.removeRecord(login: string, challengeId: string): Promise<any[]>` - Removes a record on the specified map
+- `TM.removeAllRecords(challengeId: string): Promise<any[]>` - Removes all records on the specified map
+- `TM.parseParamTime(timeString: string): number | null` - Parses `time` type parameter
