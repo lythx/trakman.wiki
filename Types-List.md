@@ -90,6 +90,11 @@ Properties with (???) have no proper description (as in, I have no clue what it 
 - number `score` - Time of the record
 - Date `date` - Timestamp of the record
 - number[] `checkpoints` - Checkpoint times of the record
+#### TMVote
+- string `mapId` - The map UId
+- string `login` - The player login
+- number `vote` - The vote value
+- Date `date` - The date of the vote
 ## TMX types
 These are the types used by TM Exchange service
 #### TMXComment
