@@ -32,6 +32,8 @@ May not be entirely up to date, always double check the relevant files.
 - `TM.TMXCurrent: TMXTrackInfo | null` - Returns current challenge (info fetched from TMX)
 - `TM.TMXNext: (TMXTrackInfo | null)[]` - Returns list of next challenges (info fetched from TMX)
 - `TM.jukebox: TMChallenge[]` - Returns list of current challenges in the queue
+- `TM.votes: TMVote[]` - Returns list of votes
+- `TM.voteRatios: {mapId, voteRatio}` - Returns vote ratios
 #### Utils
 - `TM.Utils.getTimeString(time: number): string` - Returns properly formatted time
 - `TM.Utils.getPositionString(pos: number): string` - Returns position string with ordinal suffix
@@ -103,3 +105,5 @@ const res: CallResponse[] = await TM.multiCall(c1, c2, c3)
 - `TM.removeRecord(login: string, challengeId: string): Promise<any[]>` - Removes a record on the specified map
 - `TM.removeAllRecords(challengeId: string): Promise<any[]>` - Removes all records on the specified map
 - `TM.parseParamTime(timeString: string): number | null` - Parses `time` type parameter
+- `TM.addVote(mapId: string, login: string, vote: number): Promise<void>` - Adds a player vote to the specified map
+- `TM.fetchVotes(mapId: string): Promise<TMVote[]>` - Fetches votes for a map
