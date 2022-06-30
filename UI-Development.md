@@ -1,19 +1,19 @@
 # Static Components
-Manialinks which are displayed automatically at all times.
+Static components are Manialinks which are displayed automatically at all times.
 ## Static component tutorial
-The goal of this tutorial is to make a simple plugin which displays current checkpoint time and it's difference relative to pb checkpoint time like this:![](image.png)
+The goal of this guide is to make a plugin which displays your current checkpoint time and its difference relative to PB checkpoint time, like so:![](image.png)
 
-Let's start by adding an id for our widget in plugins/ui/config/ComponentIds.json. Id should be a number followed by zeros and it should be different from all other id's declared in the file.
+We'll start by adding an ID for our widget in `plugins/ui/config/ComponentIds.json`. ID should be a number followed by zeros and it must be different from all other ID's declared in the file.
 ```json
 {
-  //other ids
+  //...other ids
   "LiveCheckpoint": 70000
 }
 ```
-After that we go to ui config file plugins/ui/config/UiConfig.json. Here all component attributes are stored. We add an entry for our widget, set height to 10 (will adjust it later), set side to true (true is right side), set title to Live Checkpoint and set icon to clock
+After that, go to the UI config file in `plugins/ui/config/UiConfig.json`. Here, all of the component attributes are stored. We'll add an entry for our widget, set height to 10 (will be adjusted later), set side to `true` (true is right side), set the title to `Live Checkpoint` and set the icon to `clock`.
 ```json
 {
-  //other components
+  //...other components
   "liveCheckpoint": {
     "height": 10,
     "title": "Live Checkpoint",
@@ -22,12 +22,12 @@ After that we go to ui config file plugins/ui/config/UiConfig.json. Here all com
   }
 }
 ```
-In the same file go to "static" property and add "liveCheckpoint" to rightSideOrder array after "timer" (because we want it to display under timer widget)
+In the same file, go to the "static" property and add `liveCheckpoint` to `rightSideOrder` array after "timer". The manialinks automatically get pushed in relation to other widgets.
 ```json
 {
-  //other components
+  //...other components
   "static": {
-    //other properties
+    //...other properties
     "rightSideOrder": [
       "map",
       "previousAndBest",
@@ -40,13 +40,13 @@ In the same file go to "static" property and add "liveCheckpoint" to rightSideOr
   }
 }
 ```
-Next let's create a LiveCheckpoint.component.ts file in plugins/ui/static_components directory. In that file create and export a class called LiveCheckpoint.
+Next, we'll create a `LiveCheckpoint.component.ts` file in `plugins/ui/static_components` directory. In that file, create and export a class called `LiveCheckpoint`.
 ```ts
 export default class LiveCheckpoint {
 
 }
 ```
-After that we go back to our class file, import StaticComponent class from plugins/ui/StaticComponent.ts file and extend our class with it. That class has methods which are useful for static manialinks, and it displays them automatically. Notice that import declaration uses .js extension because the files get transpiled to javascript after build.
+After that, go back to your class file, import the `StaticComponent` class from `plugins/ui/StaticComponent.ts` file and extend our class with it. That class has methods which are useful for static manialinks, and it displays them automatically. **Notice that import declaration uses the `.js` extension because the files get transpiled to JavaScript after build**.
 ```ts
 import StaticComponent from '../StaticComponent.js'
 
@@ -54,8 +54,8 @@ export default class LiveCheckpoint extends StaticComponent {
 
 }
 ```
-After extending the class we should see an error. That's because we need to implement abstract methods derived from it. Before we do that though, let's write a constructor. 
-In constructor we first call super() method because of class extension. This method requires 2 parameters: id and displayMode. To get our id (which we specified before in ComponentIds.json file) we import IDS object from plugins/ui/UiUitls.js and use LiveCheckpoint key. For displayMode we set 'race' because we want the plugin to be displayed only during race and not during result screen.
+After extending the class, an error will occur. That's because abstract methods that derive from it need to be implemented. Before that's done though, we'll write a constructor. 
+In the constructor we first call the `super()` method because of the class extension. This method requires 2 parameters: `id` and `displayMode`. To get the ID (which we specified before in ComponentIds.json file), we import the `IDS` object from `plugins/ui/UiUitls.js` and use the `LiveCheckpoint` key. For the `displayMode` we set the value to `race`, because we want the plugin to be displayed only during race and at no other time.
 ```ts
 import StaticComponent from '../StaticComponent.js'
 import { IDS } from '../UiUtils.js'
@@ -68,7 +68,14 @@ export default class LiveCheckpoint extends StaticComponent {
 
 }
 ```
-Next we import CONFIG from UiUtils.js and we set basic object properties: width, height, positionX and positionY. Notice how some of these properties are taken from CONFIG.static because they are common for every static manialink. For positionY we import calculateStaticPositionY() function from UiUtils.js and call it with "liveCheckpoint". That function returns our widget's Y position relative to other widgets.
+Next, import `CONFIG` from `UiUtils.js` and set the basic object properties: 
+
+- `width`
+- `height`
+- `positionX`
+- `positionY`
+
+**Notice how some of these properties are taken from `CONFIG.static` because they are common for every static manialink**. For positionY, import the `calculateStaticPositionY()` function from `UiUtils.js` and call it with `"liveCheckpoint"`. That function returns the widget's Y position relative to other widgets.
 ```ts
 import StaticComponent from '../StaticComponent.js'
 import { IDS, CONFIG, calculateStaticPositionY } from '../UiUtils.js'
@@ -89,7 +96,8 @@ export default class LiveCheckpoint extends StaticComponent {
 
 }
 ```
-Afterwards we implement abstract methods display() and displayToPlayer(). Display method is used on server start and map start, displayToPlayer is used when a player joins the server. These methods are responsible for sending the manialink to dedicated server. To do that we need to import TRAKMAN from src/Trakman.js and use it's sendManialink method. For now we are going to send an empty rectangle to see if positioning works well.
+Afterwards, we'll implement abstract methods `display()` and `displayToPlayer()`. Display method is used on server start and map start, and `displayToPlayer` is used when a player joins the server. 
+These methods are responsible for sending the manialink to dedicated server. To do that we need to import `TRAKMAN` from `src/Trakman.js` and use its `sendManialink` method. For now we'll send an empty rectangle to see if positioning works well.
 ```ts
 import StaticComponent from '../StaticComponent.js'
 import { TRAKMAN as TM } from '../../../src/Trakman.js'
@@ -132,11 +140,11 @@ export default class LiveCheckpoint extends StaticComponent {
 
 }
 ```
-Next we go to plugins/ui/Ui.ts file and we import the class there.
+Next, go to the `plugins/ui/Ui.ts` file and import the class there.
 ```ts
 import CheckpointWidget from './static_components/CheckpointWidget.component.js'
 ```
-After importing the class we search for Controller.Ready listener in the file and we add its object to static components array
+After importing the class, find the `Controller.Ready` listener in the file and add its object to static components array.
 ```ts
 const events: TMEvent[] = [
   {
@@ -149,7 +157,17 @@ const events: TMEvent[] = [
 ```
 Now it's time to build and restart our server and see the widget. It should look like this: 
 ![](https://media.discordapp.net/attachments/971865322858623097/991456807753101433/fsdfdsfds.png?width=1641&height=910)
-Let's make a header now. For that we need side, title, icon, headerHeight and marginSmall from CONFIG. To get icon url we need to import stringToObjectProperty and ICONS from UiUtils, and then pass icon from CONFIG with ICONS to the function. In display method we call staticHeader() function with title, iconUrl and side in params.
+Now, we'll make a header. For that we'll need
+
+- `side`
+- `title`
+- `icon`
+- `headerHeight`
+- `marginSmall`
+
+**from CONFIG**.
+
+To get the icon url, we need to import `stringToObjectProperty` and `ICONS` from `UiUtils`, and then pass `icon` from `CONFIG` with `ICONS` to the function. In the display method, we call the `staticHeader()` function with `title`, `iconUrl` and `side` in the params.
 ```ts
 import StaticComponent from '../StaticComponent.js'
 import { TRAKMAN as TM } from '../../../src/Trakman.js'
@@ -200,7 +218,9 @@ export default class LiveCheckpoint extends StaticComponent {
 ```
 ![](https://cdn.discordapp.com/attachments/522878388269088782/991462007628894318/unknown.png)
 
-Now after restarting the server we can see our header, but the text is too big and the title is overlapping with the background. To fix that we need to add format with textsize 1, make our background height smaller and position it a bit lower. For easier positioning let's just make another frame and put the background inside of it.
+Now, after restarting the server we'll be able to see our header, but the text is too big and the title is overlapping with the background. 
+To fix this, we need to add format with `<textsize>` set to 1, make our background height smaller and positioning a bit lower. 
+For easier positioning, we'll just make another frame and put the background inside of it.
 ```ts
 import StaticComponent from '../StaticComponent.js'
 import { TRAKMAN as TM } from '../../../src/Trakman.js'
@@ -252,11 +272,12 @@ export default class LiveCheckpoint extends StaticComponent {
 
 }
 ```
-The widget should look like this
+The widget should look like this:
 
 ![](https://cdn.discordapp.com/attachments/522878388269088782/991745867008716810/unknown.png)
 
-Let's display the cp time now. Cp time will be different for every player and has to be updated after player crosses a checkpoint so we will need to add listener for Controller.PlayerCheckpoint event in constructor and call displayToPlayer in it. From the listener we pass the cpTime to display method. In display method we add second optional param for checkpoint time and parse the miliseconds to time string using TM.Utils.getTimeString() function. Notice that we need to check if time is null because displayToPlayer() is also called when a player joins the server and then the cpTime doesn't get passed to the function. Finally we call centeredText function from UiUtils to center the text relative to background.
+Now, we'll display the CP time. CP time will be different for every player and has to be updated after the player crosses a checkpoint, so we'll need to add a listener for the `Controller.PlayerCheckpoint` event in the `constructor` and call `displayToPlayer` in it. From the listener, we pass the `cpTime` to the display method. In the display method, we add a second optional param for the checkpoint time and parse the **milliseconds** to the time string using the `TM.Utils.getTimeString()` function. 
+We also need to check if time is null because `displayToPlayer()` is also called when a player joins the server and in turn, the `cpTime` doesn't get passed to the function. Finally, we call the `centeredText` function from `UiUtils` to center the text relative to the background.
 ```ts
 import StaticComponent from '../StaticComponent.js'
 import { TRAKMAN as TM } from '../../../src/Trakman.js'
@@ -324,11 +345,11 @@ export default class LiveCheckpoint extends StaticComponent {
 
 }
 ```
-After passing a checkpoint we should see something like this:
+Once we collect a checkpoint, we should see something like this:
 
 ![](https://cdn.discordapp.com/attachments/793464821030322196/991789916352692224/unknown.png)
 
-The display is working, but text is way too small and widget height is too big. To fix that we set textSize property in centeredText options, and we decrease the width in UiConfig.json file
+The display works, but text is way too small and the widget height is too big. To fix that, we set the `textSize` property in the `centeredText` options, and decrease the width in the `UiConfig.json` file.
 
 ```ts
 import StaticComponent from '../StaticComponent.js'
@@ -409,11 +430,13 @@ export default class LiveCheckpoint extends StaticComponent {
 }
 ```
 
-Now the widget should look like this: 
+**Now, the widget should look like this:** 
 
 ![](https://cdn.discordapp.com/attachments/580816468468301830/991798348908597368/unknown.png)
 
-The last thing we need to do is display the difference to personal best checkpoint. We will do calculations inside of listener callback and pass them to displayToPlayer in 3rd param. We also need to format the time difference with "+", "-" and colours.
+The last thing we need to do is display the difference to the players personal best checkpoint. 
+We'll do calculations inside of the listener callback and pass them to `displayToPlayer` in the `3rd param`.
+We also need to format the time difference with `+`, `-` and colours.
 
 ```ts
 import StaticComponent from '../StaticComponent.js'
@@ -510,15 +533,14 @@ export default class LiveCheckpoint extends StaticComponent {
 }
 ```
 
-The widget is finished now. It should display time and difference with proper formatting like this: 
+The widget is finished now. It should display both the time and difference with proper formatting, like so: 
 
 ![](https://cdn.discordapp.com/attachments/522878388269088782/991816352241287249/unknown.png)
 
-Thanks for watching guys, scrubscibe
-
+That's it for basic UI development.
 
 ## Paginator
-Pagintor is a tool which creates the buttons to switch pages, and adds functionality to them
+Pagintor is a tool which creates buttons to switch pages, as well ass adding functionality to them.
 #### Methods
 `constructor(parentId: number, parentWidth: number, parentHeight: number, pageCount: number, defaultPage: number = 1, noMidGap?: true)` 
 - `parentId`: actionId used to open the parent manialink
@@ -541,8 +563,8 @@ Grid is a tool used for positioning elements in a grid layout
 `constructor(width: number, height: number, columnProportions: number[], rowProportions: number[], options?: { background?: string, margin?: number, headerBg?: string })`
 - `width`: Width of the grid
 - `height`: Height of the grid
-- `columnProportions`: Proportions of the columns, number of columns depends on length of this array. Array is filled with numbers representing the proportion, for example [6,2,1] will create a 3-column grid in which 1st column is 3 times wider than the second, and second is 2 times wider than the third
-- `rowProportions`: Proportions of the rows, number of rows depends on length of this array. Array is filled with numbers representing the proportion, for example [6,2,1] will create a 3-row grid in which 1st row is 3 times wider than the second, and second is 2 times wider than the third
+- `columnProportions`: Proportions of the columns, number of columns depends on length of this array. Array is filled with numbers representing the proportion, for example, `[6,2,1]` will create a 3-column grid in which 1st column is 3 times wider than the second, and second is 2 times wider than the third
+- `rowProportions`: Proportions of the rows, number of rows depends on length of this array. Array is filled with numbers representing the proportion, for example, `[6,2,1]` will create a 3-row grid in which 1st row is 3 times wider than the second, and second is 2 times wider than the third
 - `options` - Optional parameters 
   - `background` - Colour of the background. If not specified background won't be rendered.
   - `margin` - Gap between background tiles
