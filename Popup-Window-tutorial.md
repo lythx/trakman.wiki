@@ -1,10 +1,10 @@
 # Popup Window tutorial
-The goal of this tutorial is to make a simple plugin which displays window with live checkpoint times of every player in the server like this:
+The goal of this guide is to make a plugin which displays a window with live checkpoint times of every player in the server, like so:
 ![](image)
 
-Window should be displayed after clicking the Live Checkpoint widget which is covered in `this tutorial` or after typing /livecp command. If you didn't do that tutorial you can continue anyway using only the chat command.
+The window should be displayed after clicking the Live Checkpoint widget, which is covered in [this tutorial](https://github.com/felacek/trakman/wiki/UI-Development), or after typing /livecp command. However, if you didn't follow that tutorial you can still continue anyway using only the chat command.
 
-First we add an id in ComponentIds.json file and config entry in UiConfig.json file. Entries is the maximum number of players that can be displayed on one page.
+First, we add an id in the `ComponentIds.json` file and a config entry in the `UiConfig.json` file. The value `entries` is the maximum number of players that can be displayed on one page.
 ```json
 {
   //...
@@ -33,7 +33,8 @@ First we add an id in ComponentIds.json file and config entry in UiConfig.json f
   }
 }
 ```
-Next lets add listeners for the window to be displayed. (skip this step if you didn't do previous tutorial) Open LiveCheckpoint file from static component tutorial and add a quad inside of first frame with full width and height, positions X and Y set to 0, position Z set to 6 and action set to our new window id. It will create an overlaying invisible manialink which will be on top on the window due to high Z position. Now whenever we click the window it will execute the actionID
+Next, we'll add listeners for the window to be displayed. **(skip this step if you didn't do the previous tutorial.)**  
+Open the `LiveCheckpoint` file from the static component tutorial and add a quad inside of first frame with full width and height, set position `X` and position `Y` to 0, position `Z` to 6 and set the action to the new window ID. This will create an overlaying invisible manialink which will be on top of the window due to the high `Z` position. Now, whenever we click the window it will execute the `actionID`.
 ```ts
 // Add the quad
 TM.sendManialink(`
@@ -42,10 +43,10 @@ TM.sendManialink(`
         <quad posn="0 0 6" sizen="${this.width} ${this.height}" action="${IDS.currentCps}"/>
         ...
 ```
-Now we add a chat command to display window in plugins/commands/UserCommands.ts. To get window ID we use TM.UIIDS object
+Now, we'll add a chat command to display the window in `plugins/commands/UserCommands.ts`. To get window ID, we can use the `TM.UIIDS` object.
 ```ts
 const commands: TMCommand[] = [
-  //other commands
+  //...other commands
   {
     aliases: ['ccp', 'currentcps'],
     help: 'Display each online players current cp.',
@@ -56,7 +57,7 @@ const commands: TMCommand[] = [
   },
 ]
 ```
-Next we create a CurrentCps.component.ts file in dynamic_components, import PopupWindow class from ui/PopupWindow.ts and extend our class with it. The popup window class has methods useful for windows and displays them automatically.
+Next, we'll create a `CurrentCps.component.ts` file in `dynamic_components`, import the `PopupWindow` class from `ui/PopupWindow.ts` and extend our class with it. The popup window class has methods that are useful for windows as well as it displays them automatically.
 ```ts
 import PopupWindow from '../PopupWindow.js'
 
@@ -64,8 +65,9 @@ class CurrentCps extends PopupWindow {
 
 }
 ```
-We should see an error because we didn't implement abstract methods yet. Before we do that let's write a constructor. We take all params for super() method from config. We need to translate icon name to url using stringToObjectProperty function. Popup window will automatically construct the header from iconUrl and title, and navbar from the navbar array. What can be misleading though is id - all popup windows have the same id specified in UtilIds.json file (default is 0).
-Because of that when we open a new window the previous one gets closed automatically. If we want to access the id used to open the component we need to use this.openId instead of this.id. Windows also have id dedicated to close them which can be accessed using this.closeId. It's declared in UtilIds tile and by default it's set to openId + 1.
+Next, we'll see an error because we didn't implement the abstract methods yet. But before we do that, we'll first write a constructor.  
+We take all params for the `super()` method from config. We need to translate the icon name to url, which we can do using the `stringToObjectProperty` function.  The popup window will automatically construct the header from `iconUrl` and `title`, and navbar from the navbar array.  One thing that can be misleading first is the ID - all of the popup windows have the same ID specified in the `UtilIds.json` file (default is 0).  
+Because of that, when we open a new window, the previous one gets closed automatically. If we want to access the ID used to open the component we need to use `this.openId` instead of `this.id`.  The windows also have dedicated IDs to close them which can be accessed using `this.closeId`. It's declared in UtilIds tile and, by default, it's set to `openId + 1`.
 ```ts
 import PopupWindow from '../PopupWindow.js'
 import  { CONFIG, ICONS, IDS, stringToObjectProperty } from '../UiUtils.js'
@@ -80,7 +82,9 @@ export default class CurrentCps extends PopupWindow {
 
 }
 ```
-Next we implement the abstract methods constructContent() and constructFooter(). These methods should return xml which is going to be displayed in the middle and bottom part of window. After calling displayToPlayer() PopupWindow will call these methods passing the login and send entire window to dedicated server. For now let's return an empty string.
+Next, we'll implement the abstract methods `constructContent()` and `constructFooter()`.  
+These methods should return an XML response, which is going to be displayed both in the middle and the bottom part of the window.  
+After calling `displayToPlayer()`, `PopupWindow` will call these methods, passing the login and send the entire window to dedicated server. For now, we'll just return an empty string.
 ```ts
 import PopupWindow from '../PopupWindow.js'
 import { CONFIG, ICONS, IDS, stringToObjectProperty } from '../UiUtils.js'
@@ -116,12 +120,17 @@ const events: TMEvent[] = [
         new CurrentCps()
       )
 ```
-Now we build and restart our server. After clicking the Live Checkpoint manialink or typing /ccp in chat we should see this window:
+Now we build the script and restart our server. After clicking the Live Checkpoint manialink (or typing /ccp in chat), we should see this window:
 ![](https://cdn.discordapp.com/attachments/522878388269088782/992062797649301594/unknown.png)
 
-The navbar buttons should open other windows.
+The navbar buttons at the top should open other windows.
 
-We will need a table to display the data. To make it we will use Grid util which we import from UiUtils file. Then we create a class property for grid and create Grid object in constructor. To create it we need content width and height, which are in {opupWindow class, column proportions from config and row proportions. Because all rows have the same height we can just get number of entries, create array with length of entries + 1 and fill it with 1's. We add 1 to entries because we want to display a header in first row. Let's also specify the background, header background and margin optional properties, which we can get from CONFIG.grid object.
+Now, we will need a table to display the data.  
+To make it, we will use Grid util which we import from the `UiUtils` file. Then, we'll create a class property for the grid and create the Grid object in constructor.  
+To create it, we need the width and height content, which is in the `PopupWindow` class, column proportions from config and the row proportions.  
+Because all of the rows have the same height, we can just get number of entries, create an array with length of entries `+ 1` and fill it with 1's.  
+We add 1 to entries because we want to display a header in the first row.  
+We'll also specify the background, header background and margin optional properties, which we can get from the `CONFIG.grid` object.
 ```ts
 import PopupWindow from '../PopupWindow.js'
 import  { CONFIG, ICONS, IDS, stringToObjectProperty, Grid } from '../UiUtils.js'
@@ -150,7 +159,10 @@ export default class CurrentCps extends PopupWindow {
 
 }
 ```
-Now let's make headers and close button. Each header has to be a centered text, so we will create an array of functions which return a centered text. For centered text parentWidth and parentHeight params we can use w and h arguments passed to the callback function. Next we need to pass the array to grid.constructXml() function and return it. For close button we will call closeButton() function from UiUtils passing closeId, window width and footerHeight to it and return it in constructFooter()
+Now, we'll make the headers and the close button.  
+Each header has to be a centered text, so we will create an array of functions which return a centered text. For centered text `parentWidth` and `parentHeight` params, we can use the `w` and `h` arguments passed to the callback function.  
+Next, we need to pass the array to the `grid.constructXml()` function and return it.  
+For the close button, we will call the `closeButton()` function from `UiUtils`, passing `closeId`, the window width and the `footerHeight` to it and return it in `constructFooter()`.
 ```ts
 import PopupWindow from '../PopupWindow.js'
 import { CONFIG, ICONS, IDS, stringToObjectProperty, Grid, centeredText, closeButton } from '../UiUtils.js'
@@ -187,10 +199,12 @@ export default class CurrentCps extends PopupWindow {
 
 }
 ```
-Now the window has headers
+Now, the window has headers
 ![](https://media.discordapp.net/attachments/793464821030322196/992074903304020008/unknown.png)
 
-To create the rest of the table we need to save player checkpoints. First we create an interface CurrentCheckpoint and an array to store data in it. Afterwards we add a listener for Controller.PlayerCheckpoint event. In that event callback we add and update objects in the array.
+To create the rest of the table, we need to save player checkpoints.  
+First, we'll create an interface with the name `CurrentCheckpoint` and give it an array so we can store data in it.  
+Afterwards, we'll add a listener for the `Controller.PlayerCheckpoint` event. In that event callback, we'll add and update objects in the array.
 ```ts
 import { TRAKMAN as TM } from '../../../src/Trakman.js'
 import PopupWindow from '../PopupWindow.js'
@@ -256,7 +270,9 @@ export default class CurrentCps extends PopupWindow {
 }
 ```
 
-To render the data we need to create table callback functions which will display it. In our case its simple - we just return centered text, do some formatting for time display using TM.Utils.getTimeString function, and handle some exceptions like player not having a pb on the map. Lastly we add the cell functions to array along with headers and then pass them to grid.constructXml function
+To render the data, we need to create table callback functions which will display it.  
+In our case, its simple - we just return centered text, do some formatting for the time display using the `TM.Utils.getTimeString` function, and handle some exceptions, like player not having a PB on the map, etc..  
+Lastly, we add the cell functions to the array along with headers and then pass them to the `grid.constructXml` function
 ```ts
 import { TRAKMAN as TM } from '../../../src/Trakman.js'
 import PopupWindow from '../PopupWindow.js'
@@ -374,10 +390,17 @@ export default class CurrentCps extends PopupWindow {
 
 }
 ```
-Now if we open the window after finishing and crossing a checkpoint we should see something like this: 
+Now, if we open the window after finishing and crossing a checkpoint we should see something like this: 
 ![](https://cdn.discordapp.com/attachments/522878388269088782/992095337529495644/unknown.png)
 
-Next thing we need to add is paginator. In case theres more entries to display than entries per page we need a way to change pages. We start by importing Paginator from UiUtils and creating its object in constructor. For pageCount we set 1 because there is no entries at server start anyway. Then we need to add callback to paginator.onPageChange() method to update page count and display the window in it. Notice that in 2nd param of display we pass the object with page - we will need that to display entries relative to page. In 3rd param of display we page string to display in top right corner of the window. After that we need to override onOpen method (that gets called when people open the window) because we need to calculate and display number of pages now. In constructContent() method we create a variable which will store index of the first entry we should display. Next we add that varible to index of entry in every cell function. We also need to calculate how many entries will be displayed on a given page and change for loop which adds functions to array to use that variable. Lastly we add paginator to construct footer method.
+The next thing we need to add is a paginator, in case there are more entries to display than entries per page, so we can switch between pages.  
+We start by importing `Paginator` from `UiUtils` and creating its object in constructor. We set `pageCount` to 1 because there are no entries at server start anyway.  
+Then, we need to add callback to the `paginator.onPageChange()` method to update page count and display the window in it.  
+Notice that in the 2nd param of display, we pass the object with page - we will need that to display entries relative to the page.  
+In the 3rd param of display, we page the string to display in the top right corner of the window. After that, we need to override the `onOpen` method (that gets called when people open the window) because we need to calculate and display the number of pages now.  
+In the `constructContent()` method we'll create a variable which will store the index of the first entry we should display.  
+Next, we'll add that variable to the index of entry in every cell function. We also need to calculate how many entries will be displayed on a given page and change the for loop so it adds functions to array to use that variable.  
+Lastly, we add the paginator to the construct footer method.
 ```ts
 import { TRAKMAN as TM } from '../../../src/Trakman.js'
 import PopupWindow from '../PopupWindow.js'
@@ -524,7 +547,7 @@ export default class CurrentCps extends PopupWindow {
 
 }
 ```
-This is how widget should look like right now (I used sample data to display multiple pages):
+This is how the widget should look like right now (I used sample data to display multiple pages):
 ![](https://cdn.discordapp.com/attachments/793464821030322196/992107624055185458/unknown.png)
 
-Thanks for watching guys asdsaas
+I understand that most things in this tutorial seem complicated at first, but once you do it and get the hang of it, it becomes way easier to do from time to time.
