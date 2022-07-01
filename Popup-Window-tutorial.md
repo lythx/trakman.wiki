@@ -1,8 +1,8 @@
 # Popup Window tutorial
 The goal of this guide is to make a plugin which displays a window with live checkpoint times of every player in the server, like so:
-![](image)
+![](https://media.discordapp.net/attachments/793464821030322196/992107624055185458/unknown.png?width=1618&height=910)
 
-The window should be displayed after clicking the Live Checkpoint widget, which is covered in [this tutorial](https://github.com/felacek/trakman/wiki/UI-Development), or after typing /livecp command. However, if you didn't follow that tutorial you can still continue anyway using only the chat command.
+The window should be displayed after clicking the Live Checkpoint widget, which is covered in [this tutorial](https://github.com/felacek/trakman/wiki/UI-Development), or after typing /ccp command. However, if you didn't follow that tutorial you can still continue anyway using only the chat command.
 
 First, we add an id in the `ComponentIds.json` file and a config entry in the `UiConfig.json` file. The value `entries` is the maximum number of players that can be displayed on one page.
 ```json
@@ -391,7 +391,7 @@ export default class CurrentCps extends PopupWindow {
 }
 ```
 Now, if we open the window after finishing and crossing a checkpoint we should see something like this: 
-![](https://cdn.discordapp.com/attachments/522878388269088782/992095337529495644/unknown.png)
+![](https://user-images.githubusercontent.com/93780882/176959021-fde1dc1f-56bd-4b55-9276-e64ad1b142e5.png)
 
 The next thing we need to add is a paginator, in case there are more entries to display than entries per page, so we can switch between pages.  
 We start by importing `Paginator` from `UiUtils` and creating its object in constructor. We set `pageCount` to 1 because there are no entries at server start anyway.  
@@ -548,6 +548,6 @@ export default class CurrentCps extends PopupWindow {
 }
 ```
 This is how the widget should look like right now (I used sample data to display multiple pages):
-![](https://cdn.discordapp.com/attachments/793464821030322196/992107624055185458/unknown.png)
+![](https://media.discordapp.net/attachments/793464821030322196/992107624055185458/unknown.png?width=1618&height=910)
 
 I understand that most things in this tutorial seem complicated at first, but once you do it and get the hang of it, it becomes way easier to do from time to time.
