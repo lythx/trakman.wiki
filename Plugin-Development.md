@@ -131,7 +131,7 @@ In case you couldn't figure it out yourself:
 - `privilege` is an integer determining who's able to use the command. 0 - User, 1 = Operator, etc.
 
 With our fresh knowledge, we can now fill in the `commands` array with `TMCommand` objects:
-```
+```typescript
  {
   // If several commands share the same alias, they'll be executed simultaneously!
   aliases: ['ilovets', 'ilovetypescript'],
