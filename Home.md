@@ -13,7 +13,7 @@ For us, TRAKMAN is different from any other controller for the game, purely base
 ## Features, Changes & Improvements
 
 One of the main different features is the overall look of the UI system, which was done completely from scratch, with custom images and not basic manialinks, as well as being built in and not a seperate plugin.  
-We've made making widgets much more easier, as they're not solely dependant on XML code, but rather more on built-in controller utilities.  
+We've made making widgets much easier, as they're not solely dependant on XML code, but rather more on built-in controller utilities.  
 (see the [UI Development Tutorial](https://github.com/felacek/trakman/wiki/UI-Development) and/or the [Popup Window Tutorial](https://github.com/felacek/trakman/wiki/Popup-Window-Tutorial) as examples.)  
 
 An obvious change is the language that the controller that it's programmed in, TypeScript, which is way easier to understand and program in than PHP.  
