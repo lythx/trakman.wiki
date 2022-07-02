@@ -25,3 +25,9 @@ It's not necessary anymore to search through multiple files/lines of code to fin
 
 - Turning off Dedimania
 - Turning off TMX support
+
+# Custom plugins
+
+Making plugins does not require you to make seperate files for each plugin anymore, as multiple commands can be stored in one file, which can be easily imported.
+
+If you wish to make your own plugins, we advise you to look at the [Plugin Development Tutorial](https://github.com/felacek/trakman/wiki/Plugin-Development).
