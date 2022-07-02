@@ -25,6 +25,3 @@ It's not necessary anymore to search through multiple files/lines of code to fin
 
 - Turning off Dedimania
 - Turning off TMX support
-- aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
-
-
