@@ -19,3 +19,6 @@ It's also way easier to understand and program in than PHP.
 One of the main different features is the overall look of the UI system, which was done completely from scratch, with custom images and not basic manialinks.  
 We've made making widgets much more easier, as they're not solely dependant on XML code, but rather more on built-in controller utilities.  
 (see the [UI Development Tutorial](https://github.com/felacek/trakman/wiki/UI-Development) and the [Popup Window Tutorial](https://github.com/felacek/trakman/wiki/Popup-Window-Tutorial).)
+
+
+asdasdasdasdasd
