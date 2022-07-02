@@ -5,7 +5,7 @@ It is assumed you have had at least some minor experience in making plugins for 
 1. Maybe, just maybe, you want to know the language first. That is, JavaScript. In case you cannot write the code yourself... Sorry.
 2. Make sure you have all the requirements (and that everything is up to date) as specified in the `README`.
 3. Create your plugin file in the `/plugins` directory. If there are multiple files, it is best to create a directory for them specifically to not make a mess. Of course, if you like having a mess you can safely ignore this step.
-4. Include your newly created files via `import` statements inside the `Plugins.ts` file. The extension MUST be `.js`, else it won't work.
+4. Include your newly created files via `import` statements inside the `Plugins.ts` file. The extension **MUST** be `.js`, else it won't work.
 5. Optionally, enable watch-mode compilation with `npx tsc watch` so that you are not required to type `npx tsc` after every minor change.
 6. Write code. Or search on Stackoverflow. Whatever suits you most.
 ## Things to know
@@ -21,7 +21,7 @@ In ASECO you would do something like this:
 ```php
 Aseco::registerEvent('EventName', 'callback'); # Executed method is 'callback'.
 
-function callback (type $params): type {
+function callback (mixed $params): void {
  # ... the callback code ...
 }
 ```
@@ -30,7 +30,7 @@ Here, the system may appear a bit more complicated:
 const events: TMEvent[] = [
  {
   event: 'EventName',
-  callback: async (params: type): Promise<T> => {
+  callback: async (params: any): Promise<void> => { // example param type. always refer to the types list!
    // ... the callback code ...
   }
 ]
@@ -46,7 +46,8 @@ Your ASECO code for adding a command would be similar to:
 ```php
 Aseco::addChatCommand('command_name', 'help_text_for_the_command_hehe', false); # Boolean to determine visibility in /a help
 
-function chat_command_name(mixed $aseco, mixed $command): void { # Note the 'chat_' in front, lol
+# Every ASECO chat command must be prefixed with "chat_", else it's not registered
+function chat_command_name(mixed $aseco, mixed $command): void {
  # ... the command code ...
 }
 
@@ -59,9 +60,13 @@ Once again, if that is familiar to you, you'll likely find the next expression m
 ```typescript
 const commands: TMCommand[] = [
  {
-  aliases: ['command_name', 'command_name_alias'], // Yeah, that's it
-  help: 'helpForTheCommandHehe',
-  callback: async (info: MessageInfo) => {
+  // Put whatever you want, really
+  // If several commands share the same alias, they'll be executed simultaneously!
+  aliases: ['commandName', 'commandNameAlias'],
+  help: 'helpTextForTheCommandHehe',
+  // See the type TMCommand for clarification
+  params: [{name: 'paramName', type: 'int'}],
+  callback: async (info: MessageInfo, paramName: number) => {
    // ... the command code ...
   },
   privilege: 0 // 0 = User
