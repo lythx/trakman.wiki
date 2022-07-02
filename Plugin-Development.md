@@ -1,19 +1,19 @@
 If you are interested in making your own plugin, this is likely the correct place to go to for learning the very basics.
 
-It is assumed you have had at least some minor experience in making plugins for ASECO, with examples from there.
+It is assumed you have had at least some minor experience in making plugins for FAST/(X/U)ASECO, with examples from there (PHP WARNING).
 ## Getting started
-1. Maybe, just maybe, you want to know the language first. That is, JavaScript. In case you cannot write the code yourself... Sorry.
-2. Make sure you have all the requirements (and that everything is up to date) as specified in the `README`.
-3. Create your plugin file in the `/plugins` directory. If there are multiple files, it is best to create a directory for them specifically to not make a mess. Of course, if you like having a mess you can safely ignore this step.
-4. Include your newly created files via `import` statements inside the `Plugins.ts` file. The extension **MUST** be `.js`, else it won't work.
+1. Maybe, just maybe, you want to know the language first. That is, JavaScript (TypeScript, to be precise). In case you cannot write the code yourself... Sorry.
+2. Make sure you have all the requirements (and that everything is up to date) as specified in the `README.md` file.
+3. Create your plugin file in the `/plugins` directory. If there are multiple files, it is best to create a directory specifically for them to not make a mess. Surely, if you like having a mess you can safely ignore this step.
+4. Include your newly created files via `import` statements inside the `Plugins.ts` file. The import extension **MUST** be `.js`, else it won't work - remember that TypeScript is still JavaScript.
 5. Optionally, enable watch-mode compilation with `npx tsc watch` so that you are not required to type `npx tsc` after every minor change.
-6. Write code. Or search on Stackoverflow. Whatever suits you most.
+6. Write code. Or steal it from StackOverflow. Whatever suits you most, nobody will judge you anyway.
 ## Things to know
 It might be useful to [check the available controller methods](https://github.com/felacek/trakman/wiki/Controller-Methods) first for you to be aware of what is currently possible.
 
-If a certain getter/whatever is not in the main class and you are 100% sure it should be, [open an issue](https://github.com/felacek/trakman/issues).
+If a certain getter/function/whatever is not in the main class and you are 100% sure it should be there, [open an issue](https://github.com/felacek/trakman/issues) and tell us the reason why.
 
-Remember, despite this being a modern app written in a modern language, the game we're interacting with is **over 14 years old** with little to no support from the developers. Some things are straight up **impossible** to implement and that is, obviously, unfortunate.
+Remember, despite this being a modern app written in a modern language, the game we're interacting with is **over 14 years old** with little to no support from the developers. Some things are straight up **impossible** to implement (e.g. using ManiaScript, wrong game lil dude) and that is, of course, unfortunate.
 ## Events
 Current list of controller events can be found on the [wiki](https://github.com/felacek/trakman/wiki/Controller-Events).
 ### Adding a callback to a certain event
@@ -21,11 +21,11 @@ This is a fairly trivial task in any of the available controllers, and exactly w
 #### FAST
 In FAST, you need to add the event name to the very end of the method definition, e.g.:
 ```php
-function callbackNamePlayerRecord(mixed $params...): void {
+function callbackPlayerFinish(mixed $params...): void {
  # ... Code to be executed ...
 }
 ```
-Where `PlayerRecord` is the event to execute `callbackName` at.
+Where `PlayerRecord` is the event to execute `callback` at.
 
 Truly incredible code we've had in 2006 huh?
 #### (X)ASECO
@@ -45,7 +45,7 @@ Due to difference in language and overall coding style, our system may appear mo
 
 First of all, you should likely import the controller methods file, that is easily done with the following:
 ```typescript
-import { TRAKMAN as TM } from ../../Trakman.js
+import { TRAKMAN as TM } from '../../Trakman.js'
 ```
 Then, proceed with creation of an `events` const, of type `TMEvent[]`:
 ```typescript
@@ -108,7 +108,7 @@ Hey there, was passing by and heard you wanted a better command system.
 
 It is best that you start with importing the controller methods file, if you haven't already:
 ```typescript
-import { TRAKMAN as TM } from ../../Trakman.js
+import { TRAKMAN as TM } from '../../Trakman.js'
 ```
 Then, create the `commands` const with the type `TMCommand[]`:
 ```typescript
@@ -126,7 +126,7 @@ Each object of type `TMCommand` has 5 total properties:
 In case you couldn't figure it out yourself:
 - `aliases` is an array of strings containing all possible aliases for your command. There's essentially no limit.
 - `help` is a string containing the command help, or generally whatever you'd like. Leaving it empty makes the command invisible in `/help`.
-- `params` is an array of objects containing the information about argument types. See the TMCommand entry in the types list for more information.
+- `params` is an array of objects containing the information about argument types. See the TMCommand entry in the types list for more information. In short, this allows you to remove all the type-checking from the callback itself, as it will be done by the chat service.
 - `callback` is the function that will be executed once the chat command is typed in (unless the controller crashes).
 - `privilege` is an integer determining who's able to use the command. 0 - User, 1 = Operator, etc.
 
