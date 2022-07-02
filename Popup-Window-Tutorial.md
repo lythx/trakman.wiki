@@ -1,4 +1,3 @@
-# Popup Window tutorial
 The goal of this guide is to make a plugin which displays a window with live checkpoint times of every player in the server, like so:
 ![](https://media.discordapp.net/attachments/793464821030322196/992107624055185458/unknown.png?width=1618&height=910)
 
