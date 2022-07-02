@@ -15,67 +15,139 @@ If a certain getter/whatever is not in the main class and you are 100% sure it s
 
 Remember, despite this being a modern app written in a modern language, the game we're interacting with is **over 14 years old** with little to no support from the developers. Some things are straight up **impossible** to implement and that is, obviously, unfortunate.
 ## Events
-Current list of controller events can be found on the wiki.
+Current list of controller events can be found on the [wiki](https://github.com/felacek/trakman/wiki/Controller-Events).
 ### Adding a callback to a certain event
-In ASECO you would do something like this:
+This is a fairly trivial task in any of the available controllers, and exactly what makes them "automatic".
+#### FAST
+In FAST, you need to add the event name to the very end of the method definition, e.g.:
 ```php
-Aseco::registerEvent('EventName', 'callback'); # Executed method is 'callback'.
-
-function callback (mixed $params): void {
- # ... the callback code ...
+function callbackNamePlayerRecord(mixed $params...): void {
+ # ... Code to be executed ...
 }
 ```
-Here, the system may appear a bit more complicated:
+Where `PlayerRecord` is the event to execute `callbackName` at.
+
+Truly incredible code we've had in 2006 huh?
+#### (X)ASECO
+ASECO appears to have slightly improved in that regard. First of all, we must call static method `registerEvent` of the `Aseco` class, with the 2 arguments being the event name, and the callback name:
+```php
+Aseco::registerEvent('onPlayerFinish', 'callback');
+```
+Afterwards, it only makes sense to add our function later in the file:
+```php
+function callback (mixed $params): void {
+ # ... Code to be executed ...
+}
+```
+This will execute `callback` on the `PlayerFinish` event.
+#### Our Implementation
+Due to difference in language and overall coding style, our system may appear more complex.
+
+First of all, you should likely import the controller methods file, that is easily done with the following:
+```typescript
+import { TRAKMAN as TM } from ../../Trakman.ts
+```
+Then, proceed with creation of an `events` const, of type `TMEvent[]`:
 ```typescript
 const events: TMEvent[] = [
- {
-  event: 'EventName',
-  callback: async (params: any): Promise<void> => { // example param type. always refer to the types list!
-   // ... the callback code ...
-  }
+ // ...
 ]
-
-// To actually enable the callback, you need to call addListener
-for (const event of events) { Events.addListener(event.event, event.callback) }
 ```
-But it works all the same.
+Every element of type `TMEvent` must include `event` and `callback` properties, former being the event to execute the function on, and latter the function itself, be it a lambda or something else.
+
+Before you continue on, make sure you've read the events list wiki page, otherwise you won't know the return type.
+
+Inside the array, insert the `TMEvent` type object, adjusted accordingly:
+```typescript
+ {
+  event: 'Controller.PlayerFinish',
+  callback: async (params: FinishInfo): Promise<void> => {
+   // ... Code to be executed ...
+ },
+```
+At this stage, the callback is still inactive, and will not be called. To make it do its job, call the controller method `addListener`:
+```typescript
+for (const event of events) { TM.addListener(event.event, event.callback) }
+```
+That's all for the events handling.
 ## Commands
-Keep in mind that `admin` commands (privilege > 0) are always preceded with double slash (e.g. `//mute <login>` as opposed to `/me [text]`).
-### Adding a chat command
-Your ASECO code for adding a command would be similar to:
+### Adding chat commands
+What sort of plugin doesn't have fancy commands accompanying it? Everyone should know how to make one!
+#### FAST
+Insanely obsolete FAST coming in clutch once again, allowing you to register a chat command in mere seconds. All you need to do is use `registerCommand` providing 2 arguments, first - the command name, second - its help message:
 ```php
-Aseco::addChatCommand('command_name', 'help_text_for_the_command_hehe', false); # Boolean to determine visibility in /a help
-
-# Every ASECO chat command must be prefixed with "chat_", else it's not registered
-function chat_command_name(mixed $aseco, mixed $command): void {
- # ... the command code ...
-}
-
-# Creating a command alias
-function chat_command_name_alias(mixed $aseco, mixed $command): void {
- chat_command_name(mixed $aseco, mixed $command);
+registerCommand('ilovephp', 'Show others that you love PHP!');
+```
+That, however, only adds your command to the help menus. For the command to actually exist, you may want to write it first:
+```php
+function chat_ilovephp(mixed $params...): void {
+ # ... Code to be executed ...
 }
 ```
-Once again, if that is familiar to you, you'll likely find the next expression more complex:
+Before you ask - Yes, you **must** prefix the function name with `chat_`. That's just another genius design decision from 2006.
+#### (X)ASECO
+ASECO is rushing at us with its insanely powerful OOP another time. New crazy static method of the `Aseco` class is here, all that method wants is 3 arguments (well, technically the last one is unnecessary) - command name, help message and a boolean to indicate whether it's an admin-only command (aka it won't show in user `/help`):
+```php
+Aseco::addChatCommand('ilovephp', 'Show others that you love PHP!', false);
+```
+Isn't that exciting..? Oh wait, we forgot to add the command:
+```php
+function chat_ilovephp(mixed $aseco, mixed $command): void {
+ # ... Code to be executed ...
+}
+```
+Don't forget to add an alias:
+```php
+function chat_ilp(mixed $aseco, mixed $command): void {
+ chat_ilovephp(mixed $aseco, mixed $command);
+}
+```
+Uh-oh.. Looks like our more modern PHP buddy couldn't escape the `chat_` curse too.. Wouldn't it be a shame if we simply..
+#### Our Implementation
+Hey there, was passing by and heard you wanted a better command system.
+
+It is best that you start with importing the controller methods file, if you haven't already:
+```typescript
+import { TRAKMAN as TM } from ../../Trakman.ts
+```
+Then, create the `commands` const with the type `TMCommand[]`:
 ```typescript
 const commands: TMCommand[] = [
- {
-  // Put whatever you want, really
-  // If several commands share the same alias, they'll be executed simultaneously!
-  aliases: ['commandName', 'commandNameAlias'],
-  help: 'helpTextForTheCommandHehe',
-  // See the type TMCommand for clarification
-  params: [{name: 'paramName', type: 'int'}],
-  callback: async (info: MessageInfo, paramName: number) => {
-   // ... the command code ...
-  },
-  privilege: 0 // 0 = User
- }
+ // ...
 ]
-
-// To register the command, you must invoke addChatCommand
-for (const command of commands) { ChatService.addCommand(command) }
 ```
+Each object of type `TMCommand` has 5 total properties:
+- string[] `aliases`,
+- string `help,
+- object[] `params`,
+- Function `callback`,
+- number `privilege`.
+
+In case you couldn't figure it out yourself:
+- `aliases` is an array of strings containing all possible aliases for your command. There's essentially no limit.
+- `help` is a string containing the command help, or generally whatever you'd like. Leaving it empty makes the command invisible in `/help`.
+- `params` is an array of objects containing the information about argument types. See the TMCommand entry in the types list for more information.
+- `callback` is the function that will be executed once the chat command is typed in (unless the controller crashes).
+- `privilege` is an integer determining who's able to use the command. 0 - User, 1 = Operator, etc.
+
+With our fresh knowledge, we can now fill in the `commands` array with `TMCommand` objects:
+```
+ {
+  // If several commands share the same alias, they'll be executed simultaneously!
+  aliases: ['ilovets', 'ilovetypescript'],
+  help: 'Show others that you love TypeScript!',
+  params: [{name: 'paramNameOne', type: 'int'}, {name: 'paramNameTwo', type: 'boolean', optional: true}],
+  callback: async (info: MessageInfo, paramNameOne: number, paramNameTwo?: boolean) => {
+   // ... Code to be executed ...
+  },
+  privilege: 0
+ },
+```
+As you could guess, the command needs to be registered for us to actually use it, that is done by invoking the controller method `addCommand`:
+```typescript
+for (const command of commands) { TM.addCommand(command) }
+```
+Your command is ready to use after that (that is, if you didn't just copy without changing), enjoy.
 ## After you are done
 As the author, you certainly have all the rights to keep everything you have written to yourself - there is nothing wrong about that. Maybe, it is even for the better that way :).
 
