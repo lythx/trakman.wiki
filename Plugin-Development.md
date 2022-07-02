@@ -118,7 +118,7 @@ const commands: TMCommand[] = [
 ```
 Each object of type `TMCommand` has 5 total properties:
 - string[] `aliases`,
-- string `help,
+- string `help`,
 - object[] `params`,
 - Function `callback`,
 - number `privilege`.
