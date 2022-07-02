@@ -10,15 +10,21 @@ The project initially started as somewhat of a joke, but as we started bringing 
 
 For us, TRAKMAN is different from any other controller for the game, purely based upon the overall looks, easy of use, and features.
 
-## Features & Changes
+## Features, Changes & Improvements
 
-The first obvious change is the language that the controller that it's coded in, TypeScript.  
-This change allows it to perform much faster than any other existing controller at the moment.
-It's also way easier to understand and program in than PHP.
-
-One of the main different features is the overall look of the UI system, which was done completely from scratch, with custom images and not basic manialinks.  
+One of the main different features is the overall look of the UI system, which was done completely from scratch, with custom images and not basic manialinks, as well as being built in and not a seperate plugin.  
 We've made making widgets much more easier, as they're not solely dependant on XML code, but rather more on built-in controller utilities.  
-(see the [UI Development Tutorial](https://github.com/felacek/trakman/wiki/UI-Development) and the [Popup Window Tutorial](https://github.com/felacek/trakman/wiki/Popup-Window-Tutorial).)
+(see the [UI Development Tutorial](https://github.com/felacek/trakman/wiki/UI-Development) and/or the [Popup Window Tutorial](https://github.com/felacek/trakman/wiki/Popup-Window-Tutorial) as examples.)  
+
+An obvious change is the language that the controller that it's coded in, TypeScript, which is way easier to understand and program in than PHP.  
+
+Because the controller is coded in TypeScript, it is much faster than any other existing controller at the moment.  
+
+It's not necessary anymore to search through multiple files/lines of code to find the right config, because all of the config that is needed is stored in the `.env` file, and it has some unique properties, like:
 
 
-asdasdasdasdasd
+- Turning off Dedimania
+- Turning off TMX support
+- aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+
+
