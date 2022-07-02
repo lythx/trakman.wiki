@@ -1,5 +1,5 @@
 # Welcome to TRAKMAN! 
-TRAKMAN is a Trackmania Nations Forever based server controller, programmed in TypeScript.  
+TRAKMAN is a Trackmania Forever based server controller, written in TypeScript.  
  
 
 ## A bit of background
@@ -16,7 +16,7 @@ One of the main different features is the overall look of the UI system, which w
 We've made making widgets much easier, as they're not solely dependant on XML code, but rather more on built-in controller utilities.  
 (see the [UI Development Tutorial](https://github.com/felacek/trakman/wiki/UI-Development) and/or the [Popup Window Tutorial](https://github.com/felacek/trakman/wiki/Popup-Window-Tutorial) as examples.)  
 
-An obvious change is the language that the controller that it's programmed in, TypeScript, which is way easier to understand and program in than PHP.  
+An obvious change is the language that the controller that it's written in, TypeScript, which is way easier to understand and program in than PHP.  
 
 Because of the controllers language, it is much faster than any other existing controller at the moment.  
 
