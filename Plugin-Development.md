@@ -45,7 +45,7 @@ Due to difference in language and overall coding style, our system may appear mo
 
 First of all, you should likely import the controller methods file, that is easily done with the following:
 ```typescript
-import { TRAKMAN as TM } from ../../Trakman.ts
+import { TRAKMAN as TM } from ../../Trakman.js
 ```
 Then, proceed with creation of an `events` const, of type `TMEvent[]`:
 ```typescript
@@ -108,7 +108,7 @@ Hey there, was passing by and heard you wanted a better command system.
 
 It is best that you start with importing the controller methods file, if you haven't already:
 ```typescript
-import { TRAKMAN as TM } from ../../Trakman.ts
+import { TRAKMAN as TM } from ../../Trakman.js
 ```
 Then, create the `commands` const with the type `TMCommand[]`:
 ```typescript
