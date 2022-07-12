@@ -106,7 +106,7 @@ export default class CurrentCps extends PopupWindow {
 
 }
 ```
-After that we import our class into Ui.ts file and create its object in ControllerReady event listener in dyncamicComponents array
+After that we import our class into the `Ui.ts` file and create its object in the `ControllerReady` event listener in the `dynamicComponents` array
 ```ts
 import CurrentCps from './dynamic_components/CurrentCps.component.js'
 //...
