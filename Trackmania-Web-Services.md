@@ -3,13 +3,6 @@ We use [Trackmania Web Services](http://developers.trackmania.com/) to fetch the
 
 As per usual with our Nadeo friends, the website is not just HTTP only, it also does NOT support any modern encryption methods neither does it have a valid certificate.
 
-To be able to use this service at all you must [re-enable TLSv1.0](https://forum.maniaplanet.com/viewtopic.php?f=206&t=47365) on your machine (preferably not system-wide), yet again, this does not appear to work on Windows.
-
-The main controller class already has all the NodeJS security stuff disabled just for this to work:
-- `import tls from 'node:tls'`
-- `tls.DEFAULT_MIN_VERSION = 'TLSv1'`
-- `process.env.NODE_TLS_REJECT_UNAUTHORIZED = '0'`
-
 Be aware of that!
 
 ## Create an account
@@ -22,7 +15,7 @@ To be able to use the TMWS, you'll need an API user. Fortunately, you can create
 6. After that is done, click on "Manage" next to the API user you have created in the previous step.
 7. Request access to TMF game data.
 8. You are all set, make sure you remember your password.
-9. Enter your credentials in the `.env` file, and hope that you don't get a protocol error from fetch.
+9. Enter your credentials in the `.env` file.
 
 ## "I get an error"
 Unfortunate. You can email Nadeo about it.
