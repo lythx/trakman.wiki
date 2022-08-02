@@ -570,7 +570,8 @@ Grid is a tool used for positioning elements in a grid layout
   - `margin` - Gap between background tiles
   - `headerBg` - Background of the 1st row
 
-`constructXml(cellConstructFunctions: ((i: number, j: number, w: number, h: number) => string)[]) {` - constructs manialink XML based on passed array of functions. Each function should return a manialink XML which is going to be positioned accordingly to grid parameters. Functions can use the following params
+`constructXml(objectsOrFunctions: (GridCellFunction | GridCellObject)[]): string) {` - constructs manialink XML based on passed array of GridCellFunctions. 
+GridCellFunction is a type of function which returns a manialink XML(string) which is going to be positioned and displayed accordingly to the grid parameters. Those functions can take the following params:
 - `i` - row number
 - `j` - column number
 - `w` - width of the grid cell
