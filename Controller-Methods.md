@@ -1,5 +1,6 @@
 ## db
-### getMapId ```(mapUid: string): Promise<number | undefined>```
+### getMapId 
+#### (mapUid: string): Promise<number | undefined>
 Fetches map database id  
 **Params**:  
 - ```mapUid``` Map uid
