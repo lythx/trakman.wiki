@@ -903,7 +903,7 @@ Checks similarity of given strings in an array of objects, returns best matches 
 
 **Returns** Array of objects containing object and its similarity value
 
-## countryToCode(country: string): string | undefined
+### countryToCode(country: string): string | undefined
 Gets the country code (non-ISO) for the specified country name
 
 **Params**:
