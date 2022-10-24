@@ -255,7 +255,20 @@ Gets given player local ranks on all maps.
 
 ```Returns``` Array of objects with player ranks and map uids
 
-TODO TO DO T O D O !!!!
+### local
+Current map local records.
+
+### localCount
+Number of local records on the current map.
+
+### live
+Current live records.
+
+### liveCount
+Number of live records.
+
+### maxLocalsAmount 
+Maximum amount of local records. All local records get fetched, but only the ones below max amount count towards server rank.
 
 ## Messages
 
@@ -294,7 +307,8 @@ Adds chat commands to the server.
 **Params**:
 - ```commands``` Chat commands to register
 
-TODO!!!!!!!!!!
+### list
+All registered chat commands.
 
 ## Client
 
@@ -373,7 +387,14 @@ Removes a map from the server.
 
 ```Returns``` True if map was successfuly removed, false if map was not in the map list, Error if server fails to remove the map
 
-TODO!!!!!!!!!!!
+### list 
+All maps from current playlist.
+
+### current
+Currently played map.
+
+### count
+Amount of maps in current playlist.
 
 ## Log
 
@@ -491,7 +512,32 @@ Gets multiple maps from map history. If some map is not present in history it wo
 
 ```Returns``` Array of map objects
 
-TODO!!!!!
+### queueCount
+Amout of maps in the queue (maps juked by the players and the server). This is always equal to maxQueueCount.
+
+### historyCount
+Amount of maps in the history.
+
+### maxQueueCount
+Max amount of maps in the queue (maps juked by the players and the server).
+
+### maxHistoryCount
+Max amount of maps in the history.
+
+### jukedCount
+Amount of maps juked by the players.
+
+### queue
+Map queue (maps juked by the players and the server).
+
+### history
+Map history.
+
+### current 
+Currently played map.
+
+### juked
+Maps juked by the players.
 
 ## Karma
 
@@ -508,7 +554,46 @@ Adds multiple votes on the current map to runtime memory and database.
 **Params**:
 - ```votes``` Vote objects
 
-TODO service AND get documentation
+### fetch(mapId: string): Promise<tm.Vote[] | undefined>
+Fetches all the player votes for a given map UID.
+
+**Params**:
+- ```mapId``` Map UID
+
+```Returns``` Array of vote objects or undefined if map is not in the database
+
+### fetch(mapIds: string[]): Promise<{ uid: string, votes: tm.Vote[] }[]>
+Fetches all the player votes for given map UIDs.
+
+**Params**:
+-```MapIds``` Array of Map UIDs
+
+```Returns``` Array of objects containing map UID and vote objects array. If some map is not in the database it won't be in the returned array.
+
+### get(uid: string): tm.Vote[] | undefined
+Gets all the player votes for given map UID from the runtime memory. Only votes for maps in the history, queue and the current map are stored.
+
+**Params**:
+-```uid``` Map UID
+
+```Returns``` Array of vote objects or undefined if map is not in the memory
+
+### get(uids: string[]): { uid: string, votes: tm.Vote[] }[]
+Gets all the player votes for given map UIDs from the runtime memory. Only votes for maps in the history, queue and the current map are stored.
+
+**Params**:
+-```uids``` Array of Map UIDs
+
+```Returns``` Array of objects containing map UID and vote objects array. If some map is not in the memory it won't be in the returned array.
+
+### current
+Current map votes.
+
+### currentCount
+Current map vote count.
+
+### allVotes
+All votes in runtime memory. Only votes for maps in the history, queue and the current map are stored.
 
 ## State
 
@@ -681,8 +766,29 @@ Gets multiple guests information for given logins.
 
 ```Returns``` Array of guest objects
 
-TODO!!!!
+### banlist
+Banned players.
 
+### blacklist
+Blacklisted players.
+
+### mutelist
+Muted players.
+
+### guestlist
+Server guests.
+
+### banCount
+Number of banned players.
+
+### blacklistCount
+Number of blacklisted players.
+
+### muteCount
+Number of muted players.
+
+### guestCount
+Number of guests.
 
 ## sendMessage = (message: string, login?: string, prefix: boolean = true): void
 Sends a server message.
