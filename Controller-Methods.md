@@ -297,8 +297,6 @@ Gets recent chat messages written by specified player.
 
 ```Returns``` Array of message objects
 
-TODO !!!!!!!!!
-
 ## Commands
 
 ### addCommand(...commands: tm.Command[]): void
@@ -604,10 +602,7 @@ Remaining map time in seconds.
 Remaining result screen time in seconds.
 
 ### current(): "race" | "result" | "transition" 
-Server state. 
-
-TODO !!!
-
+Server state.
 
 ## Admin
 
@@ -812,7 +807,19 @@ Updates player information in runtime memory and database.
 **Params**:
 - ```players``` Objects containing player login and infos to update
 
-TODO addListener and removeListener
+## addListener <T extends keyof tm.Events>(event: T | (keyof tm.Events)[], callback: ((params: T extends keyof tm.Events ? tm.Events[T] : any) => void | Promise<void>), prepend?: true): void
+Add callback function to execute on given event.
+
+**Params**:
+- ```event``` Dedicated server callback event
+- ```callback``` Function to execute on event
+- ```prepend``` If set to true puts the listener on the beggining of the array (it will get executed before other listeners)
+
+## removeListener(callback: Function): void
+Removes event listener.
+
+**Params**:
+- ```callback``` Callback function of the listener to remove
 
 ## openManialink = (id: number, login: string): void
 Handles manialink interaction.
@@ -821,4 +828,177 @@ Handles manialink interaction.
 - ```id``` Manialink ID
 - ```login``` Player login
 
-TODO CONTROLLER CONFIG
+## config
+
+### controller
+Controller config.
+
+### server
+Current dedicated server config.
+
+### game
+Current game config.
+
+## utils
+
+### getTimeString(time: number): string
+Formats time for prettier display.
+
+**Params**:
+- ```time``` Time to format
+
+**Returns** Formatted time string
+
+### getPositionString(pos: number): string
+Adds an ordinal suffix to numbers.
+
+**Params**:
+- ```pos``` Number to add the suffix to
+
+**Returns** Number with the suffix
+
+### strip(str: string, removeColours: boolean = true): string
+Removes all Trackmania specific formatting (e.g. $w, $fff, etc.) from the supplied string.
+
+**Params**:
+- ```str``` String to strip formatting from
+- ```removeColours``` Whether to remove colours from the string, defaults to true
+
+**Returns** String without formatting
+
+### stripSpecialChars(str: string): string
+Attempts to convert supplied string to latin text based on the special charmap.
+
+**Params**:
+- ```str``` String to convert
+
+**Returns** Converted string
+
+### getRegionInfo(region: string): { region: string, country: string, countryCode?: string }
+Gets country information from region in Nadeo format
+
+**Params**:
+- ```region``` Region in Nadeo format, can start with World but doesn't have to
+
+**Returns** Object containing parsed region, country and country code if matching one was found
+
+### matchString(searchString: string, possibleMatches: string[], stripSpecialChars?: true): { str: string, value: number }[]
+Checks similarity of given strings, returns best matches sorted based on similarity.
+
+**Params**:
+- ```searchString``` String to compare possible matches to
+- ```possibleMatches``` Array of strings to sort by similarity
+- ```stripSpecialChars``` If true special characters get in strings get replaced with latin if possible
+
+**Returns** Array of objects containing string and its similarity value
+
+### matchString<T extends { [key: string]: any }>(searchString: string, possibleMatches: T[], key: keyof T, stripSpecialChars?: true): { obj: T, value: number }[]
+Checks similarity of given strings in an array of objects, returns best matches sorted based on similarity.
+
+**Params**:
+- ```searchString``` String to compare possible matches to
+- ```possibleMatches``` Array of objects to sort by similarity
+- ```key``` Key in objects containing the string to compare
+- ```stripSpecialChars``` If true special characters get in strings get replaced with latin if possible
+
+**Returns** Array of objects containing object and its similarity value
+
+## countryToCode(country: string): string | undefined
+Gets the country code (non-ISO) for the specified country name
+
+**Params**:
+- ```country``` Country name
+
+**Returns** Country code
+
+### getRankingString(prevPos: number, currPos: number, prevTime: number, currTime: number): { status: '' | 'acquired' | 'obtained' | 'equaled' | 'improved', difference?: string }
+Gets the appropriate verb and calculates record differences.
+
+**Params**:
+- ```prevPos``` Previous record index
+- ```currPos``` Current record index
+- ```prevTime``` Previous record time
+- ```currTime``` Current record time
+
+**Returns** Object containing the string to use, whether calculation is needed, and the difference
+
+### sendCoppers(payerLogin: string, amount: number, message: string, targetLogin: string = ''): Promise<boolean | Error>
+Sends coppers with specified parameters.
+
+**Params**:
+- ```payerLogin``` Login of the payee
+- ```amount``` Coppers amount
+- ```message``` Message to attach in the in-game mail
+- ```targetLogin``` Login of the receiver
+
+**Returns** Whether the payment went through or error
+
+### payCoppers(targetLogin: string, amount: number, message: string): Promise<true | Error>
+Pays coppers from the server with specified parameters.
+
+**Params**:
+- ```targetLogin``` Login of the receiver
+- ```amount``` Coppers amount
+- ```message``` Message to attach in the in-game mail
+
+**Returns** True on payment success or error
+
+### msToTime(ms: number): string
+Converts milliseconds to humanly readable time.
+
+**Params**:
+- ```ms``` Time to convert (in milliseconds)
+
+**Returns** Humanly readable time string
+
+### safeString(str: string): string
+Removes certain HTML tags that may harm XML manialinks.
+
+**Params**:
+- ```str``` Original string
+
+**Returns** Escaped string
+
+### nicknameToPlayer(nickname: string, options?: { similarityGoal: number,minDifferenceBetweenMatches: number): tm.Player | undefined
+Attempts to convert the player nickname to their login via charmap.
+
+**Params**:
+- ```nickname``` Player nickname
+- ```options``` Options to modify search similarity goals
+
+**Returns**  Possibly matching login or undefined if unsuccessful
+
+### formatDate(date: Date, displayDay?: true): string
+Formats date into calendar display.
+
+**Params**:
+- ```date``` Date to be formatted
+- ```displayDay``` Whether to display day
+
+**Returns** Formatted date string
+
+### strVar(str: string, variables: { [name: string]: any }): string
+Replaces #{variableName} in string with given variables.
+
+**Params**:
+- ```str``` String to replace #{variableName} in
+- ```variables``` Object containing values for variable names (key is variableName)
+
+**Returns** String with replaced variables
+
+### strVar(str: string, variables: any[]): string
+Replaces #{variableName} in string with given variables
+
+**Params**:
+- ```str``` String to replace #{variableName} in
+- ```variables``` Array containing values for variables in order
+**Returns** String with replaced variable
+
+### colours 
+List of colours in Trackmania format (prefixed with $ and in 3 digit hex).
+
+### palette
+Server palette of colours defined in config.
+
+### countries
+List of Trackmania countries and country codes.
