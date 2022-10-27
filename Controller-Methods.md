@@ -54,7 +54,7 @@ Fetches map file from TMX via its TMX ID.
 - ```site``` Optional TMX site (TMNF by default)
 - ```Object``` containing map name and file content, or Error if unsuccessfull
 
-## Players
+## players
 
 ### get
 **(login: string): Readonly<tm.Player & { currentCheckpoints: Readonly<Readonly<tm.Checkpoint>[]> }> | undefined**  
@@ -84,7 +84,7 @@ All online players.
 ### count
 Number of online players.
 
-## Records
+## records
 
 ### getLocal
 **(login: string): tm.LocalRecord | undefined**  
