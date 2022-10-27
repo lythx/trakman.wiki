@@ -348,7 +348,7 @@ Outputs a debug message into the console.
 Outputs a trace message into the console.
 - ```lines``` Message lines
 
-## Jukebox
+## jukebox
 
 ### addToJukebox
 **(mapId: string, caller?: { login: string, nickname: string }, setAsNextMap?: true): Promise<void | Error>**  
@@ -481,13 +481,13 @@ All votes in runtime memory. Only votes for maps in the history, queue and the c
 
 ## state
 
-### remainingMapTime(): number
+### remainingMapTime
 Remaining map time in seconds.
 
-### remainingResultTime(): number
+### remainingResultTime
 Remaining result screen time in seconds.
 
-### current(): "race" | "result" | "transition" 
+### current
 Server state.
 
 ## admin
