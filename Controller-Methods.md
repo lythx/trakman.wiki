@@ -634,49 +634,6 @@ Number of muted players.
 ### guestCount
 Number of guests.
 
-## sendMessage
-**(message: string, login?: string, prefix: boolean = true): void**  
-Sends a server message.
-- ```message``` Message to be sent
-- ```login``` Optional player login (or comma-joined list of logins)
-
-## sendManialink
-**(manialink: string, login?: string, deleteOnClick: boolean = false, expireTime: number = 0): void**  
-Sends a server manialink.
-- ```manialink``` Manialink XML to be sent
-- ```login``` Optional player login (or comma-joined list of logins)
-- ```deleteOnClick``` Whether to remove the manialink on player interaction
-- ```expireTime``` Amount of time (in seconds) for the manialink to disappear
-
-## updatePlayerInfo
-**(...players: { login: string, nickname?: string, region?: string, title?: string }[]): Promise<void>**
-Updates player information in runtime memory and database.
-- ```players``` Objects containing player login and infos to update
-
-## addListener
-**(event: keyof tm.Events, callback: ((params: tm.Events[T]) => void | Promise<void>), prepend?: true): void**  
-Add callback function to execute on given event.
-- ```event``` Dedicated server callback event
-- ```callback``` Function to execute on event
-- ```prepend``` If set to true puts the listener on the beggining of the array (it will get executed before other listeners)
-
-**(event: (keyof tm.Events)[], callback: ((params: any) => void | Promise<void>), prepend?: true): void**  
-Add callback function to execute on given events.
-- ```event``` Array of dedicated server callback events
-- ```callback``` Function to execute on events
-- ```prepend``` If set to true puts the listener on the beggining of the array (it will get executed before other listeners)
-
-## removeListener
-**(callback: Function): void**  
-Removes event listener.
-- ```callback``` Callback function of the listener to remove
-
-## openManialink
-**(id: number, login: string): void**  
-Emits ManialinkClick for given player and actionId. Used for manialink interaction such as opening UI windows.
-- ```id``` Manialink ID
-- ```login``` Player login
-
 ## config
 
 ### controller
@@ -816,3 +773,46 @@ Server palette of colours defined in config.
 
 ### countries
 List of Trackmania countries and country codes.
+
+## sendMessage
+**(message: string, login?: string, prefix: boolean = true): void**  
+Sends a server message.
+- ```message``` Message to be sent
+- ```login``` Optional player login (or comma-joined list of logins)
+
+## sendManialink
+**(manialink: string, login?: string, deleteOnClick: boolean = false, expireTime: number = 0): void**  
+Sends a server manialink.
+- ```manialink``` Manialink XML to be sent
+- ```login``` Optional player login (or comma-joined list of logins)
+- ```deleteOnClick``` Whether to remove the manialink on player interaction
+- ```expireTime``` Amount of time (in seconds) for the manialink to disappear
+
+## updatePlayerInfo
+**(...players: { login: string, nickname?: string, region?: string, title?: string }[]): Promise<void>**
+Updates player information in runtime memory and database.
+- ```players``` Objects containing player login and infos to update
+
+## addListener
+**(event: keyof tm.Events, callback: ((params: tm.Events[T]) => void | Promise<void>), prepend?: true): void**  
+Add callback function to execute on given event.
+- ```event``` Dedicated server callback event
+- ```callback``` Function to execute on event
+- ```prepend``` If set to true puts the listener on the beggining of the array (it will get executed before other listeners)
+
+**(event: (keyof tm.Events)[], callback: ((params: any) => void | Promise<void>), prepend?: true): void**  
+Add callback function to execute on given events.
+- ```event``` Array of dedicated server callback events
+- ```callback``` Function to execute on events
+- ```prepend``` If set to true puts the listener on the beggining of the array (it will get executed before other listeners)
+
+## removeListener
+**(callback: Function): void**  
+Removes event listener.
+- ```callback``` Callback function of the listener to remove
+
+## openManialink
+**(id: number, login: string): void**  
+Emits ManialinkClick for given player and actionId. Used for manialink interaction such as opening UI windows.
+- ```id``` Manialink ID
+- ```login``` Player login
