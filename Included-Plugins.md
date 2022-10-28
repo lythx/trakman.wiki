@@ -6,7 +6,7 @@ List of plugins included by default with Trakman, might change anytime...
 
 The user interface plugin exists to provide a way for the players to visually interact with the controller and/or the dedicated server directly.
 
-The UI plugin depends on about every other included plugin and in vacuum provides about nothing of value.
+The UI plugin depends on about every other included plugin and source methods.
 
 ## Commands
 `since v0.1 or earlier`
