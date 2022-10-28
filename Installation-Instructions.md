@@ -7,7 +7,7 @@ To be able to use the controller, you obviously need to have a working dedicated
 First things first, it's likely a great idea to actually download the code.
 
 ### Via Git
-Probably the preferred method for those on adequate OSs (not Windows).
+Probably the preferred method for those with a keyboard.
 
 1. `$ git clone https://github.com/lythx/trakman.git --depth 1`.
 2. That's it. You can skip to configuration now.
