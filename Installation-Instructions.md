@@ -67,7 +67,7 @@ Before configuring this, please see the [wiki page](https://github.com/felacek/t
 - `LOG_LEVEL`: The level of logging (`1` - error, `2` - warn, `3` - info, `4` - debug, `5` - trace)
 If you don't plan on using Discord logging, the following lines in this section aren't necessary to fill out.
 
-If you want to use the Discord logging feature, please [take a look at the Discord webhook docs](https://support.discord.com/hc/en-us/articles/228383668-Intro-to-Webhooks) first.
+# If you want to use the Discord logging feature, please [take a look at the Discord webhook docs](https://support.discord.com/hc/en-us/articles/228383668-Intro-to-Webhooks) first.
 - `DISCORD_LOG_ENABLE`: Enable or disable sending logs to Discord (`YES` or `NO`)
 - `DISCORD_LOG_LEVEL`: The level of logging, affects only the webhook (`1` - error, `2` - warn, `3` - info, `4` - debug, `5` - trace)
 - `DISCORD_WEBHOOK_URL`: URL for the Discord webhook you've created
