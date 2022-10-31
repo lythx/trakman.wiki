@@ -2,6 +2,8 @@
 ## Preface
 There's already a script that does all the hard work for you, the only user input needed in this case is the database creation.
 
+It is assumed you're migrating from XASECO, by the way. Not one person cares about FAST.
+
 ## Create the database you want to migrate to
 There's plenty of tutorials all over the internet that will teach in you great detail on this topic. This isn't one of them.
 
