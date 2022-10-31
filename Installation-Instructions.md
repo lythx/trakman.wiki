@@ -79,7 +79,7 @@ If you want to use the Discord logging feature, please [take a look at the Disco
 After you've configured everything and ensured that no mistakes are to be found around those sacred files, you are finally ready to launch the controller.
 
 ### Obtain the project dependencies
-Open the terminal (or PowerShell) in the root directory of the project (where you unpacked the code or what dir git cloned it to)
+Open the terminal (or PowerShell) in the root directory of the project (where you unpacked the code or what dir git cloned it to), after that:
 1. Execute `$ npm i`, this will install all the project dependencies.
 2. If you don't have the `npm` command available, that means you did not install Node. Read the README.md more thoroughly!
 
@@ -89,4 +89,4 @@ Open the terminal (or PowerShell) in the root directory of the project (where yo
 3. If it didn't launch, it must have output an error message of some kind, that should be enough for you to figure out what went wrong.
 
 ## GG
-Have a nice gaming!!!
+Should it crash at any point, make sure to report that in the issues. Possibly a fix is already available via the dev branch...
