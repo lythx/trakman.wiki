@@ -1,3 +1,112 @@
+# UI Component Templates
+## StaticComponent
+Abstract class for static manialink components.  
+***Methods:***
+- **constructor(id: number, displayMode: DisplayMode)**  
+  - `id` Component manialink ID
+  - `displayMode` Events preset on which manialink will get displayed and hidden
+- **getRelativePosition(): { x: number, y: number, side: boolean }**   
+Gets position relative to other static manialinks based on config.
+  - `Returns` Object containing coordinates and side of the component
+- ***abstract* display(params?: any): void**    
+Displays the manialink to all the players**
+  - `params` Optional params
+- ***abstract* displayToPlayer(login: string, params?: any): void**  
+Displays the manialink to given player
+  - `login` Player login
+  - `params` Optional params
+- **hide(): void**  
+Hides the manialink for all players
+
+***Properties:***
+- `isDisplayed` Boolean indicating whether component should be displayed according to preset display mode.
+- `displayMode` Events preset on which manialink gets displayed and hidden
+- `id` Component manialink ID
+
+## DynamicComponent
+Abstract class for dynamic manialink components.
+
+***Methods:***
+- **constructor(id: number)**  
+  - `id` Component manialink ID
+- ***abstract* displayToPlayer(login: string, params?: any): void**  
+Displays the manialink to given player
+  - `login` Player login
+  - `params` Optional params
+- **hideToPlayer(login: string) : void**  
+Hides the manialink for given player
+  - `login` Player login  
+
+***Properties***:
+- `id` Component manialink ID
+
+## PopupWindow
+Abstract class for manialink popup windows.  
+*generic* `<DisplayParams = any>` DisplayParams is type passed from display function to construct functions.
+
+***Methods:***
+- **constructor(windowId: number, headerIcon: string, title: string, navbar: { name: string, actionId: number, privilege?: number }[] = [], windowHeight: number = config.windowHeight, windowWidth: number = config.windowWidth)**  
+  - `windowId` Window ID. All PopupWindows have the same manialink ID. Use openId to access this property
+  - `headerIcon` Header image url
+  - `title` Header title
+  - `navbar` Array of objects containing navbar entry name, action ID and optional privilege
+  - `windowHeight` Window height
+  - `window` Width Window width
+
+- **displayToPlayer(login: string, params?: DisplayParams, topRightText?: string, privilege?: number): Promise<void>**  
+Displays window to given player based on manialink XML strings returned by construct methods.
+  * @param `login` Player login
+  * @param `params` Display params to be passed to construct methods
+  * @param `topRightText` Text displayed in right part of the header
+  * @param `privilege` Player privilege
+
+- ***abstract* constructContent(login: string, params?: DisplayParams, privilege?: number): string | Promise<string>**  
+Method called on displayToPlayer. It returns manialink XML string to be displayed inside window content.
+  * @param `login` Player login
+  * @param `params` Display params passed to displayToPlayer
+  * @param `privilege` Player privilege
+  * @returns Content XML string
+  
+- ***abstract* constructFooter(login: string, params?: DisplayParams, privilege?: number): string | Promise<string>**  
+Method called on displayToPlayer. It returns manialink XML string to be displayed inside window footer.
+  * @param `login` Player login
+  * @param `params` Display params passed to displayToPlayer
+  * @param `privilege` Player privilege
+  * @returns Footer XML string
+
+- **constructNavbar(login: string, params?: DisplayParams, privilege?: number): string**  
+Method called on displayToPlayer, by default it constructs navbar from parameters passed to constructor.
+  * @param `login` Player login
+  * @param `params` Display params passed to displayToPlayer
+  * @param `privilege` Player privilege
+  * @returns Navbar XML string
+
+- **onOpen(info: tm.ManialinkClickInfo): void**  
+Method called on openId action ID. By default it displays the window to the player.
+  * @param `info` Manialink event info
+
+- **onClose(info: tm.ManialinkClickInfo): void**  
+Method called on openId action ID. By default it hides the window to the player.
+  * @param `info` Manialink event info
+
+***Properties:***  
+- `openId` Action ID used to open the window
+- `closeId` Action ID used to close the window
+- `headerIcon` Header image url
+- `title` Header title
+- `navbar` Navbar object
+- `navbarHeight` Navbar height
+- `windowWidth` Full window width
+- `windowHeight` Full window height
+- `contentWidth` Window content width (middle part)
+- `contentHeight` Window content height (middle part)
+- `headerHeight` Header height
+- `headerBackground` Header background colour
+- `background` Background colour
+- `margin` Margin between window parts
+- `footerHeight` Footer height
+- `headerPageWidth` Right header part width (usually used for page display)
+
 # UI Utils
 ## Grid
 Util to display tabular data in manialinks. It's used in almost every popup window and some static manialinks too.  
