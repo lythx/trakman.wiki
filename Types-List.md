@@ -149,7 +149,7 @@ Controller player record object
 Controller karma map vote object   
 - string `mapId`: Map UID   
 - string `login`: Player login   
-- -3 | -2 | -1 | 1 | 2 | 3 `vote`: Vote value   
+- enum[-3 | -2 | -1 | 1 | 2 | 3] `vote`: Vote value   
 - Date `date`: Vote date   
 
 ### TMXMap
