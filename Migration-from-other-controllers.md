@@ -1,4 +1,5 @@
-# Preface
+# Migration
+## Preface
 There's already a script that does all the hard work for you, the only user input needed in this case is the database creation.
 
 ## Create the database you want to migrate to
