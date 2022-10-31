@@ -481,14 +481,20 @@ All votes in runtime memory. Only votes for maps in the history, queue and the c
 
 ## state
 
-### remainingMapTime
-Remaining map time in seconds.
+### remainingRaceTime
+Remaining race time in seconds.
 
 ### remainingResultTime
 Remaining result screen time in seconds.
 
 ### current
 Server state.
+
+### raceTimeLimit
+Race time limit in the current round.
+
+### resultTimeLimit
+Result time limit in the current round.
 
 ## admin
 
