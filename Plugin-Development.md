@@ -146,9 +146,9 @@ With our fresh knowledge, we can now fill in the `commands` array with `tm.Comma
   privilege: 0
  },
 ```
-As you could guess, the command needs to be registered for us to actually use it, that is done by invoking the controller method `addCommand`:
+As you could guess, the command needs to be registered for us to actually use it, that is done by invoking the controller method `tm.commands.add`:
 ```typescript
-for (const command of commands) { tm.addCommand(command) }
+tm.commands.add(...commands)
 ```
 Your command is ready to use after that (that is, if you didn't just copy without changing), enjoy.
 
