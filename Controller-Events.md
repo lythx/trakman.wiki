@@ -16,6 +16,7 @@ tm.addListener('PlayerJoin', (player) => {
 ## Events list
 See the [list of types](https://github.com/felacek/trakman/wiki/Types-List) for additional information regarding returned parameters.
 - `Startup` ('result' | 'race') - Triggered on startup, after all core services are ready. Passes current server state as parameter
+- `ServerStateChanged` (ServerState) - Triggered on dedicated server state change
 - `PlayerChat` (MessageInfo) - Triggered after every player message
 - `PlayerJoin` (JoinInfo) - Triggered after player joins the server
 - `PlayerLeave` (LeaveInfo) - Triggered after player leaves the server
