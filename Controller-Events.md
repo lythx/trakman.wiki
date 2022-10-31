@@ -51,13 +51,10 @@ See the [list of types](https://github.com/felacek/trakman/wiki/Types-List) for 
 
 ## Dedicated server events
 These events do not have a controller counterpart either because they are undone yet, unneeded or simply too obscure.
-- `TrackMania.BeginRace` - Appears to be a crappy version of `TrackMania.BeginChallenge`. Potentially unneeded
-- `TrackMania.EndRace` - Appears to be a crappy version of `TrackMania.EndChallenge`. Potentially unneeded
-- `TrackMania.BeginRound` - Triggered after a new round starts in rounds-based gamemodes. TODO
-- `TrackMania.EndRound` - Triggered after a round ends in rounds-based gamemodes. TODO
-- `TrackMania.StatusChanged` - Triggered when server is changing states during startup and/or during gameplay. TODO
-- `TrackMania.BillUpdated` - Certainly has something to do with copper payments. For now, TODO 
-- `TrackMania.ChallengeListModified` - Triggered when.. well.. the challenge list gets modified. TODO
-- `TrackMania.PlayerIncoherence` - Triggered when a player gets redtime. Potentially unneeded
-- `TrackMania.Echo` - Presumably triggered when `Echo` method is executed. [See here](https://methods.xaseco.org/methodstmf.php#69), potentially unneeded
-- `TrackMania.VoteUpdated` - Callvote specific event, seeing how redundant that system is, this event is useless
+- `TrackMania.BeginRace` - Appears to be the same as `TrackMania.BeginChallenge` but passes less information
+- `TrackMania.EndRace` - Appears to be the same as `TrackMania.EndChallenge` but passes less information
+- `TrackMania.BeginRound` - Triggered after a new round starts in rounds-based gamemodes.
+- `TrackMania.EndRound` - Triggered after a round ends in rounds-based gamemodes.
+- `TrackMania.PlayerIncoherence` - Triggered when a player gets redtime.  
+- `TrackMania.Echo` - Presumably triggered when `Echo` method is executed. [See here](https://methods.xaseco.org/methodstmf.php#69)
+- `TrackMania.VoteUpdated` - Callvote specific event, the controller has internal voting system so callvotes are disabled
