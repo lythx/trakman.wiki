@@ -1,228 +1,458 @@
-This is a list of all the types included with the controller (may not be up to date so be careful)
+# Controller Types
 
-Properties with (???) have no proper description (as in, I have no clue what it means)
-## Basic types
-#### TMChallenge
-- string `id` - The challenge UId
-- string `name` - The challenge name
-- string `fileName` - The challenge file location (Relative to `GameData/Tracks` directory)
-- string `author` - The challenge author
-- string `environment` - The challenge environment (`Stadium`, `Desert`, etc.)
-- string `mood` - The challenge mood (`Sunrise`, `Night`, etc.)
-- number `bronzeTime` - The bronze medal time
-- number `silverTime` - The silver medal time
-- number `goldTime` - The gold medal time
-- number `authorTime` - The author medal time
-- number `copperPrice` - The coppers 'price' of the track
-- boolean `lapRace` - Whether the track is a multilap
-- number `lapAmount` - Amount of laps
-- number `checkpointsAmount` - Amount of checkpoints
-#### TMCall
-- string `method` - Dedicated server method name
-- any[] `params?` - Optional parameters for the specified method
-- boolean `expectsResponse?` - Whether to wait for the response from the server
-#### TMCheckpoint
-- number `index` - Checkpoint index
-- number `time` - Time at which the checkpoint was crossed
-- number `lap` - Current player lap
-#### TMCommand
-- string[] `aliases` - Possible aliases for a command
-- string `help?` - Optional help for a command
-- { name: string, type?:  'int' | 'double' | 'boolean' | 'time' | 'multiword', optional?: true}[] `params?` - Optional parameters for a command 
-- Function `callback` - Function to be executed
-- number `privilege` - Privilege level for a command
-#### TMDedi
-- string `login` - Login of the Dedimania record holder
-- string `nickName` - Nickname of the Dedimania record holder
-- number `score` - Time of the Dedimania record
-- number[] `checkpoints` - Checkpoint times of the Dedimania record
-#### TMEvent
-- string `event` - The event name
-- Function `callback` - Function to be executed
-#### TMGame
-- number `gameMode` - Number of the gamemode
-- number `chatTime` - Amount of time (in msec) to be spent at scoretable
-- number `challengeNo` - Amount of challenges in the playlist
-- number `roundsPointsLimit` - Amount of points to end the map in rounds mode
-- boolean `roundsUseNewRules` - Use "New Rules" (???) in rounds mode
-- number `roundsForcedLaps` - Amount of forced laps in rounds mode
-- number `timeAttackLimit` - Amount of time (in msec) to be spent in race
-- number `timeAttackSynchStartPeriod` - Amount of time (in msec) to be added to the start countdown
-- number `teamPointsLimit` - Amount of points to end the map in teams mode
-- number `teamMaxPoints` - Same as above (???)
-- boolean `teamUseNewRules` - Use "New Rules" (???) in teams mode
-- number `lapsNo` - Amount of laps on the current track (laps mode only???)
-- number `lapsTimeLimit` - Amount of time left for players to finish the track after the leader in laps mode (???)
-- number `finishTimeout` - Amount of time left for players to finish the track after the leader in rounds mode (???)
-- number `allWarmUpDuration` - Duration of the warm-up in rounds mode
-- boolean `disableRespawn` - Whether respawning on the checkpoints is disabled
-- boolean `forceShowAllOpponents` - Whether to force display of all opponents
-- number `roundsPointsLimitNewRules` - Amount of points to end the map in rounds mode when using "New Rules" (???)
-- number `teamPointsLimitNewRules` - Amount of points to end the map in teams mode when using "New Rules" (???)
-- number `cupPointsLimit` - Amount of points to be gained to win in cup mode
-- number `cupRoundsPerChallenge` - Amount of times the challenge will be replayed until skip in cup mode
-- number `cupWinnersNo` - Amount of winners in cup mode (???)
-- number `cupWarmUpDuration` - Duration of the warm-up in cup mode
-#### TMMessage
-- string `id` - Identifier of the message
-- string `login` - Message author login
-- string `text` - Text of the message
-- Date `date` - Timestamp of the message
-#### TMPlayer
-- number `playerId` - Identifier of the player
-- string `login` - Login of the player
-- string `nickName` - Nickname of the player
-- string `nation` - Nation of the player (top level, no subregions)
-- string `nationCode` - Three-letter code of the player's nation (in-game codes are used)
-- string `region` - Full zone of the player
-- number `timePlayed` - Amount of time the player spent on the server (database value)
-- number `joinTimestamp` - Timestamp indicating the beginning of the last player session
-- TMCheckpoint[] `checkpoints` - Current player checkpoints
-- string `ip` - Internet protocol (version 4) address of the player
-- boolean `isUnited` - Whether player account is united
-- number `visits` - Amount of player visits
-- number `wins` - Amount of wins the player had
-- number `privilege` - Privilege level of the player
-- boolean `isSpectator` - Whether the player is in spec-mode
-#### TMRecord
-- string `challenge` - The challenge UId
-- string `login` - Login of the record holder
-- number `score` - Time of the record
-- Date `date` - Timestamp of the record
-- number[] `checkpoints` - Checkpoint times of the record
-#### TMVote
-- string `mapId` - The map UId
-- string `login` - The player login
-- number `vote` - The vote value
-- Date `date` - The date of the vote
-## TMX types
-These are the types used by TM Exchange service
-#### TMXComment
-- string `author` - Comment author (???)
-- string `text` - Comment text (???)
-- Date `date` - Comment date
-#### TMXFileData
-- string `name` - Name of the file
-- string `content` - Contents of the file (toString()'d)
-#### TMXReplay
-- number `id` - Identifier of the replay
-- number `userId` - Identifier of the TMX user
-- string `name` - Name of the TMX user
-- number `time` - Time of the replay
-- Date `recordDate` - Date at which the replay was submitted
-- Date `trackDate` - Date at which the track was last updated
-- any `approved` - (???)
-- number `leaderboardScore` - Leaderboard score of the replay (LB points)
-- any `expires` - (???)
-- any `lockspan` - (???)
-- string `url` - Download URL of the replay
-#### TMXTrackInfo
-- number `id` - Identifier of the track
-- string `name` - Name of the track
-- number `authorId` - Identifier of the track author
-- string `author` - Name of the track author
-- Date `uploadDate` - Date at which the track was first uploaded
-- Date `lastUpdateDate` - Date at which the track was last updated
-- string `type` - Track type (`Stunts`, `Platform`, `Normal`, etc.)
-- string `environment` - Track environment (`Stadium`, `Coast`, etc.)
-- string `mood` - Track mood (`Night`, `Sunrise`, etc.)
-- string `style` - Track style (`LOL`, `Fullspeed`, etc.)
-- string `routes` - Track routes (`Single`, `Multi`, etc.)
-- string `length` - Approximate track length (author time dependent)
-- string `difficulty` - Track difficulty (`Lunatic`, `Hard`, etc.)
-- number `leaderboardRating` - Current leaderboard rating of the track
-- string `game` - Game for which the track was built (???)
-- string `comment` - Author comments for the track
-- number `commentsAmount` - Amount of user comments on the track
-- number `awards` - Amount of user awards on the track
-- string `pageUrl` - TM Exchange URL of the track
-- string `screenshotUrl` - Custom user screenshot URL
-- string `thumbnailUrl` - Default track thumbnail URL
-- string `downloadUrl` - Track download URL
-- TMXReplay[] `replays` - Currently available replays on the track
-## Event return types
-#### BeginChallengeInfo
-Readonly version of `TMChallenge` with:
-- TMRecord[] `records` - Current challenge records
-#### ChallengeDedisInfo
-Readonly version of `TMChallenge` with:
-- TMDedi[] `dedis` - Current challenge Dedimania records
-#### CheckpointInfo
-Readonly fusion of `TMPlayer` & `TMCheckpoint`
-#### DediRecordInfo
-Readonly fusion of `TMPlayer` & `TMDedi` with:
-- number `position` - Position of the player
-- number `previousPosition` - Previous position of the player (`-1` if none)
-- number `previousScore` - Previous score of the player
-#### EndChallengeInfo
-Same as `TMChallenge` with:
-- TMRecord[] `records` - Current challenge records
-- boolean `isRestarted` - Whether challenge is being restarted
-- boolean `wasWarmUp` - Whether previous race was a warm-up (???)
-- boolean `continuesOnNextChallenge` - Whether the race should skip to the next map (cup mode???)
-#### FinishInfo
-Readonly fusion of `TMPlayer` & `TMRecord` without Date `date`
-#### GameInfo
-Readonly version of `TMGame`
-#### InfoChangedInfo
-- string `login` - The player login
-- string `nickName` - The player nickname
-- number `id` - The player identifier
-- number `teamId` - The player team identifier (???)
-- number `ladderRanking` - The player ladder ranking
-- number `forceSpectator` - The player forcespec mode (???)
-- boolean `isReferee` - Whether the player is a referee
-- boolean `isPodiumReady` - (???)
-- boolean `isUsinStereoscopy` - (???)
-- boolean `isManagedByOtherServer` - (???)
-- boolean `isServer` - Whether the player is ... the server ..?
-- boolean `hasPlayerSlot` - Whether the player has a reserved player slot
-- boolean `isSpectator` - Whether the player is a spectator
-- boolean `isTemporarySpectator` - (???)
-- boolean `isPureSpectator` - (???)
-- boolean `autoTarget` - Whether the player has autotarget in spec-mode
-- number `currentTargetId` - Identifier of the player currently being watched by the spectator
-#### JoinInfo
-Readonly version of `TMPlayer`
-#### LeaveInfo
-Readonly version of `TMPlayer` without boolean `isSpectator`, with:
-- number `sessionTime` - Amount of time the player spent on the server
-#### ManialinkClickInfo
-Readonly version of `TMPlayer` with:
-- number `answer` - ActionID of the clicked manialink
-#### MessageInfo
-Readonly version of `TMPlayer` with:
-- string `text` - The message text
-#### RecordInfo
-Readonly fusion of `TMPlayer` & `TMRecord`
-- number `position` - Position of the player
-- number `previousPosition` - Previous position of the player (`-1` if none)
-- number `previousScore` - Previous score of the player
-## Miscellaneous types
-#### CallResponse
-- string `method` - The executed method name
-- any[] `params` - Returned parameters for the method
-#### DBPlayerInfo
-Readonly version of `TMPlayer` without number `joinTimestamp`, boolean `isSpectator` & TMCheckpoint[] `checkpoints`
-#### LocalRecord
-Same as `RecordInfo` without number `previousPosition` & number `previousScore`
-#### ServerInfo
-- string `name` - The server name
-- string `comment` - The server comment
-- string `password` - The server player password
-- string `passwordForSpectator` - The server spectator password
-- number `currentMaxPlayers` - Current round max players amount
-- number `nextMaxPlayers` - Next round max players amount
-- number `currentMaxSpectators` - Current round max spectators amount
-- number `nextMaxSpectators` - Next round max spectators amount
-- boolean `isP2PUpload` - Whether peer-to-peer upload is enabled
-- boolean `isP2PDownload` - Whether peer-to-peer download is enabled
-- number `currentLadderMode` - Current round ladder mode (`1` = Enabled, `0` = Disabled)
-- number `nextLadderMode` - Next round ladder mode (`1` = Enabled, `0` = Disabled)
-- number `currentVehicleNetQuality` - Current round vehicle quality (`1` = Good, `0` = Bad)
-- number `nextVehicleNetQuality` - Next round vehicle quality (`1` = Good, `0` = Bad)
-- number `currentCallVoteTimeOut` - Current round callvote timeout time
-- number `nextCallVoteTimeOut` - Next round callvote timeout time
-- number `callVoteRatio` - Current callvote ratio
-- boolean `allowChallengeDownload` - Whether challenge downloads are enabled
-- boolean `autoSaveReplays` - Whether replay autosaving is enabled
+### Map
+Controller map object   
+- string `id`: Map UID   
+- string `name`: Map name   
+- string `fileName`: Map file location (Relative to GameData/Tracks directory)   
+- string `author`: Map author login   
+- enum['Stadium' | 'Island' | 'Desert' | 'Rally' | 'Bay' | 'Coast' | 'Snow'] `environment`: Map environment ('Stadium', 'Island', etc.)   
+- enum['Sunrise' | 'Day' | 'Sunset' | 'Night'] `mood`: Map mood ('Sunrise', 'Night', etc.)   
+- number `bronzeTime`: Bronze medal time   
+- number `silverTime`: Silver medal time   
+- number `goldTime`: Gold medal time   
+- number `authorTime`: Author medal time   
+- number `copperPrice`: Coppers "price" of the map   
+- boolean `isLapRace`: Whether the map is multilap   
+- Date `addDate`: Date on which the map got added to the controller database   
+- boolean `isNadeo`: Whether the map is made by Nadeo   
+- boolean `isClassic`: Whether the map is an TMX classic   
+- number `voteCount`: Amount of karma votes for the map   
+- number `voteRatio`: Map karma vote ratio (0 to 100)   
+- number `lapsAmount`: Amount of laps (undefined if the map was never played)   
+- number `checkpointsAmount`: Amount of checkpoints (undefined if the map was never played)   
+- number `leaderboardRating`: Map TMX leaderboard rating (undefined if the map was never fetched from TMX)   
+- number `awards`: Map TMX awards (undefined if the map was never fetched from TMX)   
+
+### Player
+Controller online player object   
+- number `id`: Player server ID (assigned by the dedicated server when the player connects). Ranges from 0 to 250, inclusive (0 is the server account).
+- string `login`: Player login   
+- string `nickname`: Player nickname   
+- string `country`: Player country ('France', 'Poland', etc.)   
+- string `countryCode`: 3 letter country code ('POL', 'FRA', etc.)   
+- string `region`: Player region eg. Russia|Moscow, Serbia|Beograd   
+- number `timePlayed`: Player total playtime (doesn't include current session)   
+- number `joinTimestamp`: Player server join timestamp   
+- Checkpoint[] `currentCheckpoints`: Current player checkpoint times   
+- number `visits`: Player server visit count   
+- string `ip`: Player ip address   
+- boolean `isUnited`: Whether player account is United   
+- number `ladderPoints`: Player ladder points   
+- number `ladderRank`: Player ladder rank   
+- Date `lastOnline`: Player last leave date (undefined if the player never visited the server before)   
+- string `title`: Player title ('Player', 'Admin', etc.)   
+- number `wins`: Player wins count   
+- number `privilege`: Player privilege level   
+- boolean `isSpectator`: Whether the player is in the spectator mode   
+- number `rank`: Player server rank (undefined if the player doesn't have any record)   
+- number `average`: Player average server map rank   
+
+### OfflinePlayer
+Controller offline player object   
+- string `login`: Player login   
+- string `nickname`: Player nickname   
+- string `country`: Player country ('France', 'Poland', etc.)   
+- string `countryCode`: 3 letter country code ('POL', 'FRA', etc.)   
+- string `region`: Player region eg. Russia|Moscow, Serbia|Beograd   
+- number `timePlayed`: Player total playtime (doesn't include current session)   
+- number `visits`: Player server visit count   
+- boolean `isUnited`: Whether player account is United   
+- number `wins`: Player wins count   
+- number `privilege`: Player privilege level   
+- Date `lastOnline`: Player last leave date (undefined if the player never visited the server before)   
+- number `rank`: Player server rank (undefined if the player doesn't have any record)   
+- number `average`: Player average server map rank 
+  
+### CallParams
+Trackmania dedicated server call parameters
+
+### Call
+Trackmania dedicated server call object   
+- string `method`: Dedicated server method name   
+- CallParams[] `params?`: Call parameters   
+
+### Command
+Controller command object   
+- string[] `aliases`: Aliases that can be used to call the command in the chat   
+- string `help`: Short command description   
+- `params`: Command parameters   
+  - string `name`: Parameter name   
+  - enum['int' | 'double' | 'boolean' | 'time' | 'player' | 'offlinePlayer' | 'multiword'] `type`: Parameter type   
+  - (string | number)[] `validValues`: If set only the given values will be considered valid   
+  - boolean `optional`: Whether the parameter is optional  
+- Function `callback`: Callback function to execute on command call   
+- number `privilege`: Player privilege required to call the command
+
+### BanlistEntry
+Controller ban object   
+- string `ip`: Banned player ip   
+- string `login`: Banned player login   
+- string | undefined `nickname`: Banned player nickname (undefined if the player is not in the database)   
+- Date `date`: Date of the ban   
+- string `callerLogin`: Login of the admin who banned the player   
+- string `callerNickname`: Nickname of the admin who banned the player   
+- string | undefined `reason`: Ban reason (undefined if wasn't specified)   
+- Date | undefined `expireDate`: Ban expire date (undefined if wasn't specified)
+
+### BlacklistEntry
+Controller blacklist object   
+- string `login`: Blacklisted player login   
+- string | undefined `nickname`: Blacklisted player nickname (undefined if the player is not in the database)   
+- Date `date`: Date on which the player got blacklisted   
+- string `callerLogin`: Login of the admin who blacklisted the player   
+- string `callerNickname`: Nickname of the admin who blacklisted the player   
+- string | undefined `reason`: Blacklist reason (undefined if wasn't specified)   
+- Date | undefined `expireDate`: Blacklist expire date (undefined if wasn't specified)   
+
+### MutelistEntry
+Controller mute object   
+- string `login`: Muted player login   
+- string | undefined `nickname`: Muted player nickname (undefined if the player is not in the database)   
+- Date `date`: Date of the mute   
+- string `callerLogin`: Login of the admin who muted the player   
+- string `callerNickname`: Nickname of the admin who muted the player   
+- string | undefined `reason`: Mute reason (undefined if wasn't specified)   
+- Date | undefined `expireDate`: Mute expire date (undefined if wasn't specified)   
+
+### GuestlistEntry
+Controller guest object   
+- string `login`: Guest login   
+- string | undefined `nickname`: Guest nickname (undefined if the player is not in the database)   
+- Date `date`: Date on which the guest got added   
+- string `callerLogin`: Login of the admin who added the guest   
+- string `callerNickname`: Nickname of the admin who added the guest   
+
+### Checkpoint
+Controller checkpoint object   
+- number `index`: Checkpoint index   
+- number `time`: Checkpoint time   
+- number `lap`: Checkpoint lap 
+  
+### Message
+Controller chat message object   
+- string `login`: Player login   
+- string `nickname`: Player login   
+- string `text`: Message text   
+- Date `date`: Message date   
+
+### Record
+Controller player record object   
+- string `map`: Map UID   
+- string `login`: Player login   
+- number `time`: Finish time   
+- Date `date`: Record date   
+- number[] `checkpoints`: Checkpoint times   
+- string `nickname`: Player nickname  
+ 
+### Vote
+Controller karma map vote object   
+- string `mapId`: Map UID   
+- string `login`: Player login   
+- -3 | -2 | -1 | 1 | 2 | 3 `vote`: Vote value   
+- Date `date`: Vote date   
+
+### TMXMap
+TMX map object   
+- string `id`: Map UID   
+- number `TMXId`: Map TMX ID   
+- string `name`: Map name   
+- number `authorId`: Map author TMX ID   
+- string `author`: Map author login   
+- Date `uploadDate`: Date on which the map was uploaded to TMX   
+- Date `lastUpdateDate`: Date on which the current version of the map was uploaded to TMX   
+- string `type`: TMX map type ('Race', 'Stunts', etc.)   
+- enum['Stadium' | 'Island' | 'Desert' | 'Rally' | 'Bay' | 'Coast' | 'Snow'] `environment`: Map environment ('Stadium', 'Island', etc.)   
+- enum['Sunrise' | 'Day' | 'Sunset' | 'Night'] `mood`: Map mood ('Sunrise, 'Night', etc.)   
+- string `style`: Map TMX style (eg. Full Speed, LOL)   
+- string `routes`: Map TMX routes (Single, Multi, Symmetrical)   
+- string `length`: Map TMX length, determined by the map author time eg. 1m30s etc.   
+- enum['Beginner' | 'Intermediate' | 'Expert' | 'Lunatic'] `difficulty`: Map TMX difficulty ('Beginner', 'Expert', etc.)   
+- number `leaderboardRating`: Map TMX leaderboard rating   
+- string `game`: Map TMX game, the version of the game the map was built in, eg. TMUF, TMNF etc.   
+- string `comment`: Map TMX comment   
+- number `commentsAmount`: Number of TMX player comments for the map   
+- number `awards`: Map TMX awards count   
+- string `pageUrl`: Map TMX page url   
+- string `screenshotUrl`: Map TMX screenshot url   
+- string `thumbnailUrl`: Map TMX thumbnail url   
+- string `downloadUrl`: Map file download url   
+- boolean `isClassic`: Whether the map is an TMX classic   
+- boolean `isNadeo`: Whether the map is made by Nadeo   
+- TMXReplay[] `replays`: Map TMX replays (includes replays from previous versions of the map)   
+- TMXReplay[] `validReplays`: Map TMX valid replays (only ones driven on current version of the map)   
+
+### TMXReplay
+TMX replay object   
+- number `id`: TMX replay ID   
+- number `userId`: Player TMX ID   
+- string `name`: Player TMX name   
+- number `time`: Finish time   
+- Date `recordDate`: Record date   
+- Date `mapDate`: Date on which the map version the replay was driven on was uploaded to TMX   
+- any `approved`: Somehow related to puzzle replays   
+- number `leaderboardScore`: Replay TMX leaderobard score   
+- any `expires`: Somehow related to puzzle replays   
+- any `lockspan`: Replay lock period after upload (puzzle maps only)   
+- string `url`: Replay file download url   
+
+### ServerInfo
+Server information object   
+- string `name`: The server name   
+- string `comment`: The server comment   
+- string `password`: The server player password   
+- string `passwordForSpectator`: The server spectator password   
+- number `currentMaxPlayers`: Current round max players amount   
+- number `nextMaxPlayers`: Next round max players amount   
+- number `currentMaxSpectators`: Current round max spectators amount   
+- number `nextMaxSpectators`: Next round max spectators amount   
+- boolean `isP2PUpload`: Whether peer-to-peer upload is enabled   
+- boolean `isP2PDownload`: Whether peer-to-peer download is enabled   
+- number `currentLadderMode`: Current round ladder mode (1 = Enabled, 0 = Disabled)   
+- number `nextLadderMode`: Next round ladder mode (1 = Enabled, 0 = Disabled)   
+- number `currentVehicleNetQuality`: Current round vehicle quality (1 = Good, 0 = Bad)   
+- number `nextVehicleNetQuality`: Next round vehicle quality (1 = Good, 0 = Bad)   
+- number `currentCallVoteTimeOut`: Current round callvote timeout time   
+- number `nextCallVoteTimeOut`: Next round callvote timeout time   
+- number `callVoteRatio`: Current callvote ratio   
+- boolean `allowMapDownload`: Whether map downloads are enabled   
+- boolean `autoSaveReplays`: Whether replay autosaving is enabled   
+- string `login`: The server account login   
+- number `id`: The server account ID, always 0   
+- string `zone`: The server account zone (region)   
+- string `ipAddress`: The server public IP address   
+- boolean `isUnited`: Whether the server account is paid (has the key specified in config)   
+- string `game`: Dedicated server game version (for TMF, this is always TmForever)   
+- string `version`: Dedicated server executable version (for TMF, the latest version is v2011-02-21)   
+- string `build`: Dedicated server executable build (for TMF, the latest build is 2.11.26) 
+  
+### BillUpdatedInfo
+Object containing Trackmania coppers bill state information. Created and emitted on the [BillUpdated event](https://github.com/lythx/trakman/wiki/Controller-Events#events-list)
+- number `id`: Bill ID   
+- number `state`: Bill state ID   
+- string `stateName`: Bill state name   
+- number `transactionId`: Transaction ID   
+
+### InfoChangedInfo
+Object containing player state information. Created and emitted on the [PlayerInfoChanged event](https://github.com/lythx/trakman/wiki/Controller-Events#events-list)
+- string `login`: Player login   
+- string `nickname`: Player nickname   
+- number `id`: Player server ID (assigned by the dedicated server when the  
+- number `teamId`: Possibly leftover from earlier versions? Usually undefined or 0.   
+- number `ladderRanking`: Player ladder rank   
+- number `forceSpectator`: Player forcespec mode (0 - not forced, 1 - forcespec, 2 - forceplay)   
+- boolean `isReferee`: Whether the player   
+- boolean `isPodiumReady`: Might be cup mode related   
+- boolean `isUsingStereoscopy`: Whether the player is using 3D mode   
+- boolean `isManagedByOtherServer`: Related to relay servers, unsupported   
+- boolean `isServer`: Whether the player is ... the server ..?   
+- boolean `hasPlayerSlot`: Whether the player has a reserved player slot   
+- boolean `isSpectator`: Whether the player is a spectator   
+- boolean `isTemporarySpectator`: Whether the player is in spectator mode temporarily (eg. result screen, inbetween rounds)   
+- boolean `isPureSpectator`: Seems to be always the same as isSpectator   
+- boolean `autoTarget`: Whether the player has autotarget enabled in spec-mode   
+- number `currentTargetId`: Identifier of the player currently being watched by the spectator   
+
+### PrivilegeChangedInfo
+Object containing player controller privilege information. Created and emitted on the [PrivilegeChange event](https://github.com/lythx/trakman/wiki/Controller-Events#events-list)
+- OfflinePlayer `player`: Player object (undefined if the player is not in the database)   
+- string `login`: Player login   
+- number `newPrivilege`: New player privilege level   
+- number `previousPrivilege`: Previous player privilege level   
+- `caller`: Object containing information about player who changed the privilege (undefined if not specified)   
+  - string, `login`: Caller player login   
+  - string `nickname`: Caller player nickname  
+ 
+### KarmaVoteInfo
+Object containing map karma vote information. Created and emitted on the [KarmaVote event](https://github.com/lythx/trakman/wiki/Controller-Events#events-list)
+- string `mapId`: Map UID   
+- string `login`: Player login   
+- enum[-3 | -2 | -1 | 1 | 2 | 3] `vote`: Vote value   
+- Date `date`: Vote date   
+
+### Listener
+Controller event listener object   
+- (keyof Events) | (keyof Events)[] `event`: Event name or an array of event names # TODO 
+- Function `callback`: Callback function to execute on the event
+
+### Game
+Game information object   
+- number `gameMode`: Current server gamemode (Rounds (0), TimeAttack (1), Team (2), Laps (3), Stunts (4), Cup (5))   
+- number `resultTime`: Amount of time (in msec) to be spent at scoretable   
+- number `mapIndex`: Index of the currently played map   
+- number `roundsPointsLimit`: Amount of points to end the map in rounds mode   
+- boolean `roundsPointSystemType`: Points system type used in rounds mode   
+- number `roundsModeLapsAmount`: Amount of forced laps in rounds mode   
+- number `timeAttackLimit`: Amount of time (in msec) to be spent in race   
+- number `countdownAdditionalTime`: Amount of time (in msec) to be added to the start countdown   
+- number `teamPointsLimit`: Amount of points to end the map in teams mode   
+- number `teamMaxPoints`: Teams mode related   
+- boolean `teamPointSystemType`: Points system type used in teams mode   
+- number `lapsModeLapsAmount`: Amount of laps in laps mode   
+- number `lapsModeFinishTimeout`: Amount of time left for players to finish the track after the leader in laps mode   
+- number `roundsModeFinishTimeout`: Amount of time left for players to finish the track after the leader in rounds mode   
+- number `warmUpDuration`: Duration of the warm-up in rounds mode   
+- boolean `disableRespawn`: Whether disabled respawning on checkpoints is active   
+- boolean `forceShowOpponents`: Whether force display of all opponents is enabled   
+- number `roundsPointLimitSystemType`: Rounds mode related   
+- number `teamPointLimitSystemType`: Teams mode related   
+- number `cupPointsLimit`: Amount of points to be gained to win in cup mode   
+- number `cupRoundsPerMap`: Amount of times the map will be replayed until skip in cup mode   
+- number `cupWinnersAmount`: Amount of winners in cup mode   
+- number `cupWarmUpDuration`: Duration of the warm-up in cup mode 
+
+### PlayerDataUpdatedInfo
+Object containing player information. Created and emitted on the [PlayerDataUpdated event](https://github.com/lythx/trakman/wiki/Controller-Events#events-list)
+- string, `login`: Player login   
+- string, `nickname`: Player nickname (undefined if wasn't changed)   
+- string, `title`: Player controller title ('Player', 'Admin', etc.) (undefined if wasn't changed)   
+- `country`: Object containing player country information (undefined if wasn't changed)   
+  - string `name`: Player country ('France', 'Poland', etc.)   
+  - string `code`: 3 letter country code ('POL', 'FRA', etc.)   
+  - string `region`: Player region eg. Russia|Moscow, Serbia|Beograd   
+
+### TrackmaniaMapInfo
+Map object received from certain dedicated server callbacks and methods   
+- string `Uid`: Map UID   
+- string `Name`: Map name   
+- string `FileName`: Map file location (Relative to GameData/Tracks directory)   
+- string `Author`: Map author login   
+- string `Environnement`: Map environment ('Stadium', 'Island', etc.)   
+- string `Mood`: Map mood ('Sunrise, 'Night', etc.)   
+- number `BronzeTime`: Bronze medal time   
+- number `SilverTime`: Silver medal time   
+- number `GoldTime`: Gold medal time   
+- number `AuthorTime`: Author medal time   
+- number `CopperPrice`: Coppers "price" of the map   
+- boolean `LapRace`: Whether the map is multilap   
+- number `NbLaps`: Amount of laps (certain methods (eg. GetChallengeInfo, GetNextChallengeInfo) return -1 here for some reason)   
+- number `NbCheckpoints`: Amount of checkpoints (certain methods (eg. GetChallengeInfo, GetNextChallengeInfo) return -1 here for some reason)
+   
+### TrackmaniaRankingInfo
+Ranking object received from EndChallenge and EndRace dedicated server callbacks   
+- string `Login`: Player login   
+- string `NickName`: Player nickname   
+- number `PlayerId`:  
+- number `Rank`: Rank on the last race   
+- number `BestTime`: Player best finish time   
+- number[] `BestCheckpoints`: Player checkpoints in the best run   
+- number `Score`: Probably stunts mode related   
+- number `NbrLapsFinished`: Amount of finished laps   
+- number `LadderScore`: Player ladderpoints amount   
+
+### TrackmaniaPlayerInfo
+Player object received from certain dedicated server callbacks and methods   
+- string `Login`: Player login   
+- string `NickName`: Player nickname   
+- number `PlayerId`:  
+- number `TeamId`: Possibly leftover from earlier versions? Usually undefined or 0.   
+- number `SpectatorStatus`: Integer representing the player spectator status .  
+- number `LadderRanking`: Player ladder ranking   
+- number `Flags`: Integer representing player status (forceSpectator + isReferee * 10 + isPodiumReady * 100 + isUsingStereoscopy * 1000 + isManagedByAnOtherServer * 10000 + isServer * 100000 + hasPlayerSlot * 1000000).
+- readonly [string, string, string, string] `"TrackMania.VoteUpdated"`: Object containing event names and types that get passed as parameters 
+
+### Events
+Object containing event names and types that get passed as parameters
+- enum['result', 'race'] `Startup`
+- ServerState `ServerStateChanged`
+- MessageInfo `PlayerChat`
+- JoinInfo `PlayerJoin`
+- LeaveInfo `PlayerLeave`
+- RecordInfo `LocalRecord`
+- FinishInfo `PlayerFinish`
+
+TODO
+
+### JoinInfo
+ Object containing player information. Created and emitted on the [PlayerJoin event](https://github.com/lythx/trakman/wiki/Controller-Events#events-list)
+
+TODO
+
+### EndMapInfo
+Object containing map information. Created and emitted on the [EndMap event](https://github.com/lythx/trakman/wiki/Controller-Events#events-list)
+- Readonly<Readonly<LocalRecord>[]> `localRecords`: Map local records   
+- Readonly<Readonly<FinishInfo>[]> `liveRecords`: Map live records   
+- boolean `wasWarmUp`: Whether the last round played was a warm-up   
+- boolean `continuesOnNextMap`: Whether the race should skip to the next map (cup mode?)   
+- string `winnerLogin`: Login of the winner   
+- number, `winnerWins`: Amount of wins of the winner   
+- boolean `isRestart`: Whether the map was restarted using dedicated server call
+
+TODO
+
+### BeginMapInfo
+Object containing map information. Created and emitted on the [BeginMap event](https://github.com/lythx/trakman/wiki/Controller-Events#events-list)
+- boolean `isRestart`: Whether the map was restarted using dedicated server call
+
+TODO
+
+### CurrentMap
+Controller current map object   
+- number `lapsAmount`: Amount of laps   
+- number `checkpointsAmount`: Amount of checkpoints
+
+TODO
+  
+### LocalRecord
+Controller local record object   
+
+TODO
+
+### CheckpointInfo
+Object containing player checkpoint information. Created and emitted on the [PlayerCheckpoint event](https://github.com/lythx/trakman/wiki/Controller-Events#events-list)   
+- Player `player`: Player object
+
+TODO
+
+### FinishInfo
+Object containing player finish information. Created and emitted on the [PlayerFinish and LiveRecord events](https://github.com/lythx/trakman/wiki/Controller-Events#events-list)
+
+TODO
+  
+### LeaveInfo
+Object containing player information. Created and emitted on the [PlayerLeave event](https://github.com/lythx/trakman/wiki/Controller-Events#events-list) 
+- number `sessionTime`: Amount of time the player spent on the server in the current session   
+- number `wins`: Player wins count   
+- number `privilege`: Player privilege level   
+- boolean `isSpectator`: Whether the player was in the spectator mode
+
+TODO
+   
+### ManialinkClickInfo
+ Object containing manialink click information. Created and emitted on the [ManialinkClick event](https://github.com/lythx/trakman/wiki/Controller-Events#events-list) 
+- number `actionId`: Clicked manialink action ID
+
+TODO
+
+### MapAddedInfo
+
+Object containing map information. Created and emitted on the [MapAdded event](https://github.com/lythx/trakman/wiki/Controller-Events#events-list) 
+- string `callerLogin?`: Login of the player who added the map
+
+TODO
+
+### MapRemovedInfo
+Object containing map information. Created and emitted on the [MapRemoved event](https://github.com/lythx/trakman/wiki/Controller-Events#events-list)
+- string `callerLogin?`: Login of the player who removed the map
+
+TODO
+
+### RecordInfo
+Object containing player record information. Created and emitted on the [MapRemoved event](https://github.com/lythx/trakman/wiki/Controller-Events#events-list)   
+- number `position`: Player rank in the local records leaderboard   
+- `previous`: Player previous local record info (undefined if the player didn't have a local record on the map)   
+  - number `position`: Previous player rank in the local records leaderboard
+  - number `time`: Previous player local record time
+
+TODO
+ 
+### MessageInfo
+Object containing chat message information. Created and emitted on the PlayerChat event https://github.com/lythx/trakman/wiki/Controller-Events#events-list   
+
+TODO
+
+### TMXSite
+enum['TMNF', 'TMU', 'TMN', 'TMS', 'TMO']: TMX site ('TMNF', 'TMU', etc.)
+
+### ServerState
+enum['result', 'race', 'transition']
