@@ -1,4 +1,5 @@
 # UI Component Templates
+Abstract classes used to create manialink components.
 ## StaticComponent
 Abstract class for static manialink components.  
 ***Methods:***
@@ -109,6 +110,7 @@ Method called on openId action ID. By default it hides the window to the player.
 - `headerPageWidth` Right header part width (usually used for page display)
 
 # UI Utils
+Functions and classes providing utilities for manialink components.
 ## Grid
 Util to display tabular data in manialinks. It's used in almost every popup window and some static manialinks too.  
 ***Methods:***  
