@@ -5,6 +5,7 @@
 - `chatMessagesInRuntime` - Amount of chat messages stored in runtime memory
 - `jukeboxQueueSize` - Amount of maps in the controller map queue
 - `jukeboxHistorySize` - Amount of maps kept in the map history
+- `defaultTMXSearchLimit` - Default amount of maps fetched from the TMX search API
 - `privileges` - Privilege levels for each of the administrative actions (e.g. ban, mute, etc.)
 - `blacklistFile` - Relative path (/GameData/Config/) to the blacklist file
 - `guestlistFile` - Relative path (/GameData/Config/) to the guestlist file
