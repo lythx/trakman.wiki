@@ -53,41 +53,42 @@ Abstract class for manialink popup windows.
   - `windowHeight` Window height
   - `window` Width Window width
 
-- **displayToPlayer(login: string, params?: DisplayParams, topRightText?: string, privilege?: number): Promise<void>**  
+- **displayToPlayer(login: string, params?: DisplayParams, topRightText?: string, privilege?: number, title?: string): Promise<void>**  
 Displays window to given player based on manialink XML strings returned by construct methods.
-  * @param `login` Player login
-  * @param `params` Display params to be passed to construct methods
-  * @param `topRightText` Text displayed in right part of the header
-  * @param `privilege` Player privilege
+- `login` Player login
+- `params` Display params to be passed to construct methods
+- `topRightText` Text displayed in right part of the header
+- `privilege` Player privilege
+- `title` If set given title is displayed instead of the title passed in constructor
 
 - ***abstract* constructContent(login: string, params?: DisplayParams, privilege?: number): string | Promise<string>**  
 Method called on displayToPlayer. It returns manialink XML string to be displayed inside window content.
-  * @param `login` Player login
-  * @param `params` Display params passed to displayToPlayer
-  * @param `privilege` Player privilege
-  * @returns Content XML string
+- `login` Player login
+- `params` Display params passed to displayToPlayer
+- `privilege` Player privilege
+- `Returns` Content XML string
   
 - ***abstract* constructFooter(login: string, params?: DisplayParams, privilege?: number): string | Promise<string>**  
 Method called on displayToPlayer. It returns manialink XML string to be displayed inside window footer.
-  * @param `login` Player login
-  * @param `params` Display params passed to displayToPlayer
-  * @param `privilege` Player privilege
-  * @returns Footer XML string
+- `login` Player login
+- `params` Display params passed to displayToPlayer
+- `privilege` Player privilege
+- `Returns` Footer XML string
 
 - **constructNavbar(login: string, params?: DisplayParams, privilege?: number): string**  
 Method called on displayToPlayer, by default it constructs navbar from parameters passed to constructor.
-  * @param `login` Player login
-  * @param `params` Display params passed to displayToPlayer
-  * @param `privilege` Player privilege
-  * @returns Navbar XML string
+- `login` Player login
+- `params` Display params passed to displayToPlayer
+- `privilege` Player privilege
+- `Returns` Navbar XML string
 
 - **onOpen(info: tm.ManialinkClickInfo): void**  
 Method called on openId action ID. By default it displays the window to the player.
-  * @param `info` Manialink event info
+- `info` Manialink event info
 
 - **onClose(info: tm.ManialinkClickInfo): void**  
 Method called on openId action ID. By default it hides the window to the player.
-  * @param `info` Manialink event info
+- `info` Manialink event info
 
 ***Properties:***  
 - `openId` Action ID used to open the window
