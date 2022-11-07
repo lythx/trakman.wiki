@@ -11,8 +11,7 @@ The project initially started as somewhat of a joke, but as we started bringing 
 ## Features, Changes & Improvements
 
 One of the main different features is the overall look of the UI system, which was done completely from scratch, with custom images and not basic manialinks.  
-We've made making widgets much easier, as they're not solely dependant on XML code, but rather more on built-in controller utilities.  
-(see the [UI Development Tutorial](https://github.com/lythx/trakman/wiki/UI-Development))  
+We've made making widgets much easier, as they're not solely dependant on XML code, but rather more on built-in controller utilities. (see the [UI Development Tutorial](https://github.com/lythx/trakman/wiki/UI-Development))  
 
 An obvious change is the language that the controller that it's written in, TypeScript, which is way easier to understand and program in than PHP.  
 
