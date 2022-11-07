@@ -140,7 +140,7 @@ With our fresh knowledge, we can now fill in the `commands` array with `tm.Comma
   aliases: ['ilovets', 'ilovetypescript'],
   help: 'Show others that you love TypeScript!',
   params: [{name: 'paramNameOne', type: 'int'}, {name: 'paramNameTwo', type: 'boolean', optional: true}],
-  callback: async (info: MessageInfo, paramNameOne: number, paramNameTwo?: boolean) => {
+  callback: async (info, paramNameOne: number, paramNameTwo?: boolean) => {
    // ... Code to be executed ...
   },
   privilege: 0
