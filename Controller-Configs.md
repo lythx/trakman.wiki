@@ -37,5 +37,3 @@
 - `titles.logins` - Pairs of `login` and `title` where the `title` is assigned to the specified `login`
 - `titles.countries` - Pairs of `country` and `title` where the `title` is assigned to every player from the specified `country` (country codes work too)
 - `titles.privileges` - Pairs of `privilege` and `title` where the `title` is assigned to every player with the specified `privilege` level
-
-## TODO ...
