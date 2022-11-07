@@ -14,8 +14,8 @@
 - `truthyParams` - Things that will be interpreted as `true` for the `boolean` command parameter
 - `falsyParams` - Things that will be interpreted as `false` for the `boolean` command parameter
 - `nicknameToLoginSimilarityGoal` - Represents default minimal similarity value at which nickname to login translation will be successful. Used in nickname to login translation in commands. 0.4 is the default value
-- `nicknameToLoginMinimumDifferenceBetweenMatches` - Represents minimal similarity difference between best and second-best match at which translation will be successfull. Used in nickname to login translation in commands. 0.15 is default value.
-- `version` - Current controller version.
+- `nicknameToLoginMinimumDifferenceBetweenMatches` - Represents minimal similarity difference between best and second-best match at which translation will be successfull. Used in nickname to login translation in commands. 0.15 is default value
+- `version` - Current controller version
 
 ## Messages.js
 - `noPermission` - Message sent to the player attempting to use a command he does not have the permission for
