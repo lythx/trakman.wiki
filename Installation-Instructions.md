@@ -19,13 +19,6 @@ Way easier solution that requires no use of keyboard. Amazing for the lazy ones.
 2. Click the huge green button that says "Download the code". I promise, it's not a scam.
 3. Extract wherever you'd like. Skip ahead to configuration.
 
-### Via magical powers
-Only truly viable if you yourself are a computer with internet access.
-
-1. Obtain the source code, extracting it out of thin air.
-2. ???
-3. PROFIT. Configuration is up ahead!
-
 ## Controller Configuration
 Start off by copying the file `.env.example` into `.env`. That config only holds the sensitive information, passwords and what not. You normally want to fill out every entry available, otherwise some of the features may not work entirely.
 
