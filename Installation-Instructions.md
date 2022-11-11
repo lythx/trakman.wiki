@@ -1,7 +1,7 @@
 # Installation
 
 ## Preface
-To be able to use the controller, you obviously need to have a working dedicated server setup first. In case you don't, that's pretty unlucky, as it falls outside the scope of this guide.
+To be able to use the controller, you obviously need to have a working dedicated server setup first. See [the TM-Forum post](https://web.archive.org/web/20220706181139/https://www.tm-forum.com/viewtopic.php?t=14203) for Dedicated Server installation instructions.  
 
 ## Obtaining the source
 First things first, it's likely a great idea to actually download the code.
