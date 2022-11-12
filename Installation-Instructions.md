@@ -4,23 +4,22 @@
 To be able to use the controller, you obviously need to have a working dedicated server setup first. See [the TM-Forum post](https://web.archive.org/web/20220706181139/https://www.tm-forum.com/viewtopic.php?t=14203) for Dedicated Server installation instructions.  
 
 ## Obtaining the source
-First things first, it's likely a great idea to actually download the code.
+First things first, you're going to want to download the code.
 
 ### Via Git
-Probably the preferred method for those with a keyboard.
 
 1. `$ git clone https://github.com/lythx/trakman.git --depth 1`.
 2. That's it. You can skip to configuration now.
 
 ### Via Github
-Way easier solution that requires no use of keyboard. Amazing for the lazy ones.
+
 
 1. Go to the [project main page](https://github.com/lythx/trakman).
 2. Click the huge green button that says "Download the code". I promise, it's not a scam.
 3. Extract wherever you'd like. Skip ahead to configuration.
 
 ## Controller Configuration
-Start off by copying the file `.env.example` into `.env`. That config only holds the sensitive information, passwords and what not. You normally want to fill out every entry available, otherwise some of the features may not work entirely.
+Start off by copying the file `.env.example` into `.env`. That config only holds the sensitive information, passwords and what not. You'll want to fill out every entry available, otherwise some of the features may not work entirely.
 
 Inside the `.env` file, the configurable values are split into categories:
 
@@ -69,12 +68,12 @@ If you want to use the Discord logging feature, please [take a look at the Disco
 - `DISCORD_TAGGED_USERS`: List of taggable Discord User IDs (e.g.: <@USERID1>, <@USERID2>)
 
 ## Controller Launch
-After you've configured everything and ensured that no mistakes are to be found around those sacred files, you are finally ready to launch the controller.
+After you've configured everything and ensured that no mistakes are to be found around those files, you are finally ready to launch the controller.
 
 ### Obtain the project dependencies
 Open the terminal (or PowerShell) in the root directory of the project (where you unpacked the code or what dir git cloned it to), after that:
 1. Execute `$ npm i`, this will install all the project dependencies.
-2. If you don't have the `npm` command available, that means you did not install Node. Read the README.md more thoroughly!
+2. If you don't have the `npm` command available, that means Node is not installed, or something is wrong.
 
 ### Build & Launch
 1. Execute `$ npm run build`, this will compile the code to JS.
