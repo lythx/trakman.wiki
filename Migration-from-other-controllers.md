@@ -2,7 +2,7 @@
 ## Preface
 There's already a script that does all the hard work for you, the only user input needed in this case is the database creation.
 
-It is assumed you're migrating from XASECO, by the way. Not one person cares about FAST.
+It is assumed you're migrating from XASECO, by the way. FAST isn't and will not be supported.
 
 ## Create the database you want to migrate to
 There's plenty of tutorials all over the internet that will teach in you great detail on this topic. This isn't one of them.
@@ -49,7 +49,7 @@ Make sure the provided data is correct. Otherwise it won't do anything for obvio
 ### Get dependencies
 Open the terminal/ps/cmd in the root directory of the project, then:
 1. Execute `$ npm i`, this will install all the dependencies.
-2. If you don't have the `npm` command available, that means you did not install Node. Read the README.md again!
+2. If you don't have the `npm` command available, that means you did not install Node, or there has been some error. Read the README.md again, and make sure you've got everything right.
 
 ### Migrate
 1. `$ node Migrate.mjs`.
