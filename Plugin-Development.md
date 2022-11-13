@@ -1,20 +1,20 @@
-If you are interested in making your own plugin, this is likely the correct place to go to for learning the very basics.
+If you are interested in making your own plugin, this is the place to go to for learning the very basics.
 
-It is assumed you have had at least some minor experience in making plugins for FAST/(X/U)ASECO, with examples from there (PHP WARNING).
+It is assumed you have had at least some minor experience in making plugins for FAST/(X/U)ASECO, with examples from there.
 
 ## Getting started
-1. Maybe, just maybe, you want to know the language first. That is, JavaScript (TypeScript, to be precise). In case you cannot write the code yourself... Sorry.
+1. Before starting, it's a good idea to know the language you're working in, in this case, TypeScript. If you don't, it's not impossible to make a plugin, it's just that the process will be much more of a burden than it needs to.
 2. Make sure you have all the requirements (and that everything is up to date) as specified in the `README.md` file.
-3. Create your plugin file in the `/plugins` directory. If there are multiple files, it is best to create a directory specifically for them to not make a mess. Surely, if you like having a mess you can safely ignore this step.
+3. Create your plugin file in the `/plugins` directory. If there are multiple files, it is best to create a directory specifically for them to not make a mess.
 4. Include your newly created files via `import` statements inside the `Plugins.ts` file. The import extension **MUST** be `.js`, else it won't work - remember that TypeScript is still JavaScript.
-5. Optionally, enable watch-mode compilation with `npx tsc watch` so that you are not required to type `npx tsc` after every minor change.
+5. Optionally, enable watch-mode compilation with `npx tsc watch` so that you are not required to type `npx tsc` after every change.
 6. Write code. Or steal it from StackOverflow. Whatever suits you most, nobody will judge you anyway.
 ## Things to know
 It might be useful to [check the available controller methods](https://github.com/lythx/trakman/wiki/Controller-Methods) first for you to be aware of what is currently possible.
 
-If a certain getter/function/whatever is not in the main class and you are 100% sure it should be there, [open an issue](https://github.com/lythx/trakman/issues) and tell us the reason why.
+If a certain getter/function/whatever is not in the main class and you are 100% sure it should be there, [open an issue](https://github.com/lythx/trakman/issues) and tell us.
 
-Remember, despite this being a modern app written in a modern language, the game we're interacting with is **over 14 years old** with little to no support from the developers. Some things are straight up **impossible** to implement (e.g. using ManiaScript, wrong game lil dude) and that is, of course, unfortunate.
+Remember, despite this being a modern app written in a modern language, the game we're interacting with is **over 14 years old** with little to no support from the developers. Some things are straight up **impossible** to implement (e.g. using ManiaScript), which is unfortunate.
 
 ## Events
 Current list of controller events can be found on the [wiki](https://github.com/lythx/trakman/wiki/Controller-Events).
@@ -31,7 +31,6 @@ function callbackPlayerFinish(mixed $params...): void {
 ```
 Where `PlayerRecord` is the event to execute `callback` at.
 
-Truly incredible code we've had in 2006 huh?
 
 #### (X)ASECO
 ASECO appears to have slightly improved in that regard. First of all, we must call static method `registerEvent` of the `Aseco` class, with the 2 arguments being the event name, and the callback name:
@@ -79,7 +78,7 @@ That's all for the events handling.
 What sort of plugin doesn't have fancy commands accompanying it? Everyone should know how to make one!
 
 #### FAST
-Insanely obsolete FAST coming in clutch once again, allowing you to register a chat command in mere seconds. All you need to do is use `registerCommand` providing 2 arguments, first - the command name, second - its help message:
+FAST coming in clutch once again, allowing you to register a chat command in mere seconds. All you need to do is use `registerCommand` providing 2 arguments, first - the command name, second - its help message:
 ```php
 registerCommand('ilovephp', 'Show others that you love PHP!');
 ```
@@ -89,10 +88,10 @@ function chat_ilovephp(mixed $params...): void {
  # ... Code to be executed ...
 }
 ```
-Before you ask - Yes, you **must** prefix the function name with `chat_`. That's just another genius design decision from 2006.
+Before you ask - Yes, you **must** prefix the function name with `chat_` in order to register it as a chat command. 
 
 #### (X)ASECO
-ASECO is rushing at us with its insanely powerful OOP once more. New crazy static method of the `Aseco` class is here, all that method wants is 3 arguments (well, technically the last one is unnecessary) - command name, help message and a boolean to indicate whether it's an admin-only command (aka it won't show in user `/help`):
+ASECO again takes a different approach, and a new static method of the `Aseco` class is here, all that method wants is 3 arguments (well, technically the last one is unnecessary) - command name, help message and a boolean to indicate whether it's an admin-only command (aka it won't show in user `/help`):
 ```php
 Aseco::addChatCommand('ilovephp', 'Show others that you love PHP!', false);
 ```
@@ -108,10 +107,9 @@ function chat_ilp(mixed $aseco, mixed $command): void {
  chat_ilovephp(mixed $aseco, mixed $command);
 }
 ```
-Uh-oh.. Looks like our more modern PHP buddy couldn't escape the `chat_` curse too.. Wouldn't it be a shame if we simply..
+
 
 #### Our Implementation
-Hey there, was passing by and heard you wanted a better command system.
 
 Create the `commands` const with the type `tm.Command[]` first:
 ```typescript
@@ -150,9 +148,9 @@ As you could guess, the command needs to be registered for us to actually use it
 ```typescript
 tm.commands.add(...commands)
 ```
-Your command is ready to use after that (that is, if you didn't just copy without changing), enjoy.
+Your command is ready to use after that, enjoy.
 
 ## After you are done
-As the author, you certainly have all the rights to keep everything you have written to yourself - there is nothing wrong about that. Maybe, it is even for the better that way :).
+As the author, you certainly have all the rights to keep everything you have written to yourself.
 
 If you think that the inclusion of your plugin would immensely help our project, [submit a PR](https://github.com/lythx/trakman/pulls), and we'll look at it. Consider [opening an issue](https://github.com/lythx/trakman/issues) first though.
