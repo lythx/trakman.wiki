@@ -196,6 +196,36 @@ TMX replay object
 - any `lockspan`: Replay lock period after upload (puzzle maps only)   
 - string `url`: Replay file download url   
 
+## TMXSearchResult
+TMX map search result object
+- string `id`: Map UID
+- number `TMXId`: Map TMX ID
+- string `name`: Map name
+- number `authorId`: Map author TMX ID
+- string `author`: Map author login
+- Date `uploadDate`: Date on which the map was uploaded to TMX
+- Date `lastUpdateDate`: Date on which the current version of the map was uploaded to TMX
+- string `type`: TMX map type ('Race', 'Stunts', etc.)   
+- enum['Stadium' | 'Island' | 'Desert' | 'Rally' | 'Bay' | 'Coast' | 'Snow'] `environment`: Map environment ('Stadium', 'Island', etc.)   
+- enum['Sunrise' | 'Day' | 'Sunset' | 'Night'] `mood`: Map mood ('Sunrise, 'Night', etc.)   
+- string `style`: Map TMX style (eg. Full Speed, LOL)   
+- string `routes`: Map TMX routes (Single, Multi, Symmetrical)   
+- string `length`: Map TMX length, determined by the map author time eg. 1m30s etc.   
+- enum['Beginner' | 'Intermediate' | 'Expert' | 'Lunatic'] `difficulty`: Map TMX difficulty ('Beginner', 'Expert', etc.)
+- string `game`: Map TMX game, the version of the game the map was built in, eg. TMUF, TMNF etc.   
+- string `comment`: Map TMX comment   
+- number `commentsAmount`: Number of TMX player comments for the map   
+- number `awards`: Map TMX awards count   
+- string `pageUrl`: Map TMX page url   
+- string `screenshotUrl`: Map TMX screenshot url   
+- string `thumbnailUrl`: Map TMX thumbnail url   
+- string `downloadUrl`: Map file download url    
+- number `bronzeTime`: Bronze medal time
+- number `silverTime`: Silver medal time
+- number `goldTime`: Gold medal time
+- number `authorTime`: Author medal time
+- string `car`: Map vehicle
+
 ### ServerInfo
 Server information object   
 - string `name`: The server name   
@@ -377,7 +407,8 @@ Object containing map information. Created and emitted on the [EndMap event](htt
 - string `winnerLogin`: Login of the winner   
 - number, `winnerWins`: Amount of wins of the winner   
 - boolean `isRestart`: Whether the map was restarted using dedicated server call
-
+- readonly tm.TrackmaniaRankingInfo[] `serverSideRankings`: Server side ranking objects. (Can differ from controller rankings only if it was restarted during the map)
+      
 TODO
 
 ### BeginMapInfo
