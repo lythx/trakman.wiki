@@ -48,6 +48,7 @@ See the [list of types](https://github.com/felacek/trakman/wiki/Types-List) for 
 - `AddGuest` (GuestlistEntry) - Triggered when a new guest gets added
 - `RemoveGuest` (GuestlistEntry) - Triggered when a guest gets removed
 - `PlayerDataUpdated` (PlayerDataUpdatedInfo[]) - Triggered after player data gets updated in the controller
+- `DynamicTimerStateChanged` ('enabled' | 'disabled') - Triggered after the dynamic timer gets enabled or disabled.
 
 ## Dedicated server events
 These events do not have a controller counterpart either because they are undone yet, unneeded or simply too obscure.
