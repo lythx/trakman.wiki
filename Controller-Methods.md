@@ -18,7 +18,6 @@ Fetches player database id
 ### getPlayerId
 **(logins: string[]): Promise<{ login: string, id: number }[]>**
 Fetches multiple player database ids.  
-  
  - ```logins``` Player login
  - ```Returns```   Array of objects containing player id and login. If map is not in the database it won't be in the array
 
@@ -509,8 +508,6 @@ Current map vote count.
 
 ### allVotes
 All votes in runtime memory. Only votes for maps in the history, queue and the current map are stored.
-
-todo current
 
 ## timer
 
