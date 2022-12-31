@@ -501,22 +501,70 @@ Current map vote count.
 ### allVotes
 All votes in runtime memory. Only votes for maps in the history, queue and the current map are stored.
 
-## state
+todo current
+
+## timer
+
+### enableDynamic
+**(): void**  
+Enables the dynamic timer after map change. Dynamic timer 
+allows players to change remaining race time in real time.
+
+### disableDynamic
+**(): void**  
+Disables the dynamic timer after map change.
+
+### pause
+**(): boolean**  
+Pauses the timer. This method works only if dynamic timer is enabled and server is in 'race' state.
+- `Returns` Boolean indicating whether the timer got paused
+
+### resume
+**(): boolean**  
+Resumes the timer. This method works only if dynamic timer is enabled and server is in 'race' state.
+- `Returns` Boolean indicating whether the timer got resumed
+
+### setTime
+**(miliseconds: number): boolean**  
+Sets remaining race time. If the time is lower than "dynamicTimerSubtractionLimit" from config it will be set to it. This method works only if dynamic timer is enabled and server is in 'race' state.
+- `miliseconds` Amount of time to set in miliseconds
+- `Returns` Boolean indicating whether the time got set
+
+### addTime
+**(miliseconds: number): boolean**  
+Adds remaining race time. This method works only if dynamic timer is enabled and server is in 'race' state.
+- `miliseconds` Amount of time to add in miliseconds
+- `Returns` Boolean indicating whether the time got added
+
+### subtractTime
+**(miliseconds: number): boolean**  
+Subtracts remaining race time. If the time is lower than "dynamicTimerSubtractionLimit" from config it will be set to it. This method works only if dynamic timer is enabled and server is in 'race' state.
+- `miliseconds` Amount of time to subtract in miliseconds
+- `Returns` Boolean indicating whether the time got subtracted
 
 ### remainingRaceTime
-Remaining race time in seconds.
+Remaining race time in miliseconds.
 
 ### remainingResultTime
-Remaining result screen time in seconds.
-
-### current
-Server state.
+Remaining result screen time in miliseconds.
 
 ### raceTimeLimit
 Race time limit in the current round.
 
 ### resultTimeLimit
 Result time limit in the current round.
+
+### mapStartTimestamp
+Timestamp at which the current map has started.
+
+### isPaused
+Boolean indicating whether the dynamic timer is paused.
+
+### isDynamic
+Boolean indicating whether the dynamic timer is enabled.
+
+### isDynamicOnNextRound
+Boolean indicating whether the dynamic timer will be enabled in the next round.
 
 ## admin
 
@@ -801,16 +849,16 @@ Server palette of colours defined in config.
 List of Trackmania countries and country codes.
 
 ## sendMessage
-**(message: string, login?: string, prefix: boolean = true): void**  
+**(message: string, login?: string  | string[], prefix: boolean = true): void**  
 Sends a server message.
 - ```message``` Message to be sent
-- ```login``` Optional player login (or comma-joined list of logins)
+- ```login``` Optional player login or array of logins
 
 ## sendManialink
-**(manialink: string, login?: string, deleteOnClick: boolean = false, expireTime: number = 0): void**  
+**(manialink: string, login?: string | string[], deleteOnClick: boolean = false, expireTime: number = 0): void**  
 Sends a server manialink.
 - ```manialink``` Manialink XML to be sent
-- ```login``` Optional player login (or comma-joined list of logins)
+- ```login``` Optional player login or array of logins
 - ```deleteOnClick``` Whether to remove the manialink on player interaction
 - ```expireTime``` Amount of time (in seconds) for the manialink to disappear
 
@@ -818,6 +866,10 @@ Sends a server manialink.
 **(...players: { login: string, nickname?: string, region?: string, title?: string }[]): Promise<void>**
 Updates player information in runtime memory and database.
 - ```players``` Objects containing player login and infos to update
+
+## getState
+**(): tm.ServerState**  
+Gets current server state. ('result', 'race', 'transition')
 
 ## addListener
 **(event: keyof tm.Events, callback: ((params: tm.Events[T]) => void | Promise<void>), prepend?: true): void**  
