@@ -66,6 +66,12 @@ Searches for maps matching the specified name on TMX.
 - `count` Number of maps to fetch
 - `Returns` An array of searched map objects or Error if unsuccessfull
 
+### fetchRandomMapFile
+**(site: tm.TMXSite = 'TMNF'): Promise<{ name: string, content: Buffer } | Error>**  
+Fetches a random map file from TMX.
+- `site` Optional TMX site (TMNF by default)
+- `Returns` Object containing map name and file content, or Error if unsuccessfull
+
 ## players
 
 ### get
@@ -95,6 +101,9 @@ All online players.
 
 ### count
 Number of online players.
+
+### totalCount
+Number of all players who visited the server.
 
 ## records
 
