@@ -484,19 +484,19 @@ Object containing chat message information. Created and emitted on the PlayerCha
 **enum['result', 'race', 'transition']**: Dedicated server state
 
 ### GameMode
-`enum['TimeAttack' | 'Rounds' | 'Cup' | 'Laps' | 'Teams' | 'Stunts']`: Server game mode
+**enum['TimeAttack' | 'Rounds' | 'Cup' | 'Laps' | 'Teams' | 'Stunts']**: Server game mode
 
 ### Environment
-`enum['Stadium' | 'Island' | 'Desert' | 'Rally' | 'Bay' | 'Coast' | 'Snow']`: Map environment
+**enum['Stadium' | 'Island' | 'Desert' | 'Rally' | 'Bay' | 'Coast' | 'Snow']**: Map environment
 
 ### Mood
-`enum['Sunrise' | 'Day' | 'Sunset' | 'Night']`: Map mood ('Sunrise', 'Night', etc.)
+**enum['Sunrise' | 'Day' | 'Sunset' | 'Night']**: Map mood ('Sunrise', 'Night', etc.)
 
 ### CommandParameterType
-`enum['int' | 'double' | 'boolean' | 'time' | 'player' | 'offlinePlayer' | 'multiword']`: Server command data type
+**enum['int' | 'double' | 'boolean' | 'time' | 'player' | 'offlinePlayer' | 'multiword']**: Server command data type
 
 ### TMXDifficulty
-`enum['Beginner' | 'Intermediate' | 'Expert' | 'Lunatic']`: Map TMX difficulty
+**enum['Beginner' | 'Intermediate' | 'Expert' | 'Lunatic']**: Map TMX difficulty
 
 ### TMXSite
-`enum['TMNF', 'TMU', 'TMN', 'TMS', 'TMO']`: TMX site
+**enum['TMNF', 'TMU', 'TMN', 'TMS', 'TMO']**: TMX site
