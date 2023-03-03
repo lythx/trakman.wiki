@@ -6,8 +6,8 @@ Controller map object
 - string `name`: Map name   
 - string `fileName`: Map file location (Relative to GameData/Tracks directory)   
 - string `author`: Map author login   
-- enum['Stadium' | 'Island' | 'Desert' | 'Rally' | 'Bay' | 'Coast' | 'Snow'] `environment`: Map environment ('Stadium', 'Island', etc.)   
-- enum['Sunrise' | 'Day' | 'Sunset' | 'Night'] `mood`: Map mood ('Sunrise', 'Night', etc.)   
+- Environment `environment`: Map environment ('Stadium', 'Island', etc.)   
+- Mood `mood`: Map mood ('Sunrise', 'Night', etc.)   
 - number `bronzeTime`: Bronze medal time   
 - number `silverTime`: Silver medal time   
 - number `goldTime`: Gold medal time   
@@ -78,7 +78,7 @@ Controller command object
 - string `help`: Short command description   
 - `params`: Command parameters   
   - string `name`: Parameter name   
-  - enum['int' | 'double' | 'boolean' | 'time' | 'player' | 'offlinePlayer' | 'multiword'] `type`: Parameter type   
+  - CommandParameterType `type`: Parameter type   
   - (string | number)[] `validValues`: If set only the given values will be considered valid   
   - boolean `optional`: Whether the parameter is optional  
 - Function `callback`: Callback function to execute on command call   
@@ -162,12 +162,12 @@ TMX map object
 - Date `uploadDate`: Date on which the map was uploaded to TMX   
 - Date `lastUpdateDate`: Date on which the current version of the map was uploaded to TMX   
 - string `type`: TMX map type ('Race', 'Stunts', etc.)   
-- enum['Stadium' | 'Island' | 'Desert' | 'Rally' | 'Bay' | 'Coast' | 'Snow'] `environment`: Map environment ('Stadium', 'Island', etc.)   
-- enum['Sunrise' | 'Day' | 'Sunset' | 'Night'] `mood`: Map mood ('Sunrise, 'Night', etc.)   
+- Environment `environment`: Map environment ('Stadium', 'Island', etc.)   
+- Mood `mood`: Map mood ('Sunrise, 'Night', etc.)   
 - string `style`: Map TMX style (eg. Full Speed, LOL)   
 - string `routes`: Map TMX routes (Single, Multi, Symmetrical)   
 - string `length`: Map TMX length, determined by the map author time eg. 1m30s etc.   
-- enum['Beginner' | 'Intermediate' | 'Expert' | 'Lunatic'] `difficulty`: Map TMX difficulty ('Beginner', 'Expert', etc.)   
+- TMXDifficulty `difficulty`: Map TMX difficulty ('Beginner', 'Expert', etc.)   
 - number `leaderboardRating`: Map TMX leaderboard rating   
 - string `game`: Map TMX game, the version of the game the map was built in, eg. TMUF, TMNF etc.   
 - string `comment`: Map TMX comment   
@@ -206,12 +206,12 @@ TMX map search result object
 - Date `uploadDate`: Date on which the map was uploaded to TMX
 - Date `lastUpdateDate`: Date on which the current version of the map was uploaded to TMX
 - string `type`: TMX map type ('Race', 'Stunts', etc.)   
-- enum['Stadium' | 'Island' | 'Desert' | 'Rally' | 'Bay' | 'Coast' | 'Snow'] `environment`: Map environment ('Stadium', 'Island', etc.)   
-- enum['Sunrise' | 'Day' | 'Sunset' | 'Night'] `mood`: Map mood ('Sunrise, 'Night', etc.)   
+- Environment `environment`: Map environment ('Stadium', 'Island', etc.)   
+- Mood `mood`: Map mood ('Sunrise, 'Night', etc.)   
 - string `style`: Map TMX style (eg. Full Speed, LOL)   
 - string `routes`: Map TMX routes (Single, Multi, Symmetrical)   
 - string `length`: Map TMX length, determined by the map author time eg. 1m30s etc.   
-- enum['Beginner' | 'Intermediate' | 'Expert' | 'Lunatic'] `difficulty`: Map TMX difficulty ('Beginner', 'Expert', etc.)
+- TMXDifficulty `difficulty`: Map TMX difficulty ('Beginner', 'Expert', etc.)
 - string `game`: Map TMX game, the version of the game the map was built in, eg. TMUF, TMNF etc.   
 - string `comment`: Map TMX comment   
 - number `commentsAmount`: Number of TMX player comments for the map   
@@ -480,10 +480,23 @@ TODO
 ### MessageInfo
 Object containing chat message information. Created and emitted on the PlayerChat event https://github.com/lythx/trakman/wiki/Controller-Events#events-list   
 
-TODO
+### ServerState 
+`enum['result', 'race', 'transition']`: Dedicated server state
+
+### GameMode
+`enum['TimeAttack' | 'Rounds' | 'Cup' | 'Laps' | 'Teams' | 'Stunts']`: Server game mode
+
+### Environment
+`enum['Stadium' | 'Island' | 'Desert' | 'Rally' | 'Bay' | 'Coast' | 'Snow']`: Map environment
+
+### Mood
+`enum['Sunrise' | 'Day' | 'Sunset' | 'Night']`: Map mood ('Sunrise', 'Night', etc.)
+
+### CommandParameterType
+`enum['int' | 'double' | 'boolean' | 'time' | 'player' | 'offlinePlayer' | 'multiword']`: Server command data type
+
+### TMXDifficulty
+`enum['Beginner' | 'Intermediate' | 'Expert' | 'Lunatic']`: Map TMX difficulty
 
 ### TMXSite
-enum['TMNF', 'TMU', 'TMN', 'TMS', 'TMO']: TMX site ('TMNF', 'TMU', etc.)
-
-### ServerState
-enum['result', 'race', 'transition']
+`enum['TMNF', 'TMU', 'TMN', 'TMS', 'TMO']: TMX site ('TMNF', 'TMU', etc.)`: TMX site
