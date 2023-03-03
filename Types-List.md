@@ -19,8 +19,8 @@ Controller map object
 - boolean `isClassic`: Whether the map is an TMX classic   
 - number `voteCount`: Amount of karma votes for the map   
 - number `voteRatio`: Map karma vote ratio (0 to 100)   
-- number `lapsAmount`: Amount of laps (undefined if the map was never played)   
-- number `checkpointsAmount`: Amount of checkpoints (undefined if the map was never played)   
+- number `defaultLapsAmount` Default amount of laps (different amounts can be set using server call) (undefined if the map was never played)
+- number `checkpointsPerLap` Amount of checkpoints per lap (undefined if the map was never played)
 - number `leaderboardRating`: Map TMX leaderboard rating (undefined if the map was never fetched from TMX)   
 - number `awards`: Map TMX awards (undefined if the map was never fetched from TMX)   
 
@@ -481,7 +481,7 @@ TODO
 Object containing chat message information. Created and emitted on the PlayerChat event https://github.com/lythx/trakman/wiki/Controller-Events#events-list   
 
 ### ServerState 
-`enum['result', 'race', 'transition']`: Dedicated server state
+enum['result', 'race', 'transition']: `Dedicated server state`
 
 ### GameMode
 `enum['TimeAttack' | 'Rounds' | 'Cup' | 'Laps' | 'Teams' | 'Stunts']`: Server game mode
