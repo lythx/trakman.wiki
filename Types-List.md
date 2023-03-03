@@ -481,7 +481,7 @@ TODO
 Object containing chat message information. Created and emitted on the PlayerChat event https://github.com/lythx/trakman/wiki/Controller-Events#events-list   
 
 ### ServerState 
-*enum['result', 'race', 'transition']*: Dedicated server state
+**enum['result', 'race', 'transition']**: Dedicated server state
 
 ### GameMode
 `enum['TimeAttack' | 'Rounds' | 'Cup' | 'Laps' | 'Teams' | 'Stunts']`: Server game mode
