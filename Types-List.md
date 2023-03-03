@@ -134,6 +134,9 @@ Controller checkpoint object
 - number `index`: Checkpoint index   
 - number `time`: Checkpoint time   
 - number `lap`: Checkpoint lap 
+- number `lapCheckpointTime`: Checkpoint time in the current lap (Multilap maps only)
+- number `lapCheckpointIndex`: Checkpoint index in the current lap (Multilap maps only)
+- boolean `isLapFinish`: Whether the checkpoint is a finish (Multilap maps only) (Actual race finish is not counted as a checkpoint)
   
 ### Message
 Controller chat message object   
