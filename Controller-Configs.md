@@ -7,6 +7,9 @@
 - `jukeboxHistorySize` - Amount of maps kept in the map history
 - `defaultTMXSearchLimit` - Default amount of maps fetched from the TMX search API
 - `privileges` - Privilege levels for each of the administrative actions (e.g. ban, mute, etc.)
+- `roundsModePointSystem` - Point system for rounds and cup gamemode
+- `defaultTimeAttackTimeLimit` - Default time limit in TimeAttack mode (in miliseconds)
+- `dynamicTimerSubtractionLimit` - Minimal time value to which the dynamic timer can be set (in miliseconds)
 - `blacklistFile` - Relative path (/GameData/Config/) to the blacklist file
 - `guestlistFile` - Relative path (/GameData/Config/) to the guestlist file
 - `matchSettingsFile` - Relative path (/GameData/Tracks/) to the matchsettings file
