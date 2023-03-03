@@ -499,4 +499,4 @@ Object containing chat message information. Created and emitted on the PlayerCha
 `enum['Beginner' | 'Intermediate' | 'Expert' | 'Lunatic']`: Map TMX difficulty
 
 ### TMXSite
-`enum['TMNF', 'TMU', 'TMN', 'TMS', 'TMO']: TMX site ('TMNF', 'TMU', etc.)`: TMX site
+`enum['TMNF', 'TMU', 'TMN', 'TMS', 'TMO']`: TMX site
