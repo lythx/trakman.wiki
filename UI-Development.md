@@ -210,6 +210,26 @@ Constructs record list XML for given player from passed array of record objects.
   - `downloadIcon` Download icon url
   - `timeColours`:  Time string colours
 
+***Types***:
+- **RLImage**  
+Record list image object
+  - `url` Image url
+  - `horizontalPadding` Optional horizontal padding, relative to the parent element
+  - `verticalPadding` Optional vertical padding, relative to the parent element
+- **RLRecord**
+Record list record object
+  - `time` Record time
+  - `text` Text to display instead of time
+  - `login` Player login (displayed on click)
+  - `name` Player name
+  - `date` Record date (displayed on click)
+  - `checkpoints` Record checkpoints (displayed after click)
+  - `url` If set the menu displayed on click will have a button redirecting to given url
+  - `points` Points amount displayed next to the record
+  - `colour` Points amount background colour
+  - `image` Image to display instead of time
+  - `markerImage` Custom marker image to display instead of default marker
+
 ## Navbar
 Util to display horizontal navbar, used by popup windows.  
 ***Methods:***
