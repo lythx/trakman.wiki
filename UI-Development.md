@@ -23,6 +23,7 @@ Hides the manialink for all players
 - `isDisplayed` Boolean indicating whether component should be displayed according to preset display mode.
 - `displayMode` Events preset on which manialink gets displayed and hidden
 - `id` Component manialink ID
+- `gameModes` Game modes in which the widget will be displayed
 
 ## DynamicComponent
 Abstract class for dynamic manialink components.
