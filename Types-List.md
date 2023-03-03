@@ -45,8 +45,14 @@ Controller online player object
 - number `wins`: Player wins count   
 - number `privilege`: Player privilege level   
 - boolean `isSpectator`: Whether the player is in the spectator mode   
+- boolean `hasPlayerSlot`: Whether the player has a player spot (player spot is needed to switch to player mode, it's automatically assigned if the server is not full)
 - number `rank`: Player server rank (undefined if the player doesn't have any record)   
 - number `average`: Player average server map rank   
+- enum['red', 'blue'] `team`: Player team (Teams mode only)
+- number `roundsPoints`: Player rounds points sum (Cup and Rounds mode only)
+- number[] `roundTimes`: Player round finish times (Cup, Rounds and Teams mode only) (-1 if the player didn't finish the round)
+- number `cupPosition`: Player cup winner position (Cup mode only)
+- boolean `isCupFinalist`: Whether the player is a cup finalist (Cup mode only) (Winners are not finalists)
 
 ### OfflinePlayer
 Controller offline player object   
@@ -149,7 +155,7 @@ Controller player record object
 Controller karma map vote object   
 - string `mapId`: Map UID   
 - string `login`: Player login   
-- enum[-3 | -2 | -1 | 1 | 2 | 3] `vote`: Vote value   
+- enum[-3, -2, -1, 1, 2, 3] `vote`: Vote value   
 - Date `date`: Vote date   
 
 ### TMXMap
@@ -297,7 +303,7 @@ Object containing player controller privilege information. Created and emitted o
 Object containing map karma vote information. Created and emitted on the [KarmaVote event](https://github.com/lythx/trakman/wiki/Controller-Events#events-list)
 - string `mapId`: Map UID   
 - string `login`: Player login   
-- enum[-3 | -2 | -1 | 1 | 2 | 3] `vote`: Vote value   
+- enum[-3, -2, -1, 1, 2, 3] `vote`: Vote value   
 - Date `date`: Vote date   
 
 ### Listener
@@ -484,19 +490,19 @@ Object containing chat message information. Created and emitted on the PlayerCha
 **enum['result', 'race', 'transition']**: Dedicated server state
 
 ### GameMode
-**enum['TimeAttack' | 'Rounds' | 'Cup' | 'Laps' | 'Teams' | 'Stunts']**: Server game mode
+**enum['TimeAttack', 'Rounds', 'Cup', 'Laps', 'Teams', 'Stunts']**: Server game mode
 
 ### Environment
-**enum['Stadium' | 'Island' | 'Desert' | 'Rally' | 'Bay' | 'Coast' | 'Snow']**: Map environment
+**enum['Stadium', 'Island', 'Desert', 'Rally', 'Bay', 'Coast', 'Snow']**: Map environment
 
 ### Mood
-**enum['Sunrise' | 'Day' | 'Sunset' | 'Night']**: Map mood ('Sunrise', 'Night', etc.)
+**enum['Sunrise', 'Day', 'Sunset', 'Night']**: Map mood ('Sunrise', 'Night', etc.)
 
 ### CommandParameterType
-**enum['int' | 'double' | 'boolean' | 'time' | 'player' | 'offlinePlayer' | 'multiword']**: Server command data type
+**enum['int', 'double', 'boolean', 'time', 'player', 'offlinePlayer', 'multiword']**: Server command data type
 
 ### TMXDifficulty
-**enum['Beginner' | 'Intermediate' | 'Expert' | 'Lunatic']**: Map TMX difficulty
+**enum['Beginner', 'Intermediate', 'Expert', 'Lunatic']**: Map TMX difficulty
 
 ### TMXSite
 **enum['TMNF', 'TMU', 'TMN', 'TMS', 'TMO']**: TMX site
