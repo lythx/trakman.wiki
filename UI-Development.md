@@ -216,7 +216,7 @@ Record list image object
   - `url` Image url
   - `horizontalPadding` Optional horizontal padding, relative to the parent element
   - `verticalPadding` Optional vertical padding, relative to the parent element
-- **RLRecord**
+- **RLRecord**  
 Record list record object
   - `time` Record time
   - `text` Text to display instead of time
