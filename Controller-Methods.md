@@ -174,11 +174,18 @@ Fetches local records for given logins from the database. Returned array is sort
 - ```mapIds``` Map uids
 - ```Returns``` Array of record objects
 
+**(laps: number, ...mapIds: string[]): Promise<tm.Record[]>**  
+Fetches local records on given maps with specified laps amount from the database. Returned array is sorted primary by time ascending, secondary by date ascending.
+- ```mapIds``` Map uids
+- `laps` Record laps amount
+- ```Returns``` Array of record objects
+
 ### fetchOne
 **(mapId: string, login: string): Promise<tm.Record | undefined>**  
 Fetches a given player record on a given map.
 - ```mapId``` Map uid
 - ```login``` Player login
+- `laps` Record laps amount (fetches TimeAttack record if undefined)
 - ```Returns``` Record object or undefined if player has no record
 
 ### fetchRecordsByLogin
@@ -211,6 +218,17 @@ Gets given player local ranks on all maps.
 - ```login``` Player login
 - ```Returns``` Array of objects with player ranks and map uids
 
+### getLap
+**(login: string): tm.LocalRecord | undefined**  
+Gets the players lap record on the current map. If the map is not in laps mode returns a local record instead.
+- `login` Player login
+- `Returns` Lap record object or undefined if the player doesn't have a lap record  
+
+**(logins: string[]): tm.LocalRecord[]**  
+Gets multiple lap records on the current map from runtime memory. If the map is not in laps mode returns local records instead. If some player has no lap record his record object wont be returned. Returned array is sorted primary by time ascending, secondary by date ascending.
+- `login` Array of player logins
+- `Returns` Array of lap record objects
+
 ### local
 Current map local records.
 
@@ -225,6 +243,50 @@ Number of live records.
 
 ### maxLocalsAmount 
 Maximum amount of local records. All local records get fetched, but only the ones below max amount count towards server rank.
+
+### lap
+Current map lap records. Same as local records if the map is not in multilap mode.
+
+### lapCount 
+Number of lap records on the current map. Same as local records if the map is not in multilap mode.
+
+### roundRecords
+Current round records.
+
+### roundRecordCount
+Number of current round records.
+
+## rounds
+
+### currentRecords
+Current round records.
+
+### currentRecordCount
+Number of current round records.
+
+### teamScores
+Current team scores (Teams mode only).
+
+### roundsPointSystem
+Point system for Rounds and Cup mode.
+
+### roundsPoinstsLimit
+Amount of points to end the map in Rounds mode.
+
+### cupPointsLimit
+Amount of points to become a finalist in Cup mode.
+
+### teamsPointsLimit
+Amount of points to end map in Teams mode.
+
+### pointsRanking
+Current round points ranking (Rounds/Cup mode only).
+
+### cupMaxWinnersCount
+Max amount of winners in Cup mode.
+
+### cupWinners
+Current Cup winners (Cup mode only).
 
 ## messages
 
