@@ -887,6 +887,12 @@ Attempts to convert the player nickname to their login via charmap.
 - ```options``` Options to modify search similarity goals
 - ```Returns```  Possibly matching login or undefined if unsuccessful
 
+### parseTimeString
+**(dateStr: string): number | Error**  
+Converts date string to time in miliseconds. This method is used to parse time in chat commands.
+- `dateStr` Date string, number followed by optional modifier [s - seconds, m - minutes, h - hours, d - days]). If no modifier is specified the number will be treated as minutes.
+- `Returns` Time in miliseconds
+
 ### formatDate
 **(date: Date, displayDay?: true): string**  
 Formats date into calendar display.
