@@ -399,8 +399,54 @@ Object containing event names and types that get passed as parameters
 - LeaveInfo `PlayerLeave`
 - RecordInfo `LocalRecord`
 - FinishInfo `PlayerFinish`
-
-TODO
+- FinishInfo `LiveRecord`
+- InfoChangedInfo `PlayerInfoChanged`
+- ManialinkClickInfo `ManialinkClick`
+- CheckpointInfo `PlayerCheckpoint`
+- BeginMapInfo `BeginMap`
+- EndMapInfo `EndMap`
+- KarmaVoteInfo[] `KarmaVote`
+- Record[] `RecordsPrefetch`
+- Vote[] `Votes Prefetch`
+- MapAddedInfo `MapAdded`
+- MapRemovedInfo `MapRemoved`
+- BillUpdatedInfo `BillUpdated`
+- Map[] `MatchSettingsUpdated`
+- PrivilegeChangedInfo `PrivilegeChanged`
+- Record[] `LocalRecordsRemoved`
+- Map[] `JukeboxChanged`
+- { `login`: string, `average`: number }[] RanksAndAveragesUpdated
+- BanlistEntry `Ban`
+- BanlistEntry `Unban`
+- BlacklistEntry `Blacklist`
+- BlacklistEntry `Unblacklist`
+- MutelistEntry `Mute`
+- MutelistEntry `Unmute`
+- GuestlistEntry `AddGuest`
+- GuestlistEntry `RemoveGuest`
+- PlayerDataUpdatedInfo[] `PlayerDataUpdated`
+- enum['enabled', 'disabled'] `DynamicTimerStateChanged`
+- FinishInfo[] `BeginRound`
+- FinishInfo[] `EndRound`
+- [string, boolean] `TrackMania.PlayerConnect`
+- string `TrackMania.PlayerDisconnect`
+- [number, string, string, boolean] `TrackMania.PlayerChat`
+- [number, string, number, number, number] `TrackMania.PlayerCheckpoint`
+- [number, string, number] `Trackmania.PlayerFinish`
+- TrackmaniaMapInfo `TrackMania.BeginRace`
+- [TrackmaniaRankingInfo[], TrackmaniaMapInfo] `TrackMania.EndRace`
+- void `TrackMania.BeginRound`
+- void `TrackMania.EndRound`
+- [TrackmaniaMapInfo, bolean, boolean] `TrackMania.BeginChallenge`
+- [TrackmaniaRankingInfo[], TrackmaniaMapInfo, boolean, boolean, boolean] `TrackMania.EndChallenge`
+- [number, string] `TrackMania.StatusChanged`
+- [number, string, number] `TrackMania.PlayerManialinkPageAnswer`
+- [number, number, string, number] `TrackMania.BillUpdated`
+- [number, number, boolean] `TrackMania.ChallengeListModified`
+- TrackmaniaPlayerInfo `TrackMania.PlayerInfoChanged`
+- [number, string] `TrackMania.PlayerIncoherence`
+- [string, string] `TrackMania.Echo`
+- [string, string, string, string `TrackMania.VoteUpdated`
 
 ### JoinInfo
  Object containing player information. Created and emitted on the [PlayerJoin event](https://github.com/lythx/trakman/wiki/Controller-Events#events-list)
