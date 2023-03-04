@@ -523,7 +523,17 @@ Object containing player record information. Created and emitted on the [MapRemo
 - `previous`: Player previous local record info (undefined if the player didn't have a local record on the map)   
   - number `position`: Previous player rank in the local records leaderboard
   - number `time`: Previous player local record time
+
+### LapFinishInfo
+Object containing player lap finish information. Created and emitted on the PlayerLap event https://github.com/lythx/trakman/wiki/Controller-Events#events-list
+**FinishInfo &**
+- boolean `isFinish`: Whether the lap was the finish lap
  
+### LapRecordInfo
+Object containing player lap record information. Created and emitted on the LapRecord event https://github.com/lythx/trakman/wiki/Controller-Events#events-list
+**RecordInfo &**
+- boolean `isFinish`: Whether the lap was the finish lap
+
 ### MessageInfo
 Object containing chat message information. Created and emitted on the PlayerChat event https://github.com/lythx/trakman/wiki/Controller-Events#events-list   
 **Message & Player**
