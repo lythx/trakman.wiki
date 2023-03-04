@@ -319,26 +319,26 @@ Game information object
 - number `gameMode`: Current server gamemode (Rounds (0), TimeAttack (1), Team (2), Laps (3), Stunts (4), Cup (5))   
 - number `resultTime`: Amount of time (in msec) to be spent at scoretable   
 - number `mapIndex`: Index of the currently played map   
-- number `roundsPointsLimit`: Amount of points to end the map in rounds mode   
-- boolean `roundsPointSystemType`: Points system type used in rounds mode   
-- number `roundsModeLapsAmount`: Amount of forced laps in rounds mode   
+- number `roundsPointsLimit`: Amount of points to end the map in Rounds mode   
+- boolean `roundsPointSystemType`: Points system type used in Rounds mode (false is old, true is new). The controller always uses custom one 
+- number `roundsModeLapsAmount`: Amount of forced laps in Rounds mode   
 - number `timeAttackLimit`: Amount of time (in msec) to be spent in race   
 - number `countdownAdditionalTime`: Amount of time (in msec) to be added to the start countdown   
-- number `teamPointsLimit`: Amount of points to end the map in teams mode   
-- number `teamMaxPoints`: Teams mode related   
-- boolean `teamPointSystemType`: Points system type used in teams mode   
-- number `lapsModeLapsAmount`: Amount of laps in laps mode   
-- number `lapsModeFinishTimeout`: Amount of time left for players to finish the track after the leader in laps mode   
-- number `roundsModeFinishTimeout`: Amount of time left for players to finish the track after the leader in rounds mode   
-- number `warmUpDuration`: Duration of the warm-up in rounds mode   
+- number `teamPointsLimit`: Amount of points to end map in Teams mode. THIS VALUE APPEARS TO BE WRONG, DEDICATED SERVER ALWAYS SENDS 50 FOR SOME REASON, USE tm.rounds.teamsPointsLimit INSTEAD
+- number `teamMaxPoints`: Maximum amount of points that a team can get in one round when using the old point system (if the old point system is used teamPointSystemType is false). The controller always uses the new point system   
+- boolean `teamPointSystemType`: Points system type used in Teams mode (false is old, true is new). The controller always uses the new point system
+- number `lapsModeLapsAmount`: Amount of laps in Laps mode   
+- number `lapsModeFinishTimeout`: Amount of time left for players to finish the track after the leader in Laps mode   
+- number `roundsModeFinishTimeout`: Amount of time left for players to finish the track after the leader in Rounds/Cup/Teams mode   
+- number `warmUpDuration`: Duration of the warm-up in Rounds mode   
 - boolean `disableRespawn`: Whether disabled respawning on checkpoints is active   
 - boolean `forceShowOpponents`: Whether force display of all opponents is enabled   
-- number `roundsPointLimitSystemType`: Rounds mode related   
+- number `roundsPointLimitSystemType`: Amount of points to end the map in rounds mode when using the new system type. The controller always uses a custom point system
 - number `teamPointLimitSystemType`: Teams mode related   
-- number `cupPointsLimit`: Amount of points to be gained to win in cup mode   
-- number `cupRoundsPerMap`: Amount of times the map will be replayed until skip in cup mode   
-- number `cupWinnersAmount`: Amount of winners in cup mode   
-- number `cupWarmUpDuration`: Duration of the warm-up in cup mode 
+- number `cupPointsLimit`: Amount of points to be gained to win in Cup mode   
+- number `cupRoundsPerMap`: Amount of times the map will be replayed until skip in Cup mode   
+- number `cupWinnersAmount`: Amount of winners in Cup mode   
+- number `cupWarmUpDuration`: Warm-up rounds count in Cup mode
 
 ### PlayerDataUpdatedInfo
 Object containing player information. Created and emitted on the [PlayerDataUpdated event](https://github.com/lythx/trakman/wiki/Controller-Events#events-list)
