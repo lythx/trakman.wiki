@@ -778,6 +778,15 @@ Number of muted players.
 ### guestCount
 Number of guests.
 
+### privileges
+Privilege levels for each of the administrative actions.
+
+### blacklistFile
+Relative path (/GameData/Config/) to the blacklist file.
+
+### guestlistFile
+Relative path (/GameData/Config/) to the guestlist file.
+
 ## config
 
 ### controller
