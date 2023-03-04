@@ -384,12 +384,14 @@ Adds a map to the server. Map needs to be present in the server files.
 - ```Returns``` Added map object or error if unsuccessful
 
 ### writeFileAndAdd
-**(fileName: string, file: Buffer, caller?: { nickname: string, login: string }, dontJuke: boolean = false): Promise<{ map: tm.Map, wasAlreadyAdded: boolean } | Error>**  
+**(fileName: string, file: Buffer, caller?: { nickname: string, login: string }, options?: { dontJuke?: boolean, cancelIfAlreadyAdded?: boolean }): Promise<{ map: tm.Map, wasAlreadyAdded: boolean } | Error>**  
 Writes a map file to the server, adds it to the current Match Settings and to the jukebox.
 - `fileName` Map file name (file will be saved with this name on the server)
 - `file` Map file buffer
 - `caller` Object containing login and nickname of the player who is adding the map
-- `dontJuke` If true the map doesn't get enqueued, false by default
+- `options` Optional parameters:  
+  - `dontJuke` If true the map doesn't get enqueued, false by default
+  - `cancelIfAlreadyAdded` - If the map was already on the server returns from the function without searching for the map object. If that happens the map in returned object will be undefined.
 - `Returns` Error if unsuccessfull, object containing map object and boolean indicating whether the map was already on the server
 
 ### remove
