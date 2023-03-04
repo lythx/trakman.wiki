@@ -335,7 +335,7 @@ Game information object
 - boolean `forceShowOpponents`: Whether force display of all opponents is enabled   
 - number `roundsPointLimitSystemType`: Amount of points to end the map in rounds mode when using the new system type. The controller always uses a custom point system
 - number `teamPointLimitSystemType`: Teams mode related   
-- number `cupPointsLimit`: Amount of points to be gained to win in Cup mode   
+- number `cupPointsLimit`: Amount of points to become a finalist in Cup mode   
 - number `cupRoundsPerMap`: Amount of times the map will be replayed until skip in Cup mode   
 - number `cupWinnersAmount`: Amount of winners in Cup mode   
 - number `cupWarmUpDuration`: Warm-up rounds count in Cup mode
