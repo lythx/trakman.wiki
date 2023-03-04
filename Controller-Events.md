@@ -48,7 +48,12 @@ See the [list of types](https://github.com/felacek/trakman/wiki/Types-List) for 
 - `AddGuest` (GuestlistEntry) - Triggered when a new guest gets added
 - `RemoveGuest` (GuestlistEntry) - Triggered when a guest gets removed
 - `PlayerDataUpdated` (PlayerDataUpdatedInfo[]) - Triggered after player data gets updated in the controller
-- `DynamicTimerStateChanged` ('enabled' | 'disabled') - Triggered after the dynamic timer gets enabled or disabled.
+- `DynamicTimerStateChanged` ('enabled' | 'disabled') - Triggered after the dynamic timer gets enabled or disabled
+- `BeginRound` (FinishInfo[]) - Triggered on round start (Rounds/Cup/Teams gamemode only)
+- `EndRound` (Finishinfo[]) - Triggered on round end (Rounds/Cup/Teams gamemode only)
+- `GameConfigChanged` (Game) - Triggered on game config change (tm.config.game)
+- `PlayerLap` (LapFinishInfo) - Triggered after player finishes a lap (Multilap maps in Cup/Rounds/Teams/Laps gamemode only)
+- `LapRecord` (LapRecordInfo) - Triggered after player gets a lap record (Multilap maps in Cup/Rounds/Teams/Laps gamemode only)
 
 ## Dedicated server events
 These events do not have a controller counterpart either because they are undone yet, unneeded or simply too obscure.
