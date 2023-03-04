@@ -311,7 +311,7 @@ Object containing map karma vote information. Created and emitted on the [KarmaV
 
 ### Listener
 Controller event listener object   
-- (keyof Events) | (keyof Events)[] `event`: Event name or an array of event names # TODO 
+- (keyof Events) | (keyof Events)[] `event`: Event name or an array of event names 
 - Function `callback`: Callback function to execute on the event
 
 ### Game
@@ -448,92 +448,85 @@ Object containing event names and types that get passed as parameters
 - [string, string] `TrackMania.Echo`
 - [string, string, string, string `TrackMania.VoteUpdated`
 
-### JoinInfo
- Object containing player information. Created and emitted on the [PlayerJoin event](https://github.com/lythx/trakman/wiki/Controller-Events#events-list)
-
-TODO
+### JoinInfo 
+Object containing player information. Created and emitted on the [PlayerJoin event](https://github.com/lythx/trakman/wiki/Controller-Events#events-list)  
+**Omit<Player, 'currentCheckpoints'>** 
 
 ### EndMapInfo
-Object containing map information. Created and emitted on the [EndMap event](https://github.com/lythx/trakman/wiki/Controller-Events#events-list)
-- Readonly<Readonly<LocalRecord>[]> `localRecords`: Map local records   
-- Readonly<Readonly<FinishInfo>[]> `liveRecords`: Map live records   
+Object containing map information. Created and emitted on the [EndMap event](https://github.com/lythx/trakman/wiki/Controller-Events#events-list)   
+**CurrentMap &** 
+- LocalRecord[] `localRecords`: Map local records   
+- FinishInfo[] `liveRecords`: Map live records   
 - boolean `wasWarmUp`: Whether the last round played was a warm-up   
-- boolean `continuesOnNextMap`: Whether the race should skip to the next map (cup mode?)   
+- boolean `continuesOnNextMap`: Whether the point amounts from the last map will be preserved (Cup mode only)  
 - string `winnerLogin`: Login of the winner   
-- number, `winnerWins`: Amount of wins of the winner   
+- number `winnerWins`: Amount of wins of the winner   
 - boolean `isRestart`: Whether the map was restarted using dedicated server call
-- readonly tm.TrackmaniaRankingInfo[] `serverSideRankings`: Server side ranking objects. (Can differ from controller rankings only if it was restarted during the map)
-      
-TODO
+- TrackmaniaRankingInfo[] `serverSideRankings`: Server side ranking objects. (Can differ from controller rankings only if it was restarted during the map)
 
 ### BeginMapInfo
-Object containing map information. Created and emitted on the [BeginMap event](https://github.com/lythx/trakman/wiki/Controller-Events#events-list)
+Object containing map information. Created and emitted on the [BeginMap event](https://github.com/lythx/trakman/wiki/Controller-Events#events-list)  
+**CurrentMap &**
 - boolean `isRestart`: Whether the map was restarted using dedicated server call
-
-TODO
 
 ### CurrentMap
 Controller current map object   
-- number `lapsAmount`: Amount of laps   
-- number `checkpointsAmount`: Amount of checkpoints
-
-TODO
+**Map &**
+- number `defaultLapsAmount`: Default amount of laps (may be incoherent with actual laps amount if it's modified using dedicated server call)
+- number `lapsAmount`: Current amount of laps depending on dedicated server config and map default laps
+- number `checkpointsPerLap`: Amount of checkpoints per lap (includes finish)
+- number `checkpointsAmount`: Total amount of checkpoints depending on map checkpoints per lap and laps amount (includes finish)
+- boolean `isInLapsMode`: Whether the map is in laps mode (always false in TimeAttack and Stunts, true in other gamemodes if map has multilap start)
+- boolean `isLapsAmountModified`: Whether the laps amount was modified by dedicated server calls (always false in TimeAttack, Stunts always true in Laps)
   
 ### LocalRecord
 Controller local record object   
-
-TODO
+**Record & OfflinePlayer**
 
 ### CheckpointInfo
-Object containing player checkpoint information. Created and emitted on the [PlayerCheckpoint event](https://github.com/lythx/trakman/wiki/Controller-Events#events-list)   
+Object containing player checkpoint information. Created and emitted on the [PlayerCheckpoint event](https://github.com/lythx/trakman/wiki/Controller-Events#events-list)  
+**Checkpoint &**   
 - Player `player`: Player object
 
-TODO
-
 ### FinishInfo
-Object containing player finish information. Created and emitted on the [PlayerFinish and LiveRecord events](https://github.com/lythx/trakman/wiki/Controller-Events#events-list)
+Object containing player finish information. Created and emitted on the [PlayerFinish and LiveRecord events](https://github.com/lythx/trakman/wiki/Controller-Events#events-list)  
+**Omit<Player & LocalRecord, 'currentCheckpoints' | 'isSpectator' | 'date' | 'isTemporarySpectator' | 'isPureSpectator'> &**
+- number `roundPoints`: Amount of round points acquired by the player in the current round (Rounds/Cup/Teams mode only)
 
-TODO
-  
 ### LeaveInfo
-Object containing player information. Created and emitted on the [PlayerLeave event](https://github.com/lythx/trakman/wiki/Controller-Events#events-list) 
+Object containing player information. Created and emitted on the [PlayerLeave event](https://github.com/lythx/trakman/wiki/Controller-Events#events-list)  
+**Omit<Player, 'lastOnline'> &**
 - number `sessionTime`: Amount of time the player spent on the server in the current session   
 - number `wins`: Player wins count   
 - number `privilege`: Player privilege level   
 - boolean `isSpectator`: Whether the player was in the spectator mode
-
-TODO
    
 ### ManialinkClickInfo
- Object containing manialink click information. Created and emitted on the [ManialinkClick event](https://github.com/lythx/trakman/wiki/Controller-Events#events-list) 
+Object containing manialink click information. Created and emitted on the [ManialinkClick event](https://github.com/lythx/trakman/wiki/Controller-Events#events-list)  
+**Player &**
 - number `actionId`: Clicked manialink action ID
 
-TODO
-
 ### MapAddedInfo
-
-Object containing map information. Created and emitted on the [MapAdded event](https://github.com/lythx/trakman/wiki/Controller-Events#events-list) 
-- string `callerLogin?`: Login of the player who added the map
-
-TODO
+Object containing map information. Created and emitted on the [MapAdded event](https://github.com/lythx/trakman/wiki/Controller-Events#events-list)  
+**Map &**
+- string `callerLogin`: Login of the player who added the map
 
 ### MapRemovedInfo
 Object containing map information. Created and emitted on the [MapRemoved event](https://github.com/lythx/trakman/wiki/Controller-Events#events-list)
-- string `callerLogin?`: Login of the player who removed the map
-
-TODO
+**Map &**
+- string `callerLogin`: Login of the player who removed the map
 
 ### RecordInfo
 Object containing player record information. Created and emitted on the [MapRemoved event](https://github.com/lythx/trakman/wiki/Controller-Events#events-list)   
+**Omit<Player & LocalRecord, 'currentCheckpoints' | 'isSpectator' | 'isTemporarySpectator' | 'isPureSpectator'> &**
 - number `position`: Player rank in the local records leaderboard   
 - `previous`: Player previous local record info (undefined if the player didn't have a local record on the map)   
   - number `position`: Previous player rank in the local records leaderboard
   - number `time`: Previous player local record time
-
-TODO
  
 ### MessageInfo
 Object containing chat message information. Created and emitted on the PlayerChat event https://github.com/lythx/trakman/wiki/Controller-Events#events-list   
+**Message & Player**
 
 ### ServerState 
 **enum['result', 'race', 'transition']**: Dedicated server state
