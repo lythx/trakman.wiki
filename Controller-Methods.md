@@ -939,6 +939,10 @@ Updates player information in runtime memory and database.
 **(): tm.ServerState**  
 Gets current server state. ('result', 'race', 'transition')
 
+## getGameMode
+**(): tm.GameMode**  
+Gets current server gamemode. ('Rounds', 'TimeAttack', 'Teams', 'Laps', 'Stunts', 'Cup')
+
 ## addListener
 **(event: keyof tm.Events, callback: ((params: tm.Events[T]) => void | Promise<void>), prepend?: true): void**  
 Add callback function to execute on given event.
