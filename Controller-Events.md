@@ -52,6 +52,7 @@ See the [list of types](https://github.com/felacek/trakman/wiki/Types-List) for 
 - `BeginRound` (FinishInfo[]) - Triggered on round start (Rounds/Cup/Teams gamemode only)
 - `EndRound` (Finishinfo[]) - Triggered on round end (Rounds/Cup/Teams gamemode only)
 - `GameConfigChanged` (Game) - Triggered on game config change (tm.config.game)
+- `ServerConfigChanged` (ServerInfo) - Triggered on server config change (tm.config.server)
 - `PlayerLap` (LapFinishInfo) - Triggered after player finishes a lap (Multilap maps in Cup/Rounds/Teams/Laps gamemode only)
 - `LapRecord` (LapRecordInfo) - Triggered after player gets a lap record (Multilap maps in Cup/Rounds/Teams/Laps gamemode only)
 
