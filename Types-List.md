@@ -205,7 +205,7 @@ TMX replay object
 - any `lockspan`: Replay lock period after upload (puzzle maps only)   
 - string `url`: Replay file download url   
 
-## TMXSearchResult
+### TMXSearchResult
 TMX map search result object
 - string `id`: Map UID
 - number `TMXId`: Map TMX ID
