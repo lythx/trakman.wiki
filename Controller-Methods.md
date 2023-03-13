@@ -229,6 +229,17 @@ Gets multiple lap records on the current map from runtime memory. If the map is 
 - `login` Array of player logins
 - `Returns` Array of lap record objects
 
+### getRound
+**(login: string): tm.FinishInfo | undefined**  
+Gets the players current round record.
+- `login` Player login
+- `Returns` Round record object or undefined if the player doesn't have a round record  
+
+**(logins: string[]): tm.FinishInfo[]**  
+Gets multiple round records. If some player has no round record his record object wont be returned. Returned array is sorted primary by time ascending, secondary by date ascending.
+- `logins` Array of player logins
+- `Returns` Array of round record objects
+
 ### local
 Current map local records.
 
@@ -257,6 +268,17 @@ Current round records.
 Number of current round records.
 
 ## rounds
+
+### getRecord
+**(login: string): tm.FinishInfo | undefined**  
+Gets the players current round record.
+- `login` Player login
+- `Returns` Round record object or undefined if the player doesn't have a round record  
+
+**(logins: string[]): tm.FinishInfo[]**  
+Gets multiple round records. If some player has no round record his record object wont be returned. Returned array is sorted primary by time ascending, secondary by date ascending.
+- `logins` Array of player logins
+- `Returns` Array of round record objects
 
 ### currentRecords
 Current round records.
