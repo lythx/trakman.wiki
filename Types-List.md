@@ -415,7 +415,7 @@ Object containing event names and types that get passed as parameters
 - PrivilegeChangedInfo `PrivilegeChanged`
 - Record[] `LocalRecordsRemoved`
 - Map[] `JukeboxChanged`
-- { `login`: string, `average`: number }[] RanksAndAveragesUpdated
+- { `login`: string, `average`: number }[] `RanksAndAveragesUpdated`
 - BanlistEntry `Ban`
 - BanlistEntry `Unban`
 - BlacklistEntry `Blacklist`
@@ -428,6 +428,10 @@ Object containing event names and types that get passed as parameters
 - enum['enabled', 'disabled'] `DynamicTimerStateChanged`
 - FinishInfo[] `BeginRound`
 - FinishInfo[] `EndRound`
+- Game `GameConfigChanged`
+- ServerInfo `ServerConfigChanged`
+- LapFinishInfo `PlayerLap`
+- LapRecordInfo `LapRecord`
 - [string, boolean] `TrackMania.PlayerConnect`
 - string `TrackMania.PlayerDisconnect`
 - [number, string, string, boolean] `TrackMania.PlayerChat`
