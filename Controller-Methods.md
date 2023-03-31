@@ -933,6 +933,18 @@ Formats date into calendar display.
 - ```displayDay``` Whether to display day
 - ```Returns``` Formatted date string
 
+### stringifyCommandParams
+**(commandParams: tm.Command['params']): string**  
+Creates string representation of chat command parameters.
+- `commandParams` Chat command paramaters
+- `Returns` Stringified parameters
+
+### getCoppersAfterTax
+**(coppers: number): number**  
+Calculates nadeo tax for given coppers amount and subtracts it from the amount. Nadeo tax formula: https://docs.google.com/spreadsheets/d/1B_WUKayLJAMCklKaGrrjQZve1JJyFQ7h6SrbO0qdqkQ/pubhtml
+- `coppers` Coppers amount
+- `Returns` Coppers amount after subtracting tax
+
 ### strVar
 **(str: string, variables: { [name: string]: any }): string**  
 Replaces #{variableName} in string with given variables.
