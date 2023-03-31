@@ -55,13 +55,14 @@ Abstract class for manialink popup windows.
   - `windowWidth` Window width
   - `windowHeight` Window height
 
-- **displayToPlayer(login: string, params?: DisplayParams, topRightText?: string, privilege?: number, title?: string): Promise<void>**  
+- **displayToPlayer(login: string, params?: DisplayParams, topRightText?: string, privilege?: number, title?: string, icon?: string): Promise<void>**  
 Displays window to given player based on manialink XML strings returned by construct methods.
 - `login` Player login
 - `params` Display params to be passed to construct methods
 - `topRightText` Text displayed in right part of the header
 - `privilege` Player privilege
 - `title` If set given title is displayed instead of the title passed in constructor
+- `icon` If set given icon is displayed instead of the icon passed in constructor
 
 - ***abstract* constructContent(login: string, params?: DisplayParams, privilege?: number): string | Promise<string>**  
 Method called on displayToPlayer. It returns manialink XML string to be displayed inside window content.
