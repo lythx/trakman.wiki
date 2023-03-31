@@ -314,7 +314,7 @@ Controller event listener object
 - (keyof Events) | (keyof Events)[] `event`: Event name or an array of event names 
 - Function `callback`: Callback function to execute on the event
 
-### Game
+### GameInfo
 Game information object   
 - number `gameMode`: Current server gamemode (Rounds (0), TimeAttack (1), Team (2), Laps (3), Stunts (4), Cup (5))   
 - number `resultTime`: Amount of time (in msec) to be spent at scoretable   
