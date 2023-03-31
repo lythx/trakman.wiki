@@ -47,13 +47,13 @@ Abstract class for manialink popup windows.
 *generic* `<DisplayParams = any>` DisplayParams is type passed from display function to construct functions.
 
 ***Methods:***
-- **constructor(windowId: number, headerIcon: string, title: string, navbar: { name: string, actionId: number, privilege?: number }[] = [], windowHeight: number = config.windowHeight, windowWidth: number = config.windowWidth)**  
+- **constructor(windowId: number, headerIcon: string, title: string, navbar: { name: string, actionId: number, privilege?: number }[] = [], windowWidth: number = config.windowWidth, windowHeight: number = config.windowHeight)**  
   - `windowId` Window ID. All PopupWindows have the same manialink ID. Use openId to access this property
   - `headerIcon` Header image url
   - `title` Header title
   - `navbar` Array of objects containing navbar entry name, action ID and optional privilege
+  - `windowWidth` Window width
   - `windowHeight` Window height
-  - `window` Width Window width
 
 - **displayToPlayer(login: string, params?: DisplayParams, topRightText?: string, privilege?: number, title?: string): Promise<void>**  
 Displays window to given player based on manialink XML strings returned by construct methods.
