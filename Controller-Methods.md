@@ -925,6 +925,7 @@ Attempts to convert the player nickname to their login via charmap.
 Converts date string to time in miliseconds. This method is used to parse time in chat commands.
 - `dateStr` Date string, number followed by optional modifier [s - seconds, m - minutes, h - hours, d - days]). If no modifier is specified the number will be treated as minutes.
 - `Returns` Time in miliseconds
+- `Throws` Error with message `Time amount too big` if time is bigger than max js Date or `Invalid time string` if the dateStr is not a valid date string
 
 ### formatDate
 **(date: Date, displayDay?: true): string**  
