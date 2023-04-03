@@ -1,6 +1,7 @@
 # Configs
 
 ## Config.js
+- `manualChatRoutingEnabled` - Manual chat routing is needed for chat utilities such as custom brackets or finish counter. Enabling it makes the chat a bit slower.
 - `localRecordsLimit` - Local records limit for rank calculation and plugins
 - `chatMessagesInRuntime` - Amount of chat messages stored in runtime memory
 - `jukeboxQueueSize` - Amount of maps in the controller map queue
