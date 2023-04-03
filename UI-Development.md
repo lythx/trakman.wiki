@@ -3,11 +3,10 @@ Abstract classes used to create manialink components.
 ## StaticComponent
 Abstract class for static manialink components.  
 ***Methods:***
-- **constructor(id: number, displayMode: DisplayMode)**  
+- **constructor(id: number)**  
   - `id` Component manialink ID
-  - `displayMode` Events preset on which manialink will get displayed and hidden
 - **getRelativePosition(): { x: number, y: number, side: boolean }**   
-Gets position relative to other static manialinks based on config.
+Gets position relative to other static manialinks based on current static UI layout.
   - `Returns` Object containing coordinates and side of the component
 - ***abstract* display(params?: any): void**    
 Displays the manialink to all the players**
@@ -18,12 +17,22 @@ Displays the manialink to given player
   - `params` Optional params
 - **hide(): void**  
 Hides the manialink for all players
+- ***abstract* getHeight(): number** 
+Gets component height. Used for static UI positioning
+  - `Returns` Component height  
+- **updatePosition(): void**  
+Updates positionX, positionY, and side props, calls onPositionChange
+- **onPositionChange(): void**  
+Executed on static UI layout change, by default calls the display() method
+- **updateIsDisplayed(): void**  
+Updates _isDisplayed prop based on current static UI layout
+- ***static* onComponentCreated(callback: (component: StaticComponent) => void): void**  
+Add a callback function to execute when new component object gets created 
+  - `callback` Function to execute on event
 
 ***Properties:***
 - `isDisplayed` Boolean indicating whether component should be displayed according to preset display mode.
-- `displayMode` Events preset on which manialink gets displayed and hidden
 - `id` Component manialink ID
-- `gameModes` Game modes in which the widget will be displayed
 
 ## DynamicComponent
 Abstract class for dynamic manialink components.
