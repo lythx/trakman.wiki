@@ -77,3 +77,28 @@ The donations plugin allows the players to perform copper donations to the dedic
 `since v1.1`
 
 The betting plugin allows the players to bet coppers.
+
+## Actions
+`since v1.3`
+
+The actions plugin provides utilities for various actions.
+
+## Chat Routing Additions
+`since v1.3`
+
+The chat routing additions plugin provides manual chat routing related utilities.
+
+## Info Messages
+`since v1.3`
+
+The info messages plugin sends informational messages periodically.
+
+## Music
+`since v1.3`
+
+The music plugin manages server music and renders music related UI.
+
+## Server Links
+`since v1.3`
+
+Provides utilites for sharing the server data with related servers, fetching related servers data and renders UI components with related servers information.
