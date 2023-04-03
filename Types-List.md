@@ -558,7 +558,20 @@ Object containing chat message information. Created and emitted on the PlayerCha
 **enum['int', 'double', 'boolean', 'time', 'player', 'offlinePlayer', 'multiword']**: Server command data type
 
 ### TMXDifficulty
-**enum['Beginner', 'Intermediate', 'Expert', 'Lunatic']**: Map TMX difficulty
+**enum['Beginner', 'Intermediate', 'Expert', 'Lunatic']**: TMX map difficulty
 
 ### TMXSite
 **enum['TMNF', 'TMU', 'TMN', 'TMS', 'TMO']**: TMX site
+
+### TMXRoutes
+**enum['Single', 'Multiple', 'Symmetrical']**: TMX map routes
+
+### TMXMapType
+**enum['Race', 'Puzzle', 'Platform', 'Stunts', 'Shortcut', 'Laps']**: TMX map type
+
+### TMXCar
+**enum['SnowCar', 'DesertCar', 'RallyCar', 'IslandCar', 'CoastCar', 'BayCar', 'StadiumCar']**: TMX map car
+
+### TMXStyle
+**enum['Normal', 'Stunt', 'Maze', 'Offroad', 'Laps', 'Fullspeed', 'LOL', 'Tech', 'SpeedTech', 'RPG', 'PressForward', 'Trial', 'Grass']**: TMX map style
+
