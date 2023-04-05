@@ -45,7 +45,7 @@ Controller online player object
 - number `wins`: Player wins count   
 - number `privilege`: Player privilege level   
 - boolean `isSpectator`: Whether the player is in the spectator mode   
-- boolean `hasPlayerSlot`: Whether the player has a player spot (player spot is needed to switch to player mode, it's automatically assigned if the server is not full)
+- boolean `hasPlayerSlot`: Whether the player has a player slot (player slot is needed to switch to player mode, it's automatically assigned if the server is not full)
 - number `rank`: Player server rank (undefined if the player doesn't have any record)   
 - number `average`: Player average server map rank   
 - enum['red', 'blue'] `team`: Player team (Teams mode only)
@@ -287,8 +287,8 @@ Object containing player state information. Created and emitted on the [PlayerIn
 - boolean `isServer`: Whether the player is ... the server ..?   
 - boolean `hasPlayerSlot`: Whether the player has a reserved player slot   
 - boolean `isSpectator`: Whether the player is a spectator   
-- boolean `isTemporarySpectator`: Whether the player is in spectator mode temporarily (eg. result screen, inbetween rounds)   
-- boolean `isPureSpectator`: Seems to be always the same as isSpectator   
+- boolean `isTemporarySpectator`: Whether the player is in spectator mode temporarily (eg. result screen, inbetween rounds)
+- boolean `isPureSpectator`: Whether the player has a player slot (player slot is needed to switch to player mode, it's automatically assigned if the server is not full)
 - boolean `autoTarget`: Whether the player has autotarget enabled in spec-mode   
 - number `currentTargetId`: Identifier of the player currently being watched by the spectator   
 
@@ -319,9 +319,9 @@ Game information object
 - number `gameMode`: Current server gamemode (Rounds (0), TimeAttack (1), Team (2), Laps (3), Stunts (4), Cup (5))   
 - number `resultTime`: Amount of time (in msec) to be spent at scoretable   
 - number `mapIndex`: Index of the currently played map   
-- enum['new', 'old'] `roundsPointSystemType`: Points system type used in Rounds mode. The controller always uses a custom point system, with "new" limit
-- number `roundsPointLimitOld`: Amount of points to end the map in rounds mode when using the "old" point system type. The controller always uses a custom point system, with "new" limit
-- number `roundsPointLimitNew`: Amount of points to end the map in rounds mode when using the "new" point system type. The controller always uses a custom point system, with "new" limit
+- enum['new', 'old'] `roundsPointSystemType`: Points system type used in Rounds mode. The controller always uses a custom point system, with "old" limit
+- number `roundsPointLimitOld`: Amount of points to end the map in rounds mode when using the "old" point system type. The controller always uses a custom point system, with "old" limit
+- number `roundsPointLimitNew`: Amount of points to end the map in rounds mode when using the "new" point system type. The controller always uses a custom point system, with "old" limit
 - number `roundsModeLapsAmount`: Amount of forced laps in Rounds mode
 - number `timeAttackLimit`: Amount of time (in msec) to be spent in race      
 - number `countdownAdditionalTime`: Amount of time (in msec) to be added to the start countdown 
