@@ -310,7 +310,7 @@ Max amount of winners in Cup mode.
 ### cupWinners
 Current Cup winners (Cup mode only).
 
-## messages
+## chat
 
 ### fetch
 **(options: { limit?: number; date?: Date; }): Promise<tm.Message[]>**  
@@ -330,6 +330,30 @@ Fetches chat messages written by specified player.
 Gets recent chat messages written by specified player.
 - ```login``` Player login
 - ```Returns``` Array of message objects
+
+### addMessagePrefix
+**(callback: MessageFunction, position: number): void**  
+Registers a function to add a prefix or postfix to chat messages when using manual chat routing.
+- `callback` The function takes MessageInfo object and returns string (the prefix) or undefined (then its ignored)
+- `position` Prefixes are positioned based on this, lowest one is first, negative values are positioned before the nickname, positive after it
+
+### setMessageStyle
+**(callback: MessageFunction, importance: number)**  
+Registers a function to modify the player name on chat message.
+- `callback` The function takes MessageInfo object and returns string (the name) or undefined (then its ignored)
+- `importance` In case multiple functions are registered the most important one will be executed. If it returns undefined the 2nd most important function will be executed and so on
+
+### addMessageTextModifier
+**(callback: MessageFunction, importance: number)**  
+Registers a function to modify chat message text.
+- `callback` The function takes MessageInfo object and returns string (the name) or undefined (then its ignored)
+- `importance` In case multiple functions are registered the most important one will be executed. If it returns undefined the 2nd most important will be executed and so on
+
+### messages
+Recent chat messages. 
+
+### messageCount
+Number of recent chat messages.
 
 ## commands
 
