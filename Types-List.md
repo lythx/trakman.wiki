@@ -45,6 +45,8 @@ Controller online player object
 - number `wins`: Player wins count   
 - number `privilege`: Player privilege level   
 - boolean `isSpectator`: Whether the player is in the spectator mode   
+- boolean `isTemporarySpectator`: Whether the player is in spectator mode temporarily (eg. result screen, inbetween rounds)
+- boolean `isPureSpectator`: True if the player is in non-temporary spectator mode and has a player slot
 - boolean `hasPlayerSlot`: Whether the player has a player slot (player slot is needed to switch to player mode, it's automatically assigned if the server is not full)
 - number `rank`: Player server rank (undefined if the player doesn't have any record)   
 - number `average`: Player average server map rank   
@@ -288,7 +290,7 @@ Object containing player state information. Created and emitted on the [PlayerIn
 - boolean `hasPlayerSlot`: Whether the player has a reserved player slot   
 - boolean `isSpectator`: Whether the player is a spectator   
 - boolean `isTemporarySpectator`: Whether the player is in spectator mode temporarily (eg. result screen, inbetween rounds)
-- boolean `isPureSpectator`: Whether the player has a player slot (player slot is needed to switch to player mode, it's automatically assigned if the server is not full)
+- boolean `isPureSpectator`: True if the player is in non-temporary spectator mode and has a player slot
 - boolean `autoTarget`: Whether the player has autotarget enabled in spec-mode   
 - number `currentTargetId`: Identifier of the player currently being watched by the spectator   
 
