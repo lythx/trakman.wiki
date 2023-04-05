@@ -35,6 +35,7 @@
 
 ## PrefixesAndPalette.js
 - `palette` - Controller messages palette object
+- `prefixes.manualChatRoutingMessageStyle` - Default chat message format when manual chat routing is enabled. This can be overwritten by tm.chat.setMessageStyle() method
 - `prefixes.serverToPlayer` - Characters with which every message sent to individual players will be prefixed (e.g. ChatSendServerMessageToLogin)
 - `prefixes.serverToAll` - Characters with which every message sent in public will be prefixed (e.g. ChatSendServerMessage)
 
