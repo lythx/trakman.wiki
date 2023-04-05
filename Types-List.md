@@ -319,22 +319,22 @@ Game information object
 - number `gameMode`: Current server gamemode (Rounds (0), TimeAttack (1), Team (2), Laps (3), Stunts (4), Cup (5))   
 - number `resultTime`: Amount of time (in msec) to be spent at scoretable   
 - number `mapIndex`: Index of the currently played map   
-- number `roundsPointsLimit`: Amount of points to end the map in Rounds mode   
-- boolean `roundsPointSystemType`: Points system type used in Rounds mode (false is "old", true is "new"). The controller always uses custom one 
-- number `roundsModeLapsAmount`: Amount of forced laps in Rounds mode   
-- number `timeAttackLimit`: Amount of time (in msec) to be spent in race   
-- number `countdownAdditionalTime`: Amount of time (in msec) to be added to the start countdown   
-- number `teamPointsLimit`: Amount of points to end map in Teams mode. THIS VALUE APPEARS TO BE WRONG, DEDICATED SERVER ALWAYS SENDS 50 FOR SOME REASON, USE tm.rounds.teamsPointsLimit INSTEAD
-- number `teamMaxPoints`: Maximum amount of points that a team can get in one round when using the "old" point system (if the "old" point system is used teamPointSystemType is false). The controller always uses the "new" point system   
-- boolean `teamPointSystemType`: Points system type used in Teams mode (false is "old", true is "new"). The controller always uses the "new" point system
+- enum['new', 'old'] `roundsPointSystemType`: Points system type used in Rounds mode. The controller always uses a custom point system, with "new" limit
+- number `roundsPointLimitOld`: Amount of points to end the map in rounds mode when using the "old" point system type. The controller always uses a custom point system, with "new" limit
+- number `roundsPointLimitNew`: Amount of points to end the map in rounds mode when using the "new" point system type. The controller always uses a custom point system, with "new" limit
+- number `roundsModeLapsAmount`: Amount of forced laps in Rounds mode
+- number `timeAttackLimit`: Amount of time (in msec) to be spent in race      
+- number `countdownAdditionalTime`: Amount of time (in msec) to be added to the start countdown 
+- enum['new', 'old'] `teamPointSystemType`: Points system type used in Rounds mode. The controller always uses a custom point system, with "new" limit  
+- number `teamPointLimitOld`: Amount of points to end the map in teams mode when using the "old" point system type. The controller always uses the "new" point system
+- number `teamPointLimitNew`: Amount of points to end the map in teams mode when using the "new" point system type. The controller always uses the "new" point system
+- number `teamMaxPoints`: Maximum amount of points that a team can get in one round when using the "old" point system. The controller always uses the "new" point system
 - number `lapsModeLapsAmount`: Amount of laps in Laps mode   
 - number `lapsModeTimeLimit`: Laps mode time limit (no time limit if set to 0)   
 - number `finishTimeout`: Amount of time left for players to finish the track after the leader in rounds-based gamemodes 
 - number `warmUpDuration`: Duration of the warm-up in Rounds mode   
 - boolean `disableRespawn`: Whether disabled respawning on checkpoints is active   
 - boolean `forceShowOpponents`: Whether force display of all opponents is enabled   
-- number `roundsPointLimitSystemType`: Amount of points to end the map in rounds mode when using the "new" point system type. The controller always uses a custom point system
-- number `teamPointLimitSystemType`: Amount of points to end the map in teams mode when using the "new" point system type
 - number `cupPointsLimit`: Amount of points to become a finalist in Cup mode   
 - number `cupRoundsPerMap`: Amount of times the map will be replayed until skip in Cup mode   
 - number `cupWinnersAmount`: Amount of winners in Cup mode   
