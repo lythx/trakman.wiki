@@ -344,9 +344,9 @@ Registers a function to modify the player name on chat message.
 - `importance` In case multiple functions are registered the most important one will be executed. If it returns undefined the 2nd most important function will be executed and so on
 
 ### addMessageTextModifier
-**(callback: MessageFunction, importance: number)**  
+**(callback: ModifyTextFunction, importance: number)**  
 Registers a function to modify chat message text.
-- `callback` The function takes MessageInfo object and returns string (the name) or undefined (then its ignored)
+- `callback` The function takes MessageInfo object and returns string (the name), error (prevents message from being sent) or undefined (then its ignored)
 - `importance` In case multiple functions are registered the most important one will be executed. If it returns undefined the 2nd most important will be executed and so on
 
 ### messages
