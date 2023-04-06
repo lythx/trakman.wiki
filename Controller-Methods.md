@@ -852,13 +852,13 @@ Current game config.
 **(time: number): string**  
 Formats time for prettier display.
 - ```time``` Time to format
-- ```Returns``` Formatted time string
+- ```Returns``` Formatted time string (eg. 25:12.63, 0:56.92)
 
-### getPositionString
+### getOrdinalSuffix
 **(pos: number): string**
 Adds an ordinal suffix to numbers.
 - ```pos``` Number to add the suffix to
-- ```Returns``` Number with the suffix
+- ```Returns``` Number with the suffix (eg. 1st, 9th)
 
 ### strip
 **(str: string, removeColours: boolean = true): string**  
@@ -875,9 +875,9 @@ Attempts to convert supplied string to latin text based on the special charmap.
 
 ### getRegionInfo
 **(region: string): { region: string, country: string, countryCode?: string }**  
-Gets country information from region in Nadeo format
+Gets country information from region in Nadeo format (eg. World|Poland|Pomorskie)
 - ```region``` Region in Nadeo format, can start with World but doesn't have to
-- ```Returns``` Object containing parsed region, country and country code if matching one was found
+- ```Returns``` Object containing parsed region (eg. Poland|Pomorskie), country and country code (eg. POL) if matching one was found
 
 ### matchString
 **(searchString: string, possibleMatches: string[], stripSpecialChars?: true): { str: string, value: number }[]**  
@@ -898,15 +898,15 @@ Checks similarity of given strings in an array of objects, returns best matches 
 ### countryToCode
 **(country: string): string | undefined**  
 Gets the country code (non-ISO) for the specified country name
-- ```country``` Country name
-- ```Returns``` Country code
+- ```country``` Country name (eg. Poland)
+- ```Returns``` Country code (eg. POL)
 
 ### getRankingString
 **(current: { time: number, position: number }, previous?: { time: number, position: number }): { status: '' | 'acquired' | 'obtained' | 'equaled' | 'improved', difference?: string }**  
 Gets the appropriate verb and calculates record differences.
 - `current` Object containing current record time and position
 - `previous` Optional object containing previous record time and position
-- `Returns` Object containing the string to use, whether calculation is needed, and the difference
+- `Returns` Object containing the verb to use (eg. 'acquired', 'improved') and the time difference string if previous record was specified
 
 ### sendCoppers
 **(payerLogin: string, amount: number, message: string, targetLogin: string = ''): Promise<boolean | Error>**  
@@ -925,17 +925,23 @@ Pays coppers from the server with specified parameters.
 - ```message``` Message to attach in the in-game mail
 - ```Returns``` True on payment success or error
 
-### msToTime
+### getVerboseTime
 **(ms: number): string**  
 Converts milliseconds to humanly readable time.
 - ```ms``` Time to convert (in milliseconds)
-- ```Returns``` Humanly readable time string
+- ```Returns``` Humanly readable time string (eg. 2 hours, 12 minutes and 30 seconds)
 
 ### safeString
 **(str: string): string**  
 Removes certain HTML tags that may harm XML manialinks.
 - ```str``` Original string
 - ```Returns``` Escaped string
+
+### fixProtocol
+**(url: string): string**  
+In Trackmania, https links won't work
+- `url` Original URL
+- `Returns` URL that will likely function properly
 
 ### nicknameToPlayer
 **(nickname: string, options?: { similarityGoal: number,minDifferenceBetweenMatches: number): tm.Player | undefined**  
@@ -949,20 +955,20 @@ Attempts to convert the player nickname to their login via charmap.
 Converts date string to time in miliseconds. This method is used to parse time in chat commands.
 - `dateStr` Date string, number followed by optional modifier [s - seconds, m - minutes, h - hours, d - days]). If no modifier is specified the number will be treated as minutes.
 - `Returns` Time in miliseconds
-- `Throws` Error with message `Time amount too big` if time is bigger than max js Date or `Invalid time string` if the dateStr is not a valid date string
+- `Throws` Time in miliseconds, RangeError if time is bigger than max js Date, TypeError if the dateStr is not a valid date string
 
 ### formatDate
 **(date: Date, displayDay?: true): string**  
 Formats date into calendar display.
 - ```date``` Date to be formatted
 - ```displayDay``` Whether to display day
-- ```Returns``` Formatted date string
+- ```Returns``` Formatted date string (dd/mm/yyyy)
 
 ### stringifyCommandParams
 **(commandParams: tm.Command['params']): string**  
 Creates string representation of chat command parameters.
 - `commandParams` Chat command paramaters
-- `Returns` Stringified parameters
+- `Returns` Stringified parameters (eg. login <string>, duration<time>[, count<int>, reason<multiword>])
 
 ### getCoppersAfterTax
 **(coppers: number): number**  
