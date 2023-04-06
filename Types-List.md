@@ -469,6 +469,9 @@ Object containing map information. Created and emitted on the [EndMap event](htt
 - number `winnerWins`: Amount of wins of the winner   
 - boolean `isRestart`: Whether the map was restarted using dedicated server call
 - TrackmaniaRankingInfo[] `serverSideRankings`: Server side ranking objects. (Can differ from controller rankings only if it was restarted during the map)
+- `droppedMap`: If keep queue after leave is set to false, this is the object that stores the dropped map
+  - Map `map` - This is the exact copy of the JukeboxMap interface off of MapService
+  - string `callerLogin` - Login of the player who juked the map
 
 ### BeginMapInfo
 Object containing map information. Created and emitted on the [BeginMap event](https://github.com/lythx/trakman/wiki/Controller-Events#events-list)  
