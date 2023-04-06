@@ -29,6 +29,8 @@ Updates _isDisplayed prop based on current static UI layout
 - ***static* onComponentCreated(callback: (component: StaticComponent) => void): void**  
 Add a callback function to execute when new component object gets created 
   - `callback` Function to execute on event
+- ***static* refreshStaticLayouts(): void**  
+Refreshes static UI layouts and updates displayed components
 
 ***Properties:***
 - `isDisplayed` Boolean indicating whether component should be displayed according to preset display mode.
