@@ -6,6 +6,7 @@
 - `chatMessagesInRuntime` - Amount of chat messages stored in runtime memory
 - `jukeboxQueueSize` - Amount of maps in the controller map queue
 - `jukeboxHistorySize` - Amount of maps kept in the map history
+- `keepQueueAfterLeave` - Whether to keep the jukeboxed maps in the queue after the requester leaves
 - `defaultTMXSearchLimit` - Default amount of maps fetched from the TMX search API
 - `privileges` - Privilege levels for each of the administrative actions (e.g. ban, mute, etc.)
 - `roundsModePointSystem` - Point system for rounds and cup gamemode
