@@ -1,3 +1,18 @@
+# Introduction
+Trakman UI plugin is a powerful tool which makes UI configuration and development easy. Changes to each widget placement and appearance can be made through configuration files without the need for any programming knowledge.
+
+# UI Config Files
+Every UI component has its own config file (js file in the same directory as the component). These config can be used to modify appearance and behaviour of specific widgets for example change height, width or colours. There are also main UI configs in ui/config folder, which can be used to modify general UI appearance, widget placement, mods and IDS. The main configs are:
+- `RaceUi` - General appearance of widgets used in race mode and widget layouts for each gamemode. Modify this file if you want to change position of a race mode widget, add a new widget to the layout or change stuff like background colours or margins.
+- `ResultUi` - General appearance of widgets used in result mode and widget layout. Modify this file if you want to change position of a result mode widget, add a new widget to the layout or change stuff like background colours or margins.
+- `ComponentIds` - Manialink ids of all UI components. If you want to add a new component add an entry for it in this file. Remember to keep gaps between ids because many widgets need multiple manialink ids for click features. (recommended gap size is 10000)
+- `Mod` - Trackmania mods config. Supports multiple modes for each gamemode, has a random order options. Modify this file if you want to add a mod to your server.
+- `Icons` - UI icons urls. Modify this file if you want to change some icon or add a new one.
+- `FlagIcons` - UI flag icons urls. Modify this file if you want to change some flag or add a new one.
+- `PopupWindow` - General appearance of UI pop-up windows (for example Maplist, Sector Records). Modify this file if you want to change stuff like background colours, margins or default window size.
+- `CustomUi` - Special UI manialink config used to display or hide the default game appearance elements such as score table or chat.
+- `UtilsIds` - Manialink ids of UI utils. 
+
 # UI Component Templates
 Abstract classes used to create manialink components.
 ## StaticComponent
