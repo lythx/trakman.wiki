@@ -7,7 +7,7 @@ Every UI component has its own config file (js file in the same directory as the
 - `RaceUi` - General appearance of widgets used in race mode and widget layouts for each gamemode. Modify this file if you want to change position of a race mode widget, add a new widget to the layout or change stuff like background colours or margins.
 - `ResultUi` - General appearance of widgets used in result mode and widget layout. Modify this file if you want to change position of a result mode widget, add a new widget to the layout or change stuff like background colours or margins.
 - `ComponentIds` - Manialink ids of all UI components. If you want to add a new component add an entry for it in this file. Remember to keep gaps between ids because many widgets need multiple manialink ids for click features. (recommended gap size is 10000)
-- `Mod` - Trackmania mods config. Supports multiple modes for each gamemode, has a random order options. Modify this file if you want to add a mod to your server.
+- `Mod` - Trackmania mods config. Supports multiple modes for each gamemode, has a random order option. Modify this file if you want to add a mod to your server.
 - `Icons` - UI icons urls. Modify this file if you want to change some icon or add a new one.
 - `FlagIcons` - UI flag icons urls. Modify this file if you want to change some flag or add a new one.
 - `PopupWindow` - General appearance of UI pop-up windows (for example Maplist, Sector Records). Modify this file if you want to change stuff like background colours, margins or default window size.
