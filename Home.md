@@ -11,7 +11,7 @@ The project initially started as somewhat of a joke, but as we started bringing 
 ## Features, Changes & Improvements
 
 One of the main different features is the overall look of the UI system, which was done completely from scratch, with custom images and not basic manialinks.  
-We've made making widgets much easier, as they're not solely dependant on XML code, but rather more on built-in controller utilities. (see the [UI Development Tutorial](https://github.com/lythx/trakman/wiki/UI-Development))  
+We've made making and configuring widgets much easier, as they're not solely dependant on XML code, but rather more on built-in controller utilities. Modifying the appearance and placement of existing widgets, as well as adding simple elements to the interface, can be accomplished easily without any programming knowledge. (see the [UI Configuration and Development Tutorial](https://github.com/lythx/trakman/wiki/UI-Development))  
 
 An obvious change is the language that the controller that it's written in, TypeScript, which is way easier to understand and program in than PHP.  
 
@@ -21,6 +21,4 @@ It's not necessary anymore to search through multiple files/lines of code to fin
 
 ## Custom plugins
 
-Making plugins does not require you to make seperate files for each plugin anymore, as multiple commands can be stored in one file, which can be easily imported.
-
-If you wish to make your own plugins, we advise you to look at the [Plugin Development Tutorial](https://github.com/lythx/trakman/wiki/Plugin-Development).
+Trakman provides a wide range of utilities specifically designed to simplify the process of plugin development. If you wish to make your own plugins, we advise you to look at the [Plugin Development Tutorial](https://github.com/lythx/trakman/wiki/Plugin-Development).
