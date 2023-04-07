@@ -80,8 +80,9 @@ Open the terminal (or PowerShell) in the root directory of the project (where yo
 ### Run in the background, relaunch on crash
 1. Execute `npm run build`, this will "compile" the code.
 2. Execute `npm run daemon`, this will run the controller in the background and relaunch it on crash.
-3. To restart the controller use `npm run restart`
-4. To stop the controller use `npm run stop`
+3. To check the controller logs go into the logs folder in the main directory.
+3. To restart the controller use `npm run restart`.
+4. To stop the controller use `npm run stop`.
 
 ## Afterword
 Should it crash at any point, make sure to report that in the issues. Possibly a fix is already available via the dev branch (the only branch other than current main).
