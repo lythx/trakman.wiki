@@ -9,6 +9,7 @@
 - `keepQueueAfterLeave` - Whether to keep the jukeboxed maps in the queue after the requester leaves
 - `defaultTMXSearchLimit` - Default amount of maps fetched from the TMX search API
 - `privileges` - Privilege levels for each of the administrative actions (e.g. ban, mute, etc.)
+- `updateMatchSettingsOnChange` - Whether the maplist gets reloaded on Match Settings updates. Enable this if you use external tools to modify the Match Settings
 - `roundsModePointSystem` - Point system for rounds and cup gamemode
 - `defaultTimeAttackTimeLimit` - Default time limit in TimeAttack mode (in miliseconds)
 - `dynamicTimerSubtractionLimit` - Minimal time value to which the dynamic timer can be set (in miliseconds)
