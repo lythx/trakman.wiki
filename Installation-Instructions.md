@@ -1,5 +1,8 @@
 # Installation
 
+## Video
+If you prefer watching tutorials in video formats, check out [this video](https://www.youtube.com/watch?v=hvU5nx0tr5A), which goes in-depth of the installation TRAKMAN, configuring a TMNF server and migrating the database.
+
 ## Preface
 To be able to use the controller, you obviously need to have a working dedicated server setup first. See [the TM-Forum post](https://web.archive.org/web/20220706181139/https://www.tm-forum.com/viewtopic.php?t=14203) for dedicated server installation instructions.  
 
