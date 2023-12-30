@@ -44,3 +44,9 @@ If you changed the ports, make sure to change them in the `ports` section, too! 
 
 You are now ready to run the containers! Start them using `docker compose up -d` (or `docker-compose up -d`) and wait up to a few minutes for everything to launch.
 You should then be able to see your server in TrackMania!
+
+If you see the controller crashing 1-3 times when first started, just wait, that is a known issue that resolves itself after a few restarts (which are automatic).
+
+## Troubleshooting
+
+If you run into any trouble with running the server, look into the logs in the `logs` directory, or, alternatively, run the docker compose without the `-d` flag for it to output directly to your terminal. 
