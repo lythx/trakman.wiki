@@ -1,4 +1,6 @@
-If you are interested in making your own plugin, this is the place to go to for learning the very basics.
+# Making a Plugin
+
+NOTE: This only covers the most basic of things, and is very much outdated (examples still do work, though).
 
 It is assumed you have had at least some minor experience in making plugins for FAST/(X/U)ASECO, with examples from there.
 
@@ -8,7 +10,7 @@ It is assumed you have had at least some minor experience in making plugins for 
 3. Create your plugin file in the `/plugins` directory. If there are multiple files, it is best to create a directory specifically for them to not make a mess.
 4. Include your newly created files via `import` statements inside the `Plugins.ts` file. The import extension **MUST** be `.js`, else it won't work - remember that TypeScript is still JavaScript.
 5. Optionally, enable watch-mode compilation with `npx tsc watch` so that you are not required to type `npx tsc` after every change.
-6. Write code. Or steal it from StackOverflow. Whatever suits you most, nobody will judge you anyway.
+6. Write code. Or take it from StackOverflow. Whatever suits you most, nobody will judge you anyway.
 ## Things to know
 It might be useful to [check the available controller methods](https://github.com/lythx/trakman/wiki/Controller-Methods) first for you to be aware of what is currently possible.
 
