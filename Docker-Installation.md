@@ -16,7 +16,7 @@ $ mkdir tmserver
 $ cd tmserver
 $ wget https://raw.githubusercontent.com/lythx/trakman/main/docker-compose.yml
 ```
-Edit the file and set the environment variables. For our purposes, the following ones are important (go [here](Installation-instructions#controller-configuration) for more detail):
+Edit the file and set the environment variables. For our purposes, the following ones are important (go [here](Manual-Installation#controller-configuration) for more detail):
 
 | Variable                | Values | Description |
 |-------------------------|--------|-------------|
