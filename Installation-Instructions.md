@@ -1,4 +1,4 @@
-# Installation
+# Manual Installation
 
 ## Video
 If you prefer watching tutorials in video formats, check out [this video](https://www.youtube.com/watch?v=hvU5nx0tr5A), which goes in-depth of the installation TRAKMAN, configuring a TMNF server and migrating the database.
