@@ -109,7 +109,7 @@ Open the terminal/powershell in the root directory of the project (where you unp
 1. Execute ```npm run build```, this will "compile" the code.
 2. Execute ```npm run start```, this will run the controller.
 
-If the controller [](crashed on first run with several database related errors), do attempt to relaunch it a few times until that goes away. If your case is more severe and is not fixed by a simple restart, [open an issue](https://github.com/lythx/trakman/issues) and we will look into it.
+If the controller [crashed on first run with several database related errors](https://github.com/lythx/trakman/issues/210), do attempt to relaunch it a few times until that goes away. If your case is more severe and is not fixed by a simple restart, [open an issue](https://github.com/lythx/trakman/issues) and we will look into it.
 
 #### Run in the background, relaunch on crash
 1. Execute ```npm run build```, this will "compile" the code.
