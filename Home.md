@@ -12,13 +12,13 @@ We started off thinking that we are only going to rewrite/optimize most of XASEC
 Trakman is different from any other Trackmania Forever server controller purely based upon the overall looks, ease of use, and its many features.
 
 ## Features, Changes & Improvements
-One of the main differences is the overall look of the UI system, which was developed completely from scratch, using  custom images (this approach has [https://github.com/lythx/trakman/issues/209](certain) drawbacks), and without implementing the basic manialink styles.
+One of the main differences is the overall look of the UI system, which was developed completely from scratch, using  custom images (this approach has [certain](https://github.com/lythx/trakman/issues/209) drawbacks), and without implementing the basic manialink styles.
 
-We have made making and configuring widgets much easier, as they are now not solely dependent on XML code, but rather more on built-in controller utilities. Modifying the appearance and placement of existing widgets, as well as adding simple elements to the interface, can be accomplished easily with very basic (or lack thereof) programming knowledge (see the [https://github.com/lythx/trakman/wiki/UI-Configuration-and-Development](UI configuration development tutorial)).
+We have made making and configuring widgets much easier, as they are now not solely dependent on XML code, but rather more on built-in controller utilities. Modifying the appearance and placement of existing widgets, as well as adding simple elements to the interface, can be accomplished easily with very basic (or lack thereof) programming knowledge (see the [UI configuration and development page](https://github.com/lythx/trakman/wiki/UI-Configuration-and-Development)).
 
 A more obvious change is the language that the controller is written in - TypeScript, which is faster, more straightforward to setup, develop with, and run than PHP.
 
 It is no longer necessary to search through multiple XML configs and/or hardcoded values inside several source code files to find the right options, since all of the configuration options needed to launch the controller are stored in the ```.env``` file, with component configs having clear naming and being right beside the source files they modify.
 
 ## Custom plugins
-Trakman provides a wide range of utilities specifically designed to simplify the process of plugin development. If you wish to make your own plugins, we advise you to look at the [https://github.com/lythx/trakman/wiki/Plugin-Development](plugin development tutorial).
+Trakman provides a wide range of utilities specifically designed to simplify the process of plugin development. If you wish to make your own plugins, we advise you to look at the [plugin development tutorial](https://github.com/lythx/trakman/wiki/Plugin-Development).
