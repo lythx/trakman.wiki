@@ -52,36 +52,12 @@ Due to difference in language and overall coding style, our system may appear mo
 Start by invoking the ```addListener``` method in the Trakman namespace (```tm```):
 
 ```typescript
-tm.addListener(
- [
-  {
-   event: `PlayerFinish`,
-   callback: async (params: tm.FinishInfo): Promise<void> => {
-    // ... Code to be executed ...
-   }
-  },
-
-  // You can specify multiple events simultaneously too:
-  {
-   event: `PlayerChat`,
-   callback: async (params: tm.MessageInfo): Promise<void> => {
-    // ... Code to be executed ...
-   },
-   // And so on ...
- ]
-)
+tm.addListener(`PlayerChat`, async (info: tm.MessageInfo) => { /** ... Code to be executed ... **/ })
 ```
 > [!NOTE]
 > Every element of type ```tm.Event``` must include ```event``` and ```callback``` properties, former being the event to execute the function on, and latter the function itself, be it a lambda or something else.
 
-The code above will execute the ```callback``` functions on events ```PlayerFinish``` and ```PlayerChat```.
-
-This can be shortened as well:
-```typescript
-tm.addListener(`PlayerChat`, async (tm.MessageInfo) => { /** ... Code to be executed ... **/ })
-```
-
-Like XASECO, this will execute the lambda function on the ```PlayerChat``` controller event.
+The code above will execute the ```callback``` function (in this case, a lambda function) on the ``PlayerChat``` event.
 
 ## Commands
 
@@ -126,25 +102,24 @@ Start by invoking the ```commands.add``` method in the Trakman namespace (```tm`
 
 ```typescript
 tm.commands.add(
- [
   {
-  aliases: [`ilovets`, `ilovetypescript`],
-  help: `Show others that you love TypeScript!`,
-  params: [{name: `paramNameOne`, type: `int`}, {name: `paramNameTwo`, type: `boolean`, optional: true}],
-  callback: async (info: tm.MessageInfo, paramNameOne: number, paramNameTwo?: boolean) => {
-   // ... Code to be executed ...
+    aliases: [`ilovets`, `ilovetypescript`],
+    help: `Show others that you love TypeScript!`,
+    params: [{ name: `paramNameOne`, type: `int` }, { name: `paramNameTwo`, type: `boolean`, optional: true }],
+    callback: async (info: tm.MessageInfo, paramNameOne: number, paramNameTwo?: boolean) => {
+      // ... Code to be executed ...
+    },
+    privilege: 0
   },
-  privilege: 0
-  },
-
-  // You can add another one immediately:
-  aliases: [`ilovejs`, `ilovejavascript`],
-  help: `Show others that you love JavaScript!`,
-  callback: async (info: tm.MessageInfo) => {
-   // ... Code to be executed ...
-  },
-  privilege: 0
- ]
+  {
+    // You can add another one immediately:
+    aliases: [`ilovejs`, `ilovejavascript`],
+    help: `Show others that you love JavaScript!`,
+    callback: async (info: tm.MessageInfo) => {
+      // ... Code to be executed ...
+    },
+    privilege: 0
+  }
 )
 ```
 
