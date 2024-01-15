@@ -4,7 +4,12 @@ Freezone is (most of the time, at least) a rather valuable addition to any serve
 However, it is not that simple to make your server Freezone-compliant. Remember, Nadeo invented this.
 
 ## Registering in the Freezone
-The process is unnecessarily complicated, since the security certificate has not been updated in the past years. Due to that, you are NOT able to access the `freezone:servers` manialink (aka [this website](http://dedicp.maniastudio.com/)) normally on Windows. To overcome this obstacle:
+> [!WARNING]
+> As of now, this process is only required on modern Windows versions (>=8.1).
+>
+> Should you encounter a similar issue on Linux, [this Maniaplanet Forum post](https://forum.maniaplanet.com/viewtopic.php?f=206&t=47365) might help.
+
+The process is unnecessarily complicated, since the security certificate has not been updated in the past years. Due to that, you are unable to access the `freezone:servers` manialink (aka [this website](http://dedicp.maniastudio.com/)) normally on Windows. To overcome this obstacle:
 
 1. `WinKey+R`
 2. Type in `inetcpl.cpl`
