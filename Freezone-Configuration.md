@@ -1,21 +1,28 @@
 ## Overview
-Freezone is (most of the time at least) a rather valuable addition to any server, allowing any player to join it with no issue. Usually, that helps increase the server's popularity since the newer players are gaining access to a fresh gaming space.
+Freezone is (most of the time, at least) a rather valuable addition to any server, allowing any player to join it with no issue. Usually, that helps increase the server's popularity since newer players are gaining access to a fresh gaming space.
 
 However, it is not that simple to make your server Freezone-compliant. Remember, Nadeo invented this.
-## Register in the Freezone
-The process is unnecessarily trivial, since the security certificate has not been updated in the past years. Due to that, you are NOT able to access the `freezone:servers` manialink (aka [this website](http://dedicp.maniastudio.com/)) normally on Windows. To overcome this obstacle:
+
+## Registering in the Freezone
+The process is unnecessarily complicated, since the security certificate has not been updated in the past years. Due to that, you are NOT able to access the `freezone:servers` manialink (aka [this website](http://dedicp.maniastudio.com/)) normally on Windows. To overcome this obstacle:
+
 1. `WinKey+R`
 2. Type in `inetcpl.cpl`
 3. Make your way into the `Advanced` tab (the rightmost one)
 4. Find the `Security` section (bronze lock icon)
 5. Uncheck the `Check for server certificate revocation` option
 
-After that procedure, you can now visit the manialink `freezone:servers` and do whatever it wants you to.  
-Obviously be aware that getting your server onto Freezone costs `10000` coppers.
-## What now?
-If the payment went through, you ought to enable the Freezone plugin bundled with the controller. Don't forget to copy the TMWS password you received from the manialink, that is used for authentication!
+After that procedure, you should now be able to visit the manialink `freezone:servers` in-game and do whatever it wants you to. If that is not the case, we suggest asking around the official Trackmania channels, such as the [Trackmania Discord server](https://discord.com/invite/trackmania).
 
-Also, might want to check whether your server is "compatible" with Freezone rules, those being:
+## Activating the plugin
+If the payment of the initial 10000 coppers deposit went through, you ought to enable the Freezone plugin bundled with the controller. This is done by modifying the file ```/plugins/freezone/Config.js```, setting the ```isEnabled``` property to ```true```.
+
+> [!WARNING]
+> Do not forget to copy the Trackmania Webservices password you received from the manialink, as that is used for ManiaLive authentication. 
+That password should be input into the ```FREEZONE_PASSWORD``` value of the ```.env``` file in the root directory of the project.
+
+Also, it might be a good idea to check whether your server is "compatible" with the Freezone rules, those being:
+
 - The server can not have a number of slots greater than `40`
 - The server name must respect the `Freezone SERVER_NAME` format
 - The server must be public
