@@ -5,7 +5,7 @@
 This page will help you migrate your XASECO database to Trakman.
 
 ## Preface
-There's already a script that does all the hard work for you. The only user input needed in this case is the database creation.
+There is already a script that does all the hard work. You will only need to provide the script with the correct database credentials.
 
 ## Create the database you want to migrate to
 Firstly, you must create a database that you will migrate all the data into. This is discussed in the [video tutorial](https://www.youtube.com/watch?v=hvU5nx0tr5A), and can also be found freely on the internet, e.g. [here](https://www.postgresql.org/docs/current/sql-createdatabase.html).
