@@ -19,6 +19,9 @@ The process is unnecessarily complicated, since the security certificate has not
 
 After that procedure, you should now be able to visit the manialink `freezone:servers` in-game and do whatever it wants you to. If that is not the case, we suggest asking around the official Trackmania channels, such as the [Trackmania Discord server](https://discord.com/invite/trackmania).
 
+> [!CAUTION]
+> After this process, make sure to set the values back to default to not compromise your machine's security.
+
 ## Activating the plugin
 If the payment of the initial 10000 coppers deposit went through, you ought to enable the Freezone plugin bundled with the controller. This is done by modifying the file ```/plugins/freezone/Config.js```, setting the ```isEnabled``` property to ```true```.
 
