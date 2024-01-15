@@ -1,22 +1,24 @@
 # Making a Plugin
 
-NOTE: This only covers the most basic of things, and is very much outdated (examples still do work, though).
+> [!NOTE]
+> This only covers the most basic of things, such as listening on events and creating commands.
 
-It is assumed you have had at least some minor experience in making plugins for FAST/(X/U)ASECO, with examples from there.
+It is assumed you have had at least some minor experience in making plugins for (X)ASECO, with examples from there.
 
 ## Getting started
-1. Before starting, it's a good idea to know the language you're working in, in this case, TypeScript. If you don't, it's not impossible to make a plugin, it's just that the process will be much more of a burden than it needs to.
+1. Before starting, it is a good idea to know the language you will be working in, TypeScript in our case. If you do not, it is not impossible to make a plugin, it simply will be much more of a burden than it needs to be.
 2. Make sure you have all the requirements (and that everything is up to date) as specified in the `README.md` file.
-3. Create your plugin file in the `/plugins` directory. If there are multiple files, it is best to create a directory specifically for them to not make a mess.
-4. Include your newly created files via `import` statements inside the `Plugins.ts` file. The import extension **MUST** be `.js`, else it won't work - remember that TypeScript is still JavaScript.
-5. Optionally, enable watch-mode compilation with `npx tsc watch` so that you are not required to type `npx tsc` after every change.
-6. Write code. Or take it from StackOverflow. Whatever suits you most, nobody will judge you anyway.
+3. Create your plugin files in the `/plugins/` directory. If there are multiple files, it is best to create a directory specifically for them not to make a mess. If your plugin spans multiple files, we suggest creating a file that will ```import``` all other files.
+4. Include your newly created files via ```import``` statements inside the ```Plugins.ts``` file. The import extension **MUST** be `.js` still.
+5. Optionally, enable watch-mode compilation with ```npx tsc watch``` so that you are not required to type ```npx tsc``` after every change.
+6. You can now write code for your very own plugin, good luck!
+
 ## Things to know
-It might be useful to [check the available controller methods](https://github.com/lythx/trakman/wiki/Controller-Methods) first for you to be aware of what is currently possible.
+It might be useful to [check the available controller methods](https://github.com/lythx/trakman/wiki/Controller-Methods) first for you to be aware of what is currently possible. Do remember however, that page is not always up-to-date.
 
-If a certain getter/function/whatever is not in the main class and you are 100% sure it should be there, [open an issue](https://github.com/lythx/trakman/issues) and tell us.
+If a certain getter, function, etc. is not in the Trakman namespace and you are 100% sure it should be there, [open an issue](https://github.com/lythx/trakman/issues) and let us know.
 
-Remember, despite this being a modern app written in a modern language, the game we're interacting with is **over 14 years old** with little to no support from the developers. Some things are straight up **impossible** to implement (e.g. using ManiaScript), which is unfortunate.
+Do not forget, despite this being a modern app written in a modern language, the game we are interacting with is **over 15 years old** with little to no support from the developers. Some things are straight up **impossible** to implement (e.g. using ManiaScript), which is, well, unfortunate.
 
 ## Events
 Current list of controller events can be found on the [wiki](https://github.com/lythx/trakman/wiki/Controller-Events).
@@ -24,135 +26,134 @@ Current list of controller events can be found on the [wiki](https://github.com/
 ### Adding a callback to a certain event
 This is a fairly trivial task in any of the available controllers, and exactly what makes them "automatic".
 
-#### FAST
-In FAST, you need to add the event name to the very end of the method definition, e.g.:
-```php
-function callbackPlayerFinish(mixed $params...): void {
- # ... Code to be executed ...
-}
-```
-Where `PlayerRecord` is the event to execute `callback` at.
-
-
 #### (X)ASECO
-ASECO appears to have slightly improved in that regard. First of all, we must call static method `registerEvent` of the `Aseco` class, with the 2 arguments being the event name, and the callback name:
+First of all, we must call static method ```registerEvent``` of the ```Aseco``` class, with the 2 arguments being the event name, and the callback name:
+
 ```php
 Aseco::registerEvent('onPlayerFinish', 'callback');
 ```
-Afterwards, it only makes sense to add our function later in the file:
+
+Afterwards, it only makes sense to add our callback function later in the file:
+
 ```php
 function callback (mixed $params): void {
  # ... Code to be executed ...
 }
 ```
-This will execute `callback` on the `PlayerFinish` event.
 
-#### Our Implementation
+This will execute ```callback``` on the ```PlayerFinish``` event.
+
+#### Trakman
 Due to difference in language and overall coding style, our system may appear more complex.
 
-Start with creation of an `events` const, of type `tm.Event[]`:
-```typescript
-const events: tm.Event[] = [
- // ...
-]
-```
-Every element of type `tm.Event` must include `event` and `callback` properties, former being the event to execute the function on, and latter the function itself, be it a lambda or something else.
+> [!NOTE] 
+> Before you continue on, make sure you have read the [events list wiki page](https://github.com/lythx/trakman/wiki/Controller-Events), otherwise you will not know the return type of certain events.
 
-Before you continue on, make sure you've read the events list wiki page, otherwise you won't know the return type.
+Start by invoking the ```addListener``` method in the Trakman namespace (```tm```):
 
-Inside the array, insert the `tm.Event` type object, adjusted accordingly:
 ```typescript
- {
-  event: 'PlayerFinish',
-  callback: async (params: tm.FinishInfo): Promise<void> => {
-   // ... Code to be executed ...
- },
+tm.addListener(
+ [
+  {
+   event: `PlayerFinish`,
+   callback: async (params: tm.FinishInfo): Promise<void> => {
+    // ... Code to be executed ...
+   }
+  },
+
+  // You can specify multiple events simultaneously too:
+  {
+   event: `PlayerChat`,
+   callback: async (params: tm.MessageInfo): Promise<void> => {
+    // ... Code to be executed ...
+   },
+   // And so on ...
+ ]
+)
 ```
-At this stage, the callback is still inactive, and will not be called. To make it do its job, call the controller method `addListener`:
+> [!NOTE]
+> Every element of type ```tm.Event``` must include ```event``` and ```callback``` properties, former being the event to execute the function on, and latter the function itself, be it a lambda or something else.
+
+The code above will execute the ```callback``` functions on events ```PlayerFinish``` and ```PlayerChat```.
+
+This can be shortened as well:
 ```typescript
-for (const event of events) { tm.addListener(event.event, event.callback) }
+tm.addListener(`PlayerChat`, async (tm.MessageInfo) => { /** ... Code to be executed ... **/ })
 ```
-That's all for the events handling.
+
+Like XASECO, this will execute the lambda function on the ```PlayerChat``` controller event.
 
 ## Commands
 
 ### Adding chat commands
-What sort of plugin doesn't have fancy commands accompanying it? Everyone should know how to make one!
-
-#### FAST
-FAST coming in clutch once again, allowing you to register a chat command in mere seconds. All you need to do is use `registerCommand` providing 2 arguments, first - the command name, second - its help message:
-```php
-registerCommand('ilovephp', 'Show others that you love PHP!');
-```
-That, however, only adds your command to the help menus. For the command to actually exist, you may want to write it first:
-```php
-function chat_ilovephp(mixed $params...): void {
- # ... Code to be executed ...
-}
-```
-Before you ask - Yes, you **must** prefix the function name with `chat_` in order to register it as a chat command. 
+What sort of plugin does not have fancy commands accompanying it?
 
 #### (X)ASECO
-ASECO again takes a different approach, and a new static method of the `Aseco` class is here, all that method wants is 3 arguments (well, technically the last one is unnecessary) - command name, help message and a boolean to indicate whether it's an admin-only command (aka it won't show in user `/help`):
+First of all, we must call static method ```addChatCommand``` of the ```Aseco``` class, with the 3 arguments being the command name, the help message and a boolean indicating whether it is an admin command (all that does is hide it from user ```/help``` command):
+
 ```php
 Aseco::addChatCommand('ilovephp', 'Show others that you love PHP!', false);
 ```
-Isn't that exciting..? Oh wait, we forgot to add the command:
+
+After that, you must add the command code itself, note how every command **MUST** be prefixed with ```chat_```:
+
 ```php
 function chat_ilovephp(mixed $aseco, mixed $command): void {
  # ... Code to be executed ...
 }
 ```
-Don't forget to add an alias:
+
+We can add an alias to it too:
+
 ```php
 function chat_ilp(mixed $aseco, mixed $command): void {
  chat_ilovephp(mixed $aseco, mixed $command);
 }
 ```
 
+#### Trakman
 
-#### Our Implementation
+Each object of type ```tm.Command``` has 5 total properties:
+|Property|Type|Description|
+|---|---|---|
+|```aliases```|String[]|Array of strings containing all possible aliases for your command. There's essentially no limit|
+|```help```|String|(optional) String containing the command help, or generally whatever you'd like. Leaving it empty makes the command invisible in ```/help```|
+|```params```|Object|(optional) array of objects containing the information about argument types. See the tm.Command entry in the types list for more information. In short, this allows you to remove all the type-checking from the callback itself, as it will be done by the Trakman chat service|
+|```callback```|Function|Function that will be executed once the chat command is typed in (unless the controller crashes)|
+|```privilege```|Number|Integer determining the privilege requirement to be able to use the command. 0 - User, 1 = Operator, etc.|
 
-Create the `commands` const with the type `tm.Command[]` first:
+Start by invoking the ```commands.add``` method in the Trakman namespace (```tm```):
+
 ```typescript
-const commands: tm.Command[] = [
- // ...
-]
-```
-Each object of type `tm.Command` has 5 total properties:
-- string[] `aliases`,
-- string `help`,
-- object `params`,
-- Function `callback`,
-- number `privilege`.
-
-In case you couldn't figure it out yourself:
-- `aliases` is an array of strings containing all possible aliases for your command. There's essentially no limit.
-- `help` is a string containing the command help, or generally whatever you'd like. Leaving it empty makes the command invisible in `/help`.
-- `params` is an array of objects containing the information about argument types. See the tm.Command entry in the types list for more information. In short, this allows you to remove all the type-checking from the callback itself, as it will be done by the chat service.
-- `callback` is the function that will be executed once the chat command is typed in (unless the controller crashes).
-- `privilege` is an integer determining who's able to use the command. 0 - User, 1 = Operator, etc.
-
-With our fresh knowledge, we can now fill in the `commands` array with `tm.Command` objects:
-```typescript
- {
-  // If several commands share the same alias, they'll be executed simultaneously!
-  aliases: ['ilovets', 'ilovetypescript'],
-  help: 'Show others that you love TypeScript!',
-  params: [{name: 'paramNameOne', type: 'int'}, {name: 'paramNameTwo', type: 'boolean', optional: true}],
-  callback: async (info, paramNameOne: number, paramNameTwo?: boolean) => {
+tm.commands.add(
+ [
+  {
+  aliases: [`ilovets`, `ilovetypescript`],
+  help: `Show others that you love TypeScript!`,
+  params: [{name: `paramNameOne`, type: `int`}, {name: `paramNameTwo`, type: `boolean`, optional: true}],
+  callback: async (info: tm.MessageInfo, paramNameOne: number, paramNameTwo?: boolean) => {
    // ... Code to be executed ...
   },
   privilege: 0
- },
+  },
+
+  // You can add another one immediately:
+  aliases: [`ilovejs`, `ilovejavascript`],
+  help: `Show others that you love JavaScript!`,
+  callback: async (info: tm.MessageInfo) => {
+   // ... Code to be executed ...
+  },
+  privilege: 0
+ ]
+)
 ```
-As you could guess, the command needs to be registered for us to actually use it, that is done by invoking the controller method `tm.commands.add`:
-```typescript
-tm.commands.add(...commands)
-```
+
+> [!WARNING]
+> If several commands share the same alias, they will be executed simultaneously.
+
 Your command is ready to use after that, enjoy.
 
 ## After you are done
-As the author, you certainly have all the rights to keep everything you have written to yourself.
+As the author, you certainly have all the rights to keep everything you have written to yourself, the license allows for it too!
 
-If you think that the inclusion of your plugin would immensely help our project, [submit a PR](https://github.com/lythx/trakman/pulls), and we'll look at it. Consider [opening an issue](https://github.com/lythx/trakman/issues) first though.
+If you think that the inclusion of your plugin would immensely help our project, [submit a PR](https://github.com/lythx/trakman/pulls), and we will look at it. Consider [opening an issue](https://github.com/lythx/trakman/issues) first though.
