@@ -55,7 +55,7 @@ Inside ```.env``` the configurable values are split into categories:
 
 |Variable Name|Value Type|Description
 |---|---|---|
-|```DEDIMANIA_PASSWORD``|String|Server password or the community code for your game account|
+|```DEDIMANIA_PASSWORD```|String|Server password or the community code for your game account|
 
 #### Freezone Config
 > [!NOTE] 
