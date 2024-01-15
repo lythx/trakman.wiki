@@ -1,5 +1,5 @@
 # Bundled Plugins
-This is a list of plugins developed within the Trakman project that are always available in the ```/plugins.``` directory of the git repository. 
+This is a list of plugins developed within the Trakman project that are always available in the ```/plugins/``` directory of the git repository. 
 
 > [!WARNING]
 > Plugins developed outside the repository or in forked projects are not and will not be mentioned on this page.
