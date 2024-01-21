@@ -94,6 +94,9 @@ Inside ```.env``` the configurable values are split into categories:
 |```DISCORD_EMBED_TITLE_ICON_URL```|String|URL for the icon to be displayed next to the embed title|
 |```DISCORD_TAGGED_USERS```|String|Comma-separated list of taggable Discord user IDs (e.g.: <@USERID1>, <@USERID2>), these IDs will be mentioned in case of a controller crash|
 
+> [!WARNING]
+> Setting Discord log levels to higher than 2 is not recommended due to Discord ratelimits. More information is provided in [this issue](https://github.com/lythx/trakman/issues/244).
+
 ### Launching the Controller
 After you have configured everything and ensured that no mistakes are to be found, you should finally be ready to launch the controller.
 
