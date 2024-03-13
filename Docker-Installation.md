@@ -49,5 +49,12 @@ You should then be able to see your server in Trackmania.
 
 If you see the controller crashing 1-3 times when first started, just wait, that is a known issue that resolves itself after a few restarts (which are normally automatic).
 
+## Making changes
+If you make any changes to Trakman's code (inside the `trakman/` directory), you need to re-build it using the following command:
+
+`docker exec -it trakman-server npm run build --prefix /app/server/trakman` (in case you changed the name of the Docker container in `docker-compose.yml`, replace `trakman-server` with the other name)
+
+Afterwards, you can restart the controller from Trackmania using the `//kc` command.
+
 ## Troubleshooting
 If you run into any trouble with running the server, look into the logs in the `/logs/` directory, or, alternatively, run the docker compose without the `-d` flag for it to output logs directly to your terminal. 
