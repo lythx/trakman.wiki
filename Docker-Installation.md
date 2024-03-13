@@ -45,6 +45,9 @@ Edit the file and set the environment variables. For our purposes, the following
 >
 > Exposing a different port from the one the server uses will not work because of how the Trackmania Forever dedicated server advertises itself.
 
+## Using your own database
+**TODO**
+
 ## Running
 You are now ready to run the containers. Start them using `docker compose up -d` (or `docker-compose up -d`) and wait up to a few minutes for everything to launch.
 
