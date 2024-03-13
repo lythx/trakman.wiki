@@ -10,11 +10,14 @@ Verify you have a working docker compose by running `docker compose version` (or
 
 ## Configuration
 Create a new directory, enter it and download the [`docker-compose.yml`](https://raw.githubusercontent.com/lythx/trakman/main/docker-compose.yml) file.
+
+Here's how to do that in a linux command line:
 ```
 $ mkdir tmserver
 $ cd tmserver
 $ wget https://raw.githubusercontent.com/lythx/trakman/main/docker-compose.yml
 ```
+
 Edit the file and set the environment variables. For our purposes, the following ones are important (go [here](Manual-Installation#controller-configuration) for more detail):
 
 | Variable                | Values | Description |
