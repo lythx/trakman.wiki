@@ -1,5 +1,5 @@
 # Manual Installation Instructions
-This page will help you get Trakman up and running should you not want to use Docker, as described [here](https://github.com/lythx/trakman/wiki/Docker-Installation).
+This page will help you get Trakman up and running should you not want to use Docker (much easier!), as described [here](https://github.com/lythx/trakman/wiki/Docker-Installation).
 
 ## Video
 If you prefer watching tutorials in video format, check out [this video](https://www.youtube.com/watch?v=hvU5nx0tr5A) which goes in-depth on the installation of Trakman, configuration of a Trackmania Forever server and migration of the database. It is mostly targeted at Windows users, with a small segment dedicated towards Ubuntu users.
