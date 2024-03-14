@@ -27,7 +27,7 @@ Current list of controller events can be found on the [wiki](https://github.com/
 This is a fairly trivial task in any of the available controllers, and exactly what makes them "automatic".
 
 #### (X)ASECO
-First of all, we must call static method ```registerEvent``` of the ```Aseco``` class, with the 2 arguments being the event name, and the callback name:
+First of all, we must call the static method ```registerEvent``` of the ```Aseco``` class, with the 2 arguments being the event name, and the callback name:
 
 ```php
 Aseco::registerEvent('onPlayerFinish', 'callback');
@@ -57,7 +57,7 @@ tm.addListener(`PlayerChat`, async (info: tm.MessageInfo) => { /** ... Code to b
 > [!NOTE]
 > Every element of type ```tm.Event``` must include ```event``` and ```callback``` properties, former being the event to execute the function on, and latter the function itself, be it a lambda or something else.
 
-The code above will execute the ```callback``` function (in this case, a lambda function) on the ``PlayerChat``` event.
+The code above will execute the ```callback``` function (in this case, a lambda function) on the ```PlayerChat``` event.
 
 ## Commands
 
@@ -92,11 +92,11 @@ function chat_ilp(mixed $aseco, mixed $command): void {
 Each object of type ```tm.Command``` has 5 total properties:
 |Property|Type|Description|
 |---|---|---|
-|```aliases```|String[]|Array of strings containing all possible aliases for your command. There's essentially no limit|
-|```help```|String|(optional) String containing the command help, or generally whatever you'd like. Leaving it empty makes the command invisible in ```/help```|
-|```params```|Object|(optional) array of objects containing the information about argument types. See the tm.Command entry in the types list for more information. In short, this allows you to remove all the type-checking from the callback itself, as it will be done by the Trakman chat service|
-|```callback```|Function|Function that will be executed once the chat command is typed in (unless the controller crashes)|
-|```privilege```|Number|Integer determining the privilege requirement to be able to use the command. 0 - User, 1 = Operator, etc.|
+|```aliases```|String[]|An array of strings containing all possible aliases for your command. There is no limit|
+|```help```|String|(optional) A string containing the command help, or generally whatever you would like. Leaving it empty makes the command invisible in ```/help```|
+|```params```|Object|(optional) An array of objects containing the information about argument types. See the tm.Command entry in the types list for more information. In short, this allows you to remove all the type-checking from the callback itself, as it will be done by the Trakman chat service|
+|```callback```|Function|The function that will be executed once the chat command is typed in (unless the controller crashes)|
+|```privilege```|Number|An integer determining the privilege requirement to be able to use the command. 0 - User, 1 = Operator, etc|
 
 Start by invoking the ```commands.add``` method in the Trakman namespace (```tm```):
 
