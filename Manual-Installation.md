@@ -2,7 +2,7 @@
 This page will help you get Trakman up and running should you not want to use Docker (much easier!), as described [here](https://github.com/lythx/trakman/wiki/Docker-Installation).
 
 ## Video
-If you prefer watching tutorials in video format, check out [this video](https://www.youtube.com/watch?v=hvU5nx0tr5A) which goes in-depth on the installation of Trakman, configuration of a Trackmania Forever server and migration of the database. It is mostly targeted at Windows users, with a small segment dedicated towards Ubuntu users.
+If you prefer watching tutorials in video format, check out [this video](https://www.youtube.com/watch?v=hvU5nx0tr5A) which goes in-depth on the installation of Trakman, configuration of a Trackmania Forever server and migration of the database. It is mostly targeted at Windows users, with a small segment dedicated towards Linux users.
 
 ## Preface
 To be able to set up and use the controller, you obviously need to have a working Trackmania Forever dedicated server first. You can find the dedicated server installation instructions in [this Trackmania Forum post](https://web.archive.org/web/20220706181139/https://www.tm-forum.com/viewtopic.php?t=14203) (archived).
