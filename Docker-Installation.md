@@ -69,4 +69,4 @@ If you run into any trouble with running the server, look into the logs in the `
 Your postgres container is not running, or trakman cannot connect to it - try double-checking your configuration. The default one works.
 
 ### The server is listed in Trackmania, but I cannot connect to it
-This indicates a port misconfiguration, ensure that if you changed a port - `SERVER_NET_PORT`, for instance - that you also changed it in the `ports` section of `docker-compose.yml`. Refer to the warning in the Configuration section.
+This indicates a port misconfiguration, ensure that if you changed a port - `SERVER_NET_PORT`, for instance - that you also changed it in the `ports` section of `docker-compose.yml`. Refer to the warning in the [Configuration section](Docker-Installation#configuration).
