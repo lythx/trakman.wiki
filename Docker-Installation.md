@@ -46,16 +46,16 @@ Edit the file and set the environment variables. For our purposes, the following
 > Exposing a different port from the one the server uses will not work because of how the Trackmania Forever dedicated server advertises itself.
 
 ## Using your own database
-In case you already have a Trakman database or want to use a remote one, follow these instructions. **TODO**
+In case you already have a Trakman database or want to use a remote one (in a different location), follow these instructions. **TODO**
 
 ## Running
 You are now ready to run the containers. Start them using `docker compose up -d` (or `docker-compose up -d`) and wait up to a few minutes for everything to launch.
 
 You should then be able to see your server in Trackmania.
 
-If you see the controller crashing 1-3 times when first started, just wait, that is a known issue that resolves itself after a few restarts (which are normally automatic).
+If you see the controller crashing 1-3 times when first started, just wait, that is a known issue that resolves itself after a few restarts (which are normally automatic). If that doesn't work, go to the Troubleshooting section.
 
-## Making changes
+## Making changes & Customising
 If you make any changes to Trakman's code (inside the `trakman/` directory), you need to re-build it using the following command:
 
 `docker exec -it trakman-server npm run build --prefix /app/server/trakman` (in case you changed the name of the Docker container in `docker-compose.yml`, replace `trakman-server` with the other name)
@@ -63,4 +63,10 @@ If you make any changes to Trakman's code (inside the `trakman/` directory), you
 Afterwards, you can restart the controller from Trackmania using the `//kc` command.
 
 ## Troubleshooting
-If you run into any trouble with running the server, look into the logs in the `/logs/` directory, or, alternatively, run the docker compose without the `-d` flag for it to output logs directly to your terminal. 
+If you run into any trouble with running the server, look into the logs in the `/logs/` directory, or, alternatively, run the docker compose without the `-d` flag for it to output logs directly to your terminal. If you don't find your issue below, either [create an issue](https://github.com/lythx/trakman/issues) on GitHub or ask for help on our [Discord server](https://discord.gg/vC8vyMthWX). "Stupid" questions are also welcome as they indicate possible improvements to the documentation.
+
+### ECONNREFUSED when executing a database query
+Your postgres container is not running, or trakman cannot connect to it - try double-checking your configuration. The default one works.
+
+### The server is listed in Trackmania, but I cannot connect to it
+This indicates a port misconfiguration, ensure that if you changed a port - `SERVER_NET_PORT`, for instance - that you also changed it in the `ports` section of `docker-compose.yml`. Refer to the warning in the Configuration section.
