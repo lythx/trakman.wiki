@@ -21,10 +21,9 @@ If a certain getter, function, etc. is not in the Trakman namespace and you are 
 Do not forget, despite this being a modern app written in a modern language, the game we are interacting with is **over 15 years old** with little to no support from the developers. Some things are straight up **impossible** to implement (e.g. using ManiaScript), which is, well, unfortunate.
 
 ## Events
-Current list of controller events can be found on the [wiki](https://github.com/lythx/trakman/wiki/Controller-Events).
+This is a fairly trivial task in any of the available controllers, and exactly what makes them "automatic".
 
 ### Adding a callback to a certain event
-This is a fairly trivial task in any of the available controllers, and exactly what makes them "automatic".
 
 #### (X)ASECO
 First of all, we must call the static method ```registerEvent``` of the ```Aseco``` class, with the 2 arguments being the event name, and the callback name:
@@ -60,9 +59,9 @@ tm.addListener(`PlayerChat`, async (info: tm.MessageInfo) => { /** ... Code to b
 The code above will execute the ```callback``` function (in this case, a lambda function) on the ```PlayerChat``` event.
 
 ## Commands
+Commands are valuable additions to the controller, allowing players to interact with it, or the dedicated server directly.
 
 ### Adding chat commands
-What sort of plugin does not have fancy commands accompanying it?
 
 #### (X)ASECO
 First of all, we must call static method ```addChatCommand``` of the ```Aseco``` class, with the 3 arguments being the command name, the help message and a boolean indicating whether it is an admin command (all that does is hide it from user ```/help``` command):
@@ -128,6 +127,56 @@ tm.commands.add(
 > If several commands share the same alias, they will be executed simultaneously.
 
 Your command is ready to use after that, enjoy.
+
+## Chat routing
+Chat routing makes every player message go through the controller first before being sent out. This way, chat messages can be altered to your liking.
+
+### Enabling
+
+#### (X)ASECO
+The most common way of enabling chat routing in (X)ASECO is by directly adding a call to enable it after the controller startup sequence. This can be done like this:
+
+```php
+Aseco::registerEvent('onStartup', enable);
+
+function enable(mixed $aseco): void {
+ global $aseco;
+ $aseco->client->addCall('ChatEnableManualRouting', true, true);
+}
+```
+
+This will enable chat routing, but will not make any messages show up at all, as (X)ASECO does not support this normally (as you could probably guess by the fact that you have to enable it yourself). To make it actually output something, you must listen on the `onChat` event, and then send the chat message from the controller:
+
+```php
+Aseco::registerEvent('onChat', message);
+
+function message(mixed $aseco, mixed $player): void {
+ global $aseco;
+ $aseco->client->addCall('ChatSendServerMessage', '/* Whatever, I am not writing all that. */');
+}
+```
+
+> [!NOTE]
+> This, however, is still not enough, as the method will be triggered for every server message, etc., etc.
+
+#### Trakman
+To enable chat routing in Trakman, go to `/config/Config.js/` and set `manualChatRoutingEnabled` to `true`. Done.
+
+### Customising the chat
+
+#### (X)ASECO
+All customisations must go through the `message` method you have created. Obviously, you can generate the kind of styling you want with other functions, but it all has to go through that `onChat` listener.
+
+#### Trakman
+Trakman provides several chat routing utilities via `tm.chat`, as well as usage examples in `/plugins/chat_routing_additions` to make your life easier:
+
+`tm.chat.addMessagePrefix` - Allows you to add a prefix/postfix to every player message (e.g. the finish counter)
+
+`tm.chat.setMessageStyle` - Allows you to modify the look of the player's name (e.g. the custom brackets)
+
+`tm.chat.addMessageTextModifier` - Allows you to modify the chat message's text directly (e.g. the url fixer)
+
+Using these methods (and, perhaps, looking at the provided examples), it becomes fairly trivial to modify the chat to your liking.
 
 ## After you are done
 As the author, you certainly have all the rights to keep everything you have written to yourself, the license allows for it too!
