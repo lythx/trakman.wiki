@@ -97,6 +97,7 @@ Each object of type ```tm.Command``` has 5 total properties:
 |```params```|Object|(optional) An array of objects containing the information about argument types. See the tm.Command entry in the types list for more information. In short, this allows you to remove all the type-checking from the callback itself, as it will be done by the Trakman chat service|
 |```callback```|Function|The function that will be executed once the chat command is typed in (unless the controller crashes)|
 |```privilege```|Number|An integer determining the privilege requirement to be able to use the command. 0 - User, 1 = Operator, etc|
+|```disableForMuted```|Boolean|(Optional) A boolean determining whether the command is disabled for players currently in the mutelist|
 
 Start by invoking the ```commands.add``` method in the Trakman namespace (```tm```):
 
