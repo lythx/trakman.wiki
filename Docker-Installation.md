@@ -18,7 +18,13 @@ $ cd tmserver
 $ wget https://raw.githubusercontent.com/lythx/trakman/main/docker-compose.yml
 ```
 
-Edit the file and set the environment variables. For our purposes, the following ones are important (go [here](Manual-Installation#controller-configuration) for more detail):
+First, choose your image. There are four you can choose from, the most recommended of which is the default one - `borecek/trakman:main`.
+You can replace the `main` with three other things:
+- `main-bun` for the latest release version running on Bun, a slightly faster and lighter runtime that might use more RAM and could be more unstable as it's not fully tested,
+- `dev` for the latest development with the newest features, at the risk of something being broken,
+- `dev-bun` same as the last, but running on Bun.
+
+Now, set the environment variables. For our purposes, the following ones are important (go [here](Manual-Installation#controller-configuration) for more detail):
 
 | Variable                | Values | Description |
 |-------------------------|--------|-------------|
