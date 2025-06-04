@@ -77,7 +77,7 @@ Inside ```.env``` the configurable values are split into categories:
 #### Logging Config
 |Variable Name|Value Type|Description
 |---|---|---|
-|```LOG_LEVEL```|Number|The level of logging (1 - error, 2 - warn, 3 - info, 4 - debug, 5 - trace)|
+|```LOG_LEVEL```|Number|The level of logging (1 - error, 2 - warn, 3 - info, 4 - trace, 5 - debug)|
 
 #### Discord Logging Config
 > [!NOTE] 
